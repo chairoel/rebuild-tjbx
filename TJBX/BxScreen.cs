@@ -143,6 +143,8 @@ namespace TJBX
 			_client = new SerialPort();
 			_client.PortName = portName;
 			_client.BaudRate = 57600;
+			_client.DtrEnable = true;
+			_client.RtsEnable = true;
 			_client.DataReceived += _client_DataReceived;
 			_msgHeader = new BxMessageHeader();
 			_msgHeader.PhyType = BxMessageHeader.PhyTypes.RS232;
@@ -159,14 +161,15 @@ namespace TJBX
 				while (_client.BytesToRead > 0)
 				{
 					byte[] array = new byte[_client.BytesToRead];
-					_client.Read(array, 0, array.Length);
-					_expectedResponse.AddRange(array);
+					int count = _client.Read(array, 0, array.Length);
+					Console.WriteLine(string.Format("  RX chunk {0} byte: {1}", count, BitConverter.ToString(array, 0, count)));
+					_expectedResponse.AddRange(array.SubArray(0, count));
 					Thread.Sleep(20);
 				}
 			}
 			catch (Exception ex)
 			{
-				Console.WriteLine(ex.Message);
+				Console.WriteLine("  RX error: " + ex.Message);
 				Thread.Sleep(20);
 			}
 			_autoEvent.Set();
@@ -176,11 +179,14 @@ namespace TJBX
 		{
 			try
 			{
+				Console.WriteLine(string.Format("  Open {0} @ {1} baud...", _client.PortName, _client.BaudRate));
 				_client.Open();
+				Console.WriteLine(string.Format("  {0} terbuka. DTR={1}, RTS={2}", _client.PortName, _client.DtrEnable, _client.RtsEnable));
 				return true;
 			}
-			catch
+			catch (Exception ex)
 			{
+				Console.WriteLine(string.Format("  Gagal membuka {0}: {1}", _client.PortName, ex.Message));
 				return false;
 			}
 		}
@@ -189,6 +195,7 @@ namespace TJBX
 		{
 			try
 			{
+				Console.WriteLine(string.Format("  Close {0}.", _client.PortName));
 				_client.Close();
 			}
 			catch
@@ -205,19 +212,32 @@ namespace TJBX
 		{
 			BxMessage bxMessage = new BxMessage(_msgHeader, body);
 			byte[] array = BxMessage.Escape(bxMessage.Serialize());
+			Console.WriteLine(string.Format("  TX {0} byte: {1}", array.Length, BitConverter.ToString(array)));
 			_client.Write(array, 0, array.Length);
 			_expectedResponse = new List<byte>();
 			lock (_autoEvent)
 			{
 				_autoEvent.Reset();
 			}
-			_autoEvent.WaitOne(2000, false);
+			bool signaled = _autoEvent.WaitOne(2000, false);
+			byte[] raw = _expectedResponse.ToArray();
+			if (raw.Length == 0)
+			{
+				Console.WriteLine(string.Format("  RX kosong (timeout={0}). Panel tidak menjawab.", !signaled));
+			}
+			else
+			{
+				Console.WriteLine(string.Format("  RX total {0} byte: {1}", raw.Length, BitConverter.ToString(raw)));
+			}
 			try
 			{
-				return BxMessage.Unescape(_expectedResponse.ToArray());
+				byte[] unescaped = BxMessage.Unescape(raw);
+				Console.WriteLine(string.Format("  Unescape OK, {0} byte.", unescaped.Length));
+				return unescaped;
 			}
-			catch
+			catch (Exception ex)
 			{
+				Console.WriteLine(string.Format("  Unescape gagal: {0}", ex.Message));
 				return null;
 			}
 		}
@@ -303,49 +323,74 @@ namespace TJBX
 			{
 				return;
 			}
-			Console.WriteLine(string.Format("Screen {0}: SFT.", BitConverter.ToUInt16(ControllerAddress, 0)));
+			int screen = BitConverter.ToUInt16(ControllerAddress, 0);
+			Console.WriteLine(string.Format("Screen {0}: SFT. (StartFileTransf)", screen));
 			StartFileTransf startFileTransf = new StartFileTransf();
 			byte[] array = Send(startFileTransf.Serialize());
-			if (array.Length == 0)
+			if (array == null || array.Length == 0)
 			{
-				throw new Exception();
+				Console.WriteLine(string.Format("Screen {0}: GAGAL di SFT. Panel tidak menjawab StartFileTransf.", screen));
+				throw new Exception("SFT failed");
 			}
-			Console.WriteLine(string.Format("Screen {0}: RDB.", BitConverter.ToUInt16(ControllerAddress, 0)));
+			Console.WriteLine(string.Format("Screen {0}: SFT OK, respons {1} byte.", screen, array.Length));
+
+			Console.WriteLine(string.Format("Screen {0}: RDB. (StartReadDir)", screen));
 			StartReadDir startReadDir = new StartReadDir();
 			startReadDir.FileType = 0;
 			startReadDir.DirSize = 5;
 			array = Send(startReadDir.Serialize());
-			if (array.Length == 0)
+			if (array == null || array.Length == 0)
 			{
-				throw new Exception();
+				Console.WriteLine(string.Format("Screen {0}: GAGAL di RDB. Panel tidak menjawab StartReadDir.", screen));
+				throw new Exception("RDB failed");
 			}
+			Console.WriteLine(string.Format("Screen {0}: RDB OK, respons {1} byte.", screen, array.Length));
+
 			List<FileInfo> list = new List<FileInfo>();
 			bool flag = false;
 			int dirOffset = 0;
+			int dirRound = 0;
 			while (!flag)
 			{
+				dirRound++;
+				Console.WriteLine(string.Format("Screen {0}: ReadDirBlock #{1}, offset={2}.", screen, dirRound, dirOffset));
 				ReadDirBlock readDirBlock = new ReadDirBlock();
 				readDirBlock.DirOffset = dirOffset;
 				ReturnDirBlock returnDirBlock = new ReturnDirBlock();
-				returnDirBlock.Deserialize(Send(readDirBlock.Serialize()));
+				byte[] dirResp = Send(readDirBlock.Serialize());
+				if (dirResp == null || dirResp.Length == 0)
+				{
+					Console.WriteLine(string.Format("Screen {0}: GAGAL di ReadDirBlock #{1}.", screen, dirRound));
+					throw new Exception("ReadDirBlock failed");
+				}
+				returnDirBlock.Deserialize(dirResp);
+				Console.WriteLine(string.Format("Screen {0}: ReadDirBlock #{1} OK, {2} file, last={3}.", screen, dirRound, returnDirBlock.Files.Count, returnDirBlock.LastBlockFlag));
 				list.AddRange(returnDirBlock.Files);
 				dirOffset = returnDirBlock.DirOffset;
 				flag = returnDirBlock.LastBlockFlag == 1;
 			}
 			int num = pfs.Sum((BxProgramFile f) => f.Len);
 			long num2 = list.Sum((FileInfo f) => f.FileLen);
-			Console.WriteLine(string.Format("Screen {0}: GMV.", BitConverter.ToUInt16(ControllerAddress, 0)));
+			Console.WriteLine(string.Format("Screen {0}: GMV. (GetMemVolume) need={1}, existing={2}", screen, num, num2));
 			GetMemVolume getMemVolume = new GetMemVolume();
 			ReturnMemVolume returnMemVolume = new ReturnMemVolume();
-			returnMemVolume.Deserialize(Send(getMemVolume.Serialize()));
+			byte[] memResp = Send(getMemVolume.Serialize());
+			if (memResp == null || memResp.Length == 0)
+			{
+				Console.WriteLine(string.Format("Screen {0}: GAGAL di GMV. Panel tidak menjawab GetMemVolume.", screen));
+				throw new Exception("GMV failed");
+			}
+			returnMemVolume.Deserialize(memResp);
+			Console.WriteLine(string.Format("Screen {0}: GMV OK, available={1}.", screen, returnMemVolume.AvailableMemVolume));
 			if (num >= returnMemVolume.AvailableMemVolume + num2)
 			{
+				Console.WriteLine(string.Format("Screen {0}: GAGAL, memori tidak cukup. need={1}, avail+exist={2}.", screen, num, returnMemVolume.AvailableMemVolume + num2));
 				throw new Exception("MEM not enough.");
 			}
 			int num3 = 1024;
 			foreach (BxProgramFile pf in pfs)
 			{
-				Console.WriteLine(string.Format("Screen {0}: SWF.", BitConverter.ToUInt16(ControllerAddress, 0)));
+				Console.WriteLine(string.Format("Screen {0}: SWF. (StartWriteFile) name={1}, len={2}", screen, pf.Name, pf.Len));
 				StartWriteFile startWriteFile = new StartWriteFile(true);
 				startWriteFile.FileName = pf.Name;
 				startWriteFile.FileType = pf.Type;
@@ -353,7 +398,6 @@ namespace TJBX
 				startWriteFile.Overwrite = 1;
 				startWriteFile.CRC = pf.CRC;
 				Send(startWriteFile.Serialize());
-				Console.WriteLine(string.Format("Screen {0}: WFB.", BitConverter.ToUInt16(ControllerAddress, 0)));
 				int num4 = pf.Len / num3;
 				int num5 = pf.Len % num3;
 				if (num5 != 0)
@@ -364,6 +408,7 @@ namespace TJBX
 				{
 					num5 = num3;
 				}
+				Console.WriteLine(string.Format("Screen {0}: WFB. (WriteFileBlock) {1} blok.", screen, num4));
 				WriteFileBlock writeFileBlock = new WriteFileBlock();
 				writeFileBlock.FileName = pf.Name;
 				for (int num6 = 0; num6 < num4; num6++)
@@ -373,12 +418,14 @@ namespace TJBX
 					writeFileBlock.LastBlockFlag = (flag2 ? 1 : 0);
 					writeFileBlock.FileOffset = num6 * num3;
 					writeFileBlock.Data = data;
+					Console.WriteLine(string.Format("Screen {0}: WFB blok {1}/{2}, offset={3}, size={4}, last={5}", screen, num6 + 1, num4, num6 * num3, data.Length, flag2));
 					Send(writeFileBlock.Serialize());
 				}
 			}
-			Console.WriteLine(string.Format("Screen {0}: EFT.", BitConverter.ToUInt16(ControllerAddress, 0)));
+			Console.WriteLine(string.Format("Screen {0}: EFT. (EndFileTransf)", screen));
 			EndFileTransf endFileTransf = new EndFileTransf();
 			Send(endFileTransf.Serialize());
+			Console.WriteLine(string.Format("Screen {0}: Selesai.", screen));
 		}
 	}
 }
