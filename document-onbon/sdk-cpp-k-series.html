@@ -1,0 +1,2512 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        <meta name="author" content="ONBON Team">
+        <link rel="canonical" href="https://doc.onbonbx.com/zh/k/c/">
+        <link rel="shortcut icon" href="../../../img/favicon.ico">
+        <title>C/C++ - ONBON Docs</title>
+        <link href="../../../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../../../css/font-awesome.min.css" rel="stylesheet">
+        <link href="../../../css/base.css" rel="stylesheet">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.5.0/styles/github.min.css">
+        <link href="../../../css/extra.css" rel="stylesheet">
+
+        <script src="../../../js/jquery-1.10.2.min.js" defer></script>
+        <script src="../../../js/bootstrap.min.js" defer></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.5.0/highlight.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.5.0/languages/yaml.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.5.0/languages/django.min.js"></script>
+        <script>hljs.initHighlightingOnLoad();</script>
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-274394082"></script>
+        <script>
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+
+          gtag('config', 'G-274394082');
+        </script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="../../..">ONBON Docs</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbar-collapse">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="navitem">
+                                <a href="../../.." class="nav-link">主页</a>
+                            </li>
+                            <li class="dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown">全彩播放器系列 <b class="caret"></b></a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../../y/y/" class="dropdown-item">开发指南</a>
+</li>
+                                    
+<li>
+    <a href="../../y/java/" class="dropdown-item">JAVA</a>
+</li>
+                                    
+<li>
+    <a href="../../y/c/" class="dropdown-item">C/C++</a>
+</li>
+                                    
+<li>
+    <a href="../../y/csharp/" class="dropdown-item">C#</a>
+</li>
+                                    
+<li>
+    <a href="../../y/potocol/" class="dropdown-item">开发协议</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown">单双色系列 <b class="caret"></b></a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../../dual/dual/" class="dropdown-item">开发指南</a>
+</li>
+                                    
+<li>
+    <a href="../../dual/java/" class="dropdown-item">JAVA</a>
+</li>
+                                    
+<li>
+    <a href="../../dual/c/" class="dropdown-item">C/C++</a>
+</li>
+                                    
+<li>
+    <a href="../../dual/csharp/" class="dropdown-item">C#</a>
+</li>
+                                    
+<li>
+    <a href="../../dual/potocol/" class="dropdown-item">开发协议</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="dropdown active">
+                                <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown">字库系列 <b class="caret"></b></a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../k/" class="dropdown-item">开发指南</a>
+</li>
+                                    
+<li>
+    <a href="../java/" class="dropdown-item">JAVA</a>
+</li>
+                                    
+<li>
+    <a href="./" class="dropdown-item active">C/C++</a>
+</li>
+                                    
+<li>
+    <a href="../csharp/" class="dropdown-item">C#</a>
+</li>
+                                    
+<li>
+    <a href="../potocol/" class="dropdown-item">开发协议</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown">常用工具 <b class="caret"></b></a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../../tool/wireshark/" class="dropdown-item">网络抓包</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="navitem">
+                                <a href="../../about/about/" class="nav-link">关于我们</a>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ml-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-toggle="modal" data-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                            <li class="nav-item">
+                                <a rel="prev" href="../java/" class="nav-link">
+                                    <i class="fa fa-arrow-left"></i> Previous
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a rel="next" href="../csharp/" class="nav-link">
+                                    Next <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="https://github.com/onbonlab/onbonlab.github.io.git/edit/master/docs/zh/k/c.md" class="nav-link"><i class="fa fa-github"></i> Edit on GitHub</a>
+                            </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-light navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-toggle="collapse" data-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-secondary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-level="1"><a href="#cc-sdk-" class="nav-link">C/C++ SDK 使用说明 - 字库系列</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-level="2"><a href="#1" class="nav-link">1. 平台支持</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#2-sdk" class="nav-link">2. 获取 SDK</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#3" class="nav-link">3. 错误码及说明</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#4" class="nav-link">4. 显示屏初始化说明</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#5-api" class="nav-link">5. API调用顺序</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#6" class="nav-link">6. 函数说明</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#_1" class="nav-link">附录</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="cc-sdk-">C/C++ SDK 使用说明 - 字库系列<a class="headerlink" href="#cc-sdk-" title="Permanent link"></a></h1>
+<h2 id="1">1. 平台支持<a class="headerlink" href="#1" title="Permanent link"></a></h2>
+<p>本项目由纯C++编写， 因此，其可以正常运行于Windows, Linux平台。本文档主要针对动态链接库（C++）开发的相关说明，需要协议开发请使用我们提供的<a href="../potocol/">协议文档</a>进行开发。如果你想尽快开发出一个能简单控制的软件，建议按以下流程阅读本文档后进行软件开发。</p>
+<ul>
+<li>获取SDK</li>
+<li>阅读错误码及说明</li>
+<li>阅读API调用顺序</li>
+<li>阅读函数说明</li>
+</ul>
+<h2 id="2-sdk">2. 获取 SDK<a class="headerlink" href="#2-sdk" title="Permanent link"></a></h2>
+<p>您可以从以下链接下载本 SDK：</p>
+<p><a href="https://github.com/onbonlab/bx.k.cplus.git">Download SDK</a></p>
+<h2 id="3">3. 错误码及说明<a class="headerlink" href="#3" title="Permanent link"></a></h2>
+<p>动态库中每个接口函数最后都返回函数执行结果，用户可根据函数执行结果查找判断该函数的执行情况。</p>
+<h3 id="31"><em>3.1错误状态</em><a class="headerlink" href="#31" title="Permanent link"></a></h3>
+<table>
+<thead>
+<tr>
+<th>错误名称</th>
+<th>代码</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ERR_NO</td>
+<td>0</td>
+<td>没有错误</td>
+</tr>
+<tr>
+<td>ERR_OUTOFGROUP</td>
+<td>1</td>
+<td>Command Group Error</td>
+</tr>
+<tr>
+<td>ERR_NOCMD</td>
+<td>2</td>
+<td>Command Not Found</td>
+</tr>
+<tr>
+<td>ERR_BUSY</td>
+<td>3</td>
+<td>The Contorller is busy now</td>
+</tr>
+<tr>
+<td>ERR_MEMORYVOLUME</td>
+<td>4</td>
+<td>Out of the Memory Volume</td>
+</tr>
+<tr>
+<td>ERR_CCHECKSUM</td>
+<td>5</td>
+<td>CRC16 Checksum Error</td>
+</tr>
+<tr>
+<td>ERR_FILENOTEXIST</td>
+<td>6</td>
+<td>File Not Exist</td>
+</tr>
+<tr>
+<td>ERR_FLASH</td>
+<td>7</td>
+<td>Flash Access Error</td>
+</tr>
+<tr>
+<td>ERR_FILE_DOWNLOAD</td>
+<td>8</td>
+<td>File Download Error</td>
+</tr>
+<tr>
+<td>ERR_FILE_NAME</td>
+<td>9</td>
+<td>File Name Error</td>
+</tr>
+<tr>
+<td>ERR_FILE_TYPE</td>
+<td>10</td>
+<td>File Type Error</td>
+</tr>
+<tr>
+<td>ERR_FILE_CRC16</td>
+<td>11</td>
+<td>File CRC16 Error</td>
+</tr>
+<tr>
+<td>ERR_FONT_NOT_EXIST</td>
+<td>12</td>
+<td>Font Library Not Exist</td>
+</tr>
+<tr>
+<td>ERR_FIRMWARE_TYPE</td>
+<td>13</td>
+<td>Firmware Type Error (Check the controller type)</td>
+</tr>
+<tr>
+<td>ERR_DATE_TIME_FORMAT</td>
+<td>14</td>
+<td>Date Time format error</td>
+</tr>
+<tr>
+<td>ERR_FILE_EXIST</td>
+<td>15</td>
+<td>File Exist for File overwrite</td>
+</tr>
+<tr>
+<td>ERR_FILE_BLOCK_NUM</td>
+<td>16</td>
+<td>File block number error</td>
+</tr>
+<tr>
+<td>ERR_COMMUNICATE</td>
+<td>100</td>
+<td>通信失败</td>
+</tr>
+<tr>
+<td>ERR_PROTOCOL</td>
+<td>101</td>
+<td>协议数据不正确</td>
+</tr>
+<tr>
+<td>ERR_TIMEOUT</td>
+<td>102</td>
+<td>通信超时</td>
+</tr>
+<tr>
+<td>ERR_NETCLOSE</td>
+<td>103</td>
+<td>通讯断开</td>
+</tr>
+<tr>
+<td>ERR_INVALID_HAND</td>
+<td>104</td>
+<td>无效句柄</td>
+</tr>
+<tr>
+<td>ERR_PARAMETER</td>
+<td>105</td>
+<td>参数错误</td>
+</tr>
+<tr>
+<td>ERR_SHOULDREPEAT</td>
+<td>106</td>
+<td>需要重复上次的错误包</td>
+</tr>
+<tr>
+<td>ERR_FILE</td>
+<td>107</td>
+<td>无效文件</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4">4. 显示屏初始化说明<a class="headerlink" href="#4" title="Permanent link"></a></h2>
+<p>控制器接入动态库使用的系统前需要首先使用我司提供的 LedshowZK2017软件来进行控制卡
+地址、通讯波特率、网络 IP(如有网口)、端口地址(如有网口)、扫描方式等设置；设置好后就可以再接入本动态库的系统中按照之前设定好的相关参数来设定显示屏的其它参数、信息和命令了。</p>
+<h2 id="5-api">5. API调用顺序<a class="headerlink" href="#5-api" title="Permanent link"></a></h2>
+<h3 id="51"><em>5.1总体次序</em><a class="headerlink" href="#51" title="Permanent link"></a></h3>
+<p>在执行其他操作之前，首先执行函数InitSDK初始化动态库，然后选择通讯模式， 设置不同模式
+下的参数，连接控制器(广播模式执行函数CreateBroadCast，网络固定ip模式执行函数CreateClient，
+网络modbus模式执行函数CreateTcpModbus， 485总线模式执行函数CreateComClient， 串口modbus模式执行函数CreateComModbus)，设置网络超时时间执行函数SetTimeout。 之后可以执行图文区节目（发送节目OFS_SendFileData、删除节目OFS_DeleteFile、锁定/解锁节目SCREEN_LockProgram）、动态区节目（发送节目SCREEN_SendDynamicArea、删除节目SCREEN_DelDynamicArea）、开关（强制开关机SCREEN_ForceOnOff，定时开关机SCREEN_TimeTurnOnOff，取消定时开关机SCREEN_CancelTimeOnOff）、固件查询（查询固件信CON_CheckCurrentFirmware，激活固件CON_FirmwareActivate）、控制器状态查询（CON_ControllerStatus）、 （亮度调整SCREEN_SetBrightness，复位CON_Reset， ping CON_PING， 校时CON_SytemClockCorrect） 等操作。例如RS485模式中函数的调用：</p>
+<pre class="uml-flowchart"><code>​```flow
+st=&gt;start: InitSdk
+op=&gt;operation: CreateBroadCast CreateComModbus CreateClient  CreateTcpModbus CreateComClient 创建连接
+cond=&gt;condition:  sendprogram or senddynamic?
+op1=&gt;operation: OFS_SendFileData 发送数据
+op2=&gt;operation: SendDynamicArea发送动态区
+op3=&gt;operation: SendProgram发送节目
+op4=&gt;operation: Destroy销毁通讯
+e=&gt;end: ReleaseSdk
+st-&gt;op-&gt;cond
+cond(yes)-&gt;op1-&gt;op3
+cond(no)-&gt;op2
+op2-&gt;op4
+op3-&gt;op4
+op4-&gt;e
+​```</code></pre>
+<h2 id="6">6. 函数说明<a class="headerlink" href="#6" title="Permanent link"></a></h2>
+<h3 id="61-initsdk">6.1 InitSdk函数*<a class="headerlink" href="#61-initsdk" title="Permanent link"></a></h3>
+<ul>
+<li>函数</li>
+</ul>
+<div class="highlight"><pre><span></span><code>public static extern void InitSdk(byte minorVer,byte majorVer);
+</code></pre></div>
+<ul>
+<li>参数</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>minorVer</td>
+<td>固定值为2，不能改变，无意义</td>
+</tr>
+<tr>
+<td>majorVer</td>
+<td>固定值为2，不能改变，无意义</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>说明</li>
+</ul>
+<p>初始化动态库</p>
+<h3 id="62-releasesdk"><em>6.2 ReleaseSdk函数</em><a class="headerlink" href="#62-releasesdk" title="Permanent link"></a></h3>
+<ul>
+<li>函数
+<div class="highlight"><pre><span></span><code>public static extern void ReleaseSdk();
+</code></pre></div></li>
+<li>参数</li>
+</ul>
+<p>无
+- 说明</p>
+<p>释放动态库</p>
+<h3 id="63-createbroadcast"><em>6.3 CreateBroadCast函数</em><a class="headerlink" href="#63-createbroadcast" title="Permanent link"></a></h3>
+<ul>
+<li>函数</li>
+</ul>
+<p><div class="highlight"><pre><span></span><code>public static extern uint CreateBroadCast(byte[] broad_ip,uint broad_port,
+bx_5k_card_type card_type,int mode);
+</code></pre></div>
+- 参数</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>broad_ip</td>
+<td>广播IP</td>
+</tr>
+<tr>
+<td>broad_port</td>
+<td>端口号</td>
+</tr>
+<tr>
+<td>card_type</td>
+<td>控制卡类型 枚举类型</td>
+</tr>
+<tr>
+<td>mode</td>
+<td>显⽰模式：0普通模式 ； 1动态模式（动态区优先节⽬显⽰）</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>说明</li>
+</ul>
+<p>通过广播模式连接控制卡，设置广播IP、端口号、控制卡类型</p>
+<h3 id="64-createclient"><em>6.4 CreateClient函数</em><a class="headerlink" href="#64-createclient" title="Permanent link"></a></h3>
+<ul>
+<li>函数
+<div class="highlight"><pre><span></span><code>public static extern uint CreateClient(byte[] led_ip,uint led_port,bx_5k_card_type card_type,int tmout_sec,int mode,CallBackClientClose pCloseFunc);
+</code></pre></div></li>
+<li>参数</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>led_ip</td>
+<td>控制卡IP</td>
+</tr>
+<tr>
+<td>led_port</td>
+<td>端口号</td>
+</tr>
+<tr>
+<td>card_type</td>
+<td>控制卡型号 枚举类型</td>
+</tr>
+<tr>
+<td>tmout_sec</td>
+<td>创建连接超时时间</td>
+</tr>
+<tr>
+<td>mode</td>
+<td>显⽰模式：0普通模式 ； 1动态模式（动态区优先节⽬显⽰）</td>
+</tr>
+<tr>
+<td>pCloseFunc</td>
+<td>回调函数，参数值为null</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>说明</li>
+</ul>
+<p>通过网络固定IP模式连接控制卡，设置控制卡IP、端口号、控制卡类型，回调函数：
+<div class="highlight"><pre><span></span><code>[System.Runtime.InteropServices.UnmanagedFunctionPointerAttribute(System.Runtime.InteropServices.CallingConvention.StdCall)]
+public delegate void CallBackClientClose(uint hand, int err);
+</code></pre></div></p>
+<h3 id="65-createtcpmodbus"><em>6.5 CreateTcpModbus函数</em><a class="headerlink" href="#65-createtcpmodbus" title="Permanent link"></a></h3>
+<ul>
+<li>函数</li>
+</ul>
+<p><div class="highlight"><pre><span></span><code>public static extern uint CreateTcpModbus(byte[]led_ip,bx_5k_card_type card_type,CallBackClientClose pCloseFunc);
+</code></pre></div>
+- 参数</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>led_ip</td>
+<td>控制卡IP</td>
+</tr>
+<tr>
+<td>card_type</td>
+<td>控制卡型号 枚举类型</td>
+</tr>
+<tr>
+<td>pCloseFunc</td>
+<td>回调函数，参数值为null</td>
+</tr>
+<tr>
+<td>- 说明[不支持使用]</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>通过网络 modbus 模式连接控制卡，设置控制卡 IP， 选择控制卡， 回调函数：
+<div class="highlight"><pre><span></span><code>[System.Runtime.InteropServices.UnmanagedFunctionPointerAttribute(System.Runtime.InteropServices.CallingConvention.StdCall)]
+public delegate void CallBackClientClose(uint hand, int err); 
+</code></pre></div></p>
+<h3 id="56-createcomclient"><em>5.6 CreateComClient函数</em><a class="headerlink" href="#56-createcomclient" title="Permanent link"></a></h3>
+<ul>
+<li>函数</li>
+</ul>
+<p><div class="highlight"><pre><span></span><code>public static extern uint CreateComClient (byte com,uint baudrate,bx_5k_card_type card_type card_type,int mode,ushort ScreenID);
+</code></pre></div>
+- 参数</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>com</td>
+<td>串口号</td>
+</tr>
+<tr>
+<td>baudrate</td>
+<td>波特率</td>
+</tr>
+<tr>
+<td>card_type</td>
+<td>控制卡型号 枚举类型</td>
+</tr>
+<tr>
+<td>mode</td>
+<td>显⽰模式：0普通模式 ； 1动态模式（动态区优先节⽬显⽰）</td>
+</tr>
+<tr>
+<td>ScreenID</td>
+<td>屏号</td>
+</tr>
+<tr>
+<td>- 说明</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>通过串口连接控制卡，设置控制卡串口号、波特率、控制卡型号和屏号。</p>
+<h3 id="57-createcommodbus"><em>5.7 CreateComModbus函数</em><a class="headerlink" href="#57-createcommodbus" title="Permanent link"></a></h3>
+<ul>
+<li>函数</li>
+</ul>
+<p><div class="highlight"><pre><span></span><code>public static extern uint CreateComModbus(byte com,uint baudrate,serial_parity Parity,serial_databits DataBits ,serial_stopbits StopBits,bx_5k_card_type card_type,ushort ScreenID);
+</code></pre></div>
+- 参数</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>com</td>
+<td>串口号</td>
+</tr>
+<tr>
+<td>baudrate</td>
+<td>波特率</td>
+</tr>
+<tr>
+<td>Parity</td>
+<td>串口校验模式 枚举类型 serial_parity</td>
+</tr>
+<tr>
+<td>DataBits</td>
+<td>串口数据位 枚举类型serial_databits</td>
+</tr>
+<tr>
+<td>StopBits</td>
+<td>串口停止位 枚举类型serial_stopsbits</td>
+</tr>
+<tr>
+<td>card_type</td>
+<td>控制卡型号 枚举类型</td>
+</tr>
+<tr>
+<td>ScreenID</td>
+<td>屏号</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>说明【不支持使用】</li>
+</ul>
+<p>通过串口Modbus模式连接控制卡，设置控制卡串口号、波特率、校验模式、串口数据位、串口停止位、控制卡型号、屏号。</p>
+<h3 id="58-destroy"><em>5.8 Destroy函数</em><a class="headerlink" href="#58-destroy" title="Permanent link"></a></h3>
+<ul>
+<li>函数</li>
+</ul>
+<div class="highlight"><pre><span></span><code>public static extern void Destroy(uint dwHand);
+</code></pre></div>
+<ul>
+<li>参数</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>dwHand</td>
+<td>连接控制卡函数的返回值</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>说明</li>
+</ul>
+<p>销毁通讯</p>
+<h3 id="59-settimeout"><em>5.9 SetTimeOut函数</em><a class="headerlink" href="#59-settimeout" title="Permanent link"></a></h3>
+<ul>
+<li>函数</li>
+</ul>
+<div class="highlight"><pre><span></span><code>public static extern void SetTimeOut(uint dwHand,uint nSec);
+</code></pre></div>
+<ul>
+<li>参数</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>dwHand</td>
+<td>连接控制卡函数的返回值</td>
+</tr>
+<tr>
+<td>nSec</td>
+<td>设计超时时间，单位为s</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>说明</li>
+</ul>
+<p>连接控制卡后，通过调用该函数设置通讯超时时间</p>
+<h3 id="510-con_ping"><em>5.10 CON_PING函数</em><a class="headerlink" href="#510-con_ping" title="Permanent link"></a></h3>
+<ul>
+<li>函数</li>
+</ul>
+<div class="highlight"><pre><span></span><code>public static extern int CON_PING(uint dwHand);
+</code></pre></div>
+<ul>
+<li>参数</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>dwHand</td>
+<td>连接控制卡函数的返回值</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>返回值</li>
+</ul>
+<p>详见错误码及说明
+- 说明</p>
+<p>若ping命令执行成功，说明与控制卡通信成功</p>
+<h3 id="511-con_reset"><em>5.11 CON_ReSet函数</em><a class="headerlink" href="#511-con_reset" title="Permanent link"></a></h3>
+<ul>
+<li>函数</li>
+</ul>
+<p><div class="highlight"><pre><span></span><code>public static extern int CON_ReSet(uint dwHand);
+</code></pre></div>
+- 参数</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>dwHand</td>
+<td>连接控制卡函数的返回值</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>返回值</li>
+</ul>
+<p>详见错误码及说明
+- 说明</p>
+<p>复位，控制器连接接收到系统复位命令后，擦除FirmWare文件外的所有数据文件，然后复位CPU。</p>
+<h3 id="512-con_controllerstatus"><em>5.12 CON_ControllerStatus函数</em><a class="headerlink" href="#512-con_controllerstatus" title="Permanent link"></a></h3>
+<ul>
+<li>函数</li>
+</ul>
+<p><div class="highlight"><pre><span></span><code>public static extern int CON_ControllerStatus(uint dwHand,byte[] pStatus,ref ushort len);
+</code></pre></div>
+- 参数</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>dwHand</td>
+<td>连接控制卡函数的返回值</td>
+</tr>
+<tr>
+<td>pStatus</td>
+<td>具体见代码 控制器查询状态</td>
+</tr>
+<tr>
+<td>len</td>
+<td>设置默认为0</td>
+</tr>
+<tr>
+<td>- 返回值</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>详见错误码及说明
+- 说明</p>
+<p>查询控制器当前的图文节目(个数和节目名)、动态节目(列表和个数)、开机状态、亮度值、以
+及控制卡时间。</p>
+<h3 id="513-con_checkcurrentfont"><em>5.13 CON_CheckCurrentFont函数</em><a class="headerlink" href="#513-con_checkcurrentfont" title="Permanent link"></a></h3>
+<ul>
+<li>函数</li>
+</ul>
+<p><div class="highlight"><pre><span></span><code>public static extern int CON_CurrentCustomer(uint dwHand,byte [] fontStatus,ref ushort len);
+</code></pre></div>
+- 参数</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>dwHand</td>
+<td>连接控制卡函数的返回值</td>
+</tr>
+<tr>
+<td>fontStatus</td>
+<td>字库状态</td>
+</tr>
+<tr>
+<td>len</td>
+<td>设置默认为0</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>返回值</li>
+</ul>
+<p>详见错误码及说明
+- 说明</p>
+<p>查询字库信息</p>
+<h3 id="514-con_checkcurrentcustomer"><em>5.14 CON_CheckCurrentCustomer</em><a class="headerlink" href="#514-con_checkcurrentcustomer" title="Permanent link"></a></h3>
+<ul>
+<li>函数</li>
+</ul>
+<p><div class="highlight"><pre><span></span><code>public static extern int CON_CheckCurrentCustomer(uint dwHand,byte[] CustomerStatus,ref ushort len);
+</code></pre></div>
+- 参数</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>dwHand</td>
+<td>连接控制卡函数的返回值</td>
+</tr>
+<tr>
+<td>CustomerStatus</td>
+<td>回读的客户信息</td>
+</tr>
+<tr>
+<td>len</td>
+<td>默认设置为0</td>
+</tr>
+<tr>
+<td>- 返回值</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>详见错误码及说明
+- 说明</p>
+<p>回读客户信息</p>
+<h3 id="515-con_readscreen"><em>5.15 CON_ReadScreen函数</em><a class="headerlink" href="#515-con_readscreen" title="Permanent link"></a></h3>
+<ul>
+<li>函数
+<div class="highlight"><pre><span></span><code>public static extern int CON_ReadScreen(uint dwHand,byte[] ScreenStatus,ref ushort len);
+</code></pre></div></li>
+<li>参数</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>dwHand</td>
+<td>连接控制卡函数的返回值</td>
+</tr>
+<tr>
+<td>ScreenStatus</td>
+<td>屏幕状态</td>
+</tr>
+<tr>
+<td>len</td>
+<td>设置默认为0</td>
+</tr>
+<tr>
+<td>- 返回值</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>详见错误码及说明</p>
+<ul>
+<li>说明</li>
+</ul>
+<p>参数回读</p>
+<h3 id="516-con_systemclockcorrect"><em>5.16 CON_SystemClockCorrect函数</em><a class="headerlink" href="#516-con_systemclockcorrect" title="Permanent link"></a></h3>
+<ul>
+<li>函数</li>
+</ul>
+<p><div class="highlight"><pre><span></span><code>public static extern int CON_SystemClockCorrect(uint dwHand);
+</code></pre></div>
+- 参数</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>dwHand</td>
+<td>连接控制卡函数的返回值</td>
+</tr>
+<tr>
+<td>- 返回值</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>详见错误码及说明</p>
+<ul>
+<li>说明</li>
+</ul>
+<p>校正系统时间</p>
+<h3 id="517-con_checkcurrentfirmware"><em>5.17 CON_CheckCurrentFirmware</em><a class="headerlink" href="#517-con_checkcurrentfirmware" title="Permanent link"></a></h3>
+<ul>
+<li>函数</li>
+</ul>
+<p><div class="highlight"><pre><span></span><code>public static extern int CON_CheckCurrentFirmware(uint dwHand,byte [] FirmwareVersion,byte[] FirmwareDateTime);
+</code></pre></div>
+- 参数</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>dwHand</td>
+<td>连接控制卡函数的返回值</td>
+</tr>
+<tr>
+<td>FirmwareVersion</td>
+<td>固件版本号</td>
+</tr>
+<tr>
+<td>FirmwareDateTime</td>
+<td>固件时间</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>返回值</li>
+</ul>
+<p>详见错误码及说明
+- 说明</p>
+<p>查询固件版本号</p>
+<h3 id="518-con_firmwareactivate"><em>5.18 CON_FirmwareActivate函数</em><a class="headerlink" href="#518-con_firmwareactivate" title="Permanent link"></a></h3>
+<ul>
+<li>函数</li>
+</ul>
+<p><div class="highlight"><pre><span></span><code>public static extern int CON_FirmwareActivate(uint dwHand,byte [] FirmwareName);
+</code></pre></div>
+- 参数</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>dwHand</td>
+<td>连接控制卡函数的返回值</td>
+</tr>
+<tr>
+<td>FirmwareName</td>
+<td>固件名</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>返回值</li>
+</ul>
+<p>详见错误码及说明
+- 说明</p>
+<p>激活固件</p>
+<h3 id="519-con_setscreenid"><em>5.19 CON_SetScreenID函数</em><a class="headerlink" href="#519-con_setscreenid" title="Permanent link"></a></h3>
+<ul>
+<li>函数</li>
+</ul>
+<p><div class="highlight"><pre><span></span><code>public static extern int CON_SetScreenID(uint dwHand, ushort newScreenID);
+</code></pre></div>
+- 参数</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>dwHand</td>
+<td>连接控制卡函数的返回值</td>
+</tr>
+<tr>
+<td>newScreenID</td>
+<td>屏号</td>
+</tr>
+<tr>
+<td>- 返回值</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>详见错误码及说明
+- 说明</p>
+<p>设置控制卡屏号</p>
+<h3 id="520-con_readscreenid"><em>5.20 CON_ReadScreenID函数</em><a class="headerlink" href="#520-con_readscreenid" title="Permanent link"></a></h3>
+<ul>
+<li>函数</li>
+</ul>
+<p><div class="highlight"><pre><span></span><code>public static extern int CON_ReadScreenID(uint dwHand,ref ushort pScreenID);
+</code></pre></div>
+- 参数</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>dwHand</td>
+<td>连接控制卡函数的返回值</td>
+</tr>
+<tr>
+<td>pScreenID</td>
+<td>回读的屏号</td>
+</tr>
+<tr>
+<td>- 返回值</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>详见错误码及说明
+- 说明</p>
+<p>读取控制卡屏号</p>
+<h3 id="521-screen_forceonoff"><em>5.21 SCREEN_ForceOnOff函数</em><a class="headerlink" href="#521-screen_forceonoff" title="Permanent link"></a></h3>
+<ul>
+<li>函数</li>
+</ul>
+<p><div class="highlight"><pre><span></span><code>public static extern int SCREEN_ForceOnOff(uint dwHand,byte OnOffFlag);
+</code></pre></div>
+- 参数</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>dwHand</td>
+<td>连接控制卡函数的返回值</td>
+</tr>
+<tr>
+<td>OnOffFlag</td>
+<td>开关标志1标示开2标示关</td>
+</tr>
+<tr>
+<td>- 返回值</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>详见错误码及说明
+- 说明</p>
+<p>强制开关机</p>
+<h3 id="522-screen_timeturnonoff"><em>5.22 SCREEN_TimeTurnOnOff函数</em><a class="headerlink" href="#522-screen_timeturnonoff" title="Permanent link"></a></h3>
+<ul>
+<li>函数</li>
+</ul>
+<p><div class="highlight"><pre><span></span><code>public static extern int SCREEN_TimeTurnOnOff(uint dwHand,byte[] pTimer,int nGroup);
+</code></pre></div>
+- 参数</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>dwHan</td>
+<td>连接控制卡函数的返回值</td>
+</tr>
+<tr>
+<td>pTimer</td>
+<td>定时器定时开机时间，BCD码标示，格式如下：时（1）+分（1）定时关机时间，BCD码表示，格式如下：时（1）+分（1）</td>
+</tr>
+<tr>
+<td>nGroup</td>
+<td>分组编号</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>返回值</li>
+</ul>
+<p>详见错误码及说明</p>
+<ul>
+<li>说明</li>
+</ul>
+<p>设置定时开关机</p>
+<h3 id="523-screen_setbrigthness"><em>5.23 SCREEN_SetBrigthness函数</em><a class="headerlink" href="#523-screen_setbrigthness" title="Permanent link"></a></h3>
+<ul>
+<li>函数</li>
+</ul>
+<p><div class="highlight"><pre><span></span><code>public static extern int SCREEN_SetBrightness(uint dwHand,byte BrigthnessType,byte CurrentBrigthness,byte [] BrigthnessValue);
+</code></pre></div>
+- 参数</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>dwHand</td>
+<td>连接控制卡函数的返回值</td>
+</tr>
+<tr>
+<td>BrigthnessType</td>
+<td>亮度调整方式 0x01—强制调节亮度 0x02—定时调节亮度</td>
+</tr>
+<tr>
+<td>CurrentBrigthness</td>
+<td>当前亮度，强制调节亮度时有效，亮度值为0-15共16级。亮度值为15时亮度最高</td>
+</tr>
+<tr>
+<td>BrigthnessValue</td>
+<td>亮度值列表，用于定时调亮把一天分为48个时段，每30分钟为一个时段，此处48个字节为每个时段的亮度值</td>
+</tr>
+<tr>
+<td>- 返回值</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>详见错误码及说明
+- 说明</p>
+<p>调整屏幕亮度值</p>
+<h3 id="524-screen_setwaittime"><em>5.24 SCREEN_SetWaitTime函数</em><a class="headerlink" href="#524-screen_setwaittime" title="Permanent link"></a></h3>
+<ul>
+<li>函数</li>
+</ul>
+<p><div class="highlight"><pre><span></span><code>public static extern int SCREEN_SetWaitTime(uint dwHand,byte WaitTime);
+</code></pre></div>
+- 参数</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>dwHand</td>
+<td>连接控制器函数的返回值</td>
+</tr>
+<tr>
+<td>WaitTime</td>
+<td>等待时间</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>返回值</li>
+</ul>
+<p>详见错误码及说明</p>
+<ul>
+<li>说明</li>
+</ul>
+<p>设置等待时间</p>
+<h3 id="525-screen_lockprogram"><em>5.25 SCREEN_LockProgram函数</em><a class="headerlink" href="#525-screen_lockprogram" title="Permanent link"></a></h3>
+<ul>
+<li>函数</li>
+</ul>
+<p><div class="highlight"><pre><span></span><code>public static extern int SCREEN_LockProgram(uint dwHand,byte LockFlag,byte StoreMode,byte[] ProgramFileName);
+</code></pre></div>
+- 参数</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>dwHand</td>
+<td>连接控制卡函数的返回值</td>
+</tr>
+<tr>
+<td>LockFlag</td>
+<td>当前图文节目锁定为1，解锁为0</td>
+</tr>
+<tr>
+<td>StoreMode</td>
+<td>默认为0</td>
+</tr>
+<tr>
+<td>ProgramFileName</td>
+<td>当前显示的图文节目名</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>返回值</li>
+</ul>
+<p>详见错误码及说明
+- 说明</p>
+<p>该函数是锁定或解锁当前图文节目，若为是锁定节目则函数参数 LockFlag=1；解锁 LockFlag=0</p>
+<h3 id="526-screen_deldynamicarea"><em>5.26 SCREEN_DelDynamicArea函数</em><a class="headerlink" href="#526-screen_deldynamicarea" title="Permanent link"></a></h3>
+<ul>
+<li>函数</li>
+</ul>
+<p><div class="highlight"><pre><span></span><code>public static extern int DelDynamicArea(uint dwHand,byte DeleteAreaId);
+</code></pre></div>
+- 参数</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>dwHand</td>
+<td>连接控制卡函数的返回值</td>
+</tr>
+<tr>
+<td>DeleteAreaId</td>
+<td>要删除的动态区编号</td>
+</tr>
+<tr>
+<td>- 返回值</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>详见错误码及说明</p>
+<ul>
+<li>说明</li>
+</ul>
+<p>删除动态区</p>
+<h3 id="527-screen_senddynamicarea"><em>5.27  SCREEN_SendDynamicArea函数</em><a class="headerlink" href="#527-screen_senddynamicarea" title="Permanent link"></a></h3>
+<ul>
+<li>函数</li>
+</ul>
+<p><div class="highlight"><pre><span></span><code>public static extern int SCREEN_SendDynamicArea(uint dwHand,bx_5k_area_header header,ushort TextLen,byte[] AreaText);
+</code></pre></div>
+- 参数</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>dwHand</td>
+<td>连接控制卡函数的返回值</td>
+</tr>
+<tr>
+<td>header</td>
+<td>结构体类型bx_5k_area_header,动态区数据参数，参数设置见区域数据格式设置</td>
+</tr>
+<tr>
+<td>TextLen</td>
+<td>动态区数据长度</td>
+</tr>
+<tr>
+<td>AreaText</td>
+<td>动态区数据</td>
+</tr>
+<tr>
+<td>- 返回值</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>详见错误码及说明</p>
+<ul>
+<li>说明</li>
+</ul>
+<p>发送动态区，该函数向指定的动态区域发送动态区节目，参考“区域数据格式设置”设置相应的参数，添加节目内容，计算内容长度。节目断电后不会保存。</p>
+<h3 id="528-screen_sendsounddynamic"><em>5.28  SCREEN_SendSoundDynamic函数</em><a class="headerlink" href="#528-screen_sendsounddynamic" title="Permanent link"></a></h3>
+<ul>
+<li>函数</li>
+</ul>
+<p><div class="highlight"><pre><span></span><code>public static extern int SCREEN_SendSoundDynamic(uint dwHand, bx_5k_area_header header, ushort TextLen, byte[] AreaText, byte SoundMode, byte SoundPerson, byte SoundVolume, byte SoundSpeed, int sound_len, byte[] sounddata);
+</code></pre></div>
+- 参数</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>dwHand</td>
+<td>连接控制卡函数的返回值</td>
+</tr>
+<tr>
+<td>header</td>
+<td>结构体类型bx_5k_area_header,动态区数据参数，参数设置见区域数据格式设置</td>
+</tr>
+<tr>
+<td>TextLen</td>
+<td>动态区数据长度</td>
+</tr>
+<tr>
+<td>AreaText</td>
+<td>动态区数据</td>
+</tr>
+<tr>
+<td>SoundMode</td>
+<td>声音类型</td>
+</tr>
+<tr>
+<td>SoundPerson</td>
+<td>发音人</td>
+</tr>
+<tr>
+<td>SoundVolume</td>
+<td>音量</td>
+</tr>
+<tr>
+<td>SoundSpeed</td>
+<td>音速</td>
+</tr>
+<tr>
+<td>sound_len</td>
+<td>声音数据长度</td>
+</tr>
+<tr>
+<td>sounddata</td>
+<td>声音数据</td>
+</tr>
+<tr>
+<td>- 返回值</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>详见错误码及说明</p>
+<ul>
+<li>说明</li>
+</ul>
+<p>发送语音动态区</p>
+<h3 id="529-screen_canceltimeonoff"><em>5.29 SCREEN_CancelTimeOnOff函数</em><a class="headerlink" href="#529-screen_canceltimeonoff" title="Permanent link"></a></h3>
+<ul>
+<li>函数</li>
+</ul>
+<p><div class="highlight"><pre><span></span><code>public static extern int SCREEN_CancelTimeOnOff(uint dwHand);
+</code></pre></div>
+- 参数</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>dwHand</td>
+<td>连接控制卡函数的返回值</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>返回值</li>
+</ul>
+<p>详见错误码及说明</p>
+<ul>
+<li>说明</li>
+</ul>
+<p>取消定时开关机</p>
+<h3 id="530-bx5mk_setspecialappdynamic"><em>5.30 BX5MK_SetSpecialAppDynamic函数</em><a class="headerlink" href="#530-bx5mk_setspecialappdynamic" title="Permanent link"></a></h3>
+<ul>
+<li>函数</li>
+</ul>
+<p><div class="highlight"><pre><span></span><code>public static extern int BX5MK_SetSpecialAppDynamic(uint dwHand, ushort AreaX, ushort AreaY, ushort AreaW, ushort AreaH,byte DataType, byte Pagetotal, byte RunState, ushort Timeout, byte SingleLine, byte Lines_sizes, byte NewLine, ushort StayTime);
+</code></pre></div>
+- 参数</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>dwHand</td>
+<td>连接控制卡函数的返回值</td>
+</tr>
+<tr>
+<td>AreaX</td>
+<td>区域的X坐标</td>
+</tr>
+<tr>
+<td>AreaY</td>
+<td>区域的Y坐标</td>
+</tr>
+<tr>
+<td>AreaW</td>
+<td>区域宽度</td>
+</tr>
+<tr>
+<td>AreaH</td>
+<td>区域高度</td>
+</tr>
+<tr>
+<td>DataType</td>
+<td>数据类型 0— 编码格式 1— 点阵格式</td>
+</tr>
+<tr>
+<td>Pagetotal</td>
+<td>区域数据总页数 注意，数据类型为点阵格式时总页数强制为 0</td>
+</tr>
+<tr>
+<td>RunState</td>
+<td>动态区运行模式 0— 动态区数据循环显示。 1— 动态区数据显示完成后静止显示最后一页数 据。 2— 动态区数据循环显示，超过设定时间后数据仍 未更新时删除动态区信息</td>
+</tr>
+<tr>
+<td>TimeOut</td>
+<td>动态区数据超时时间，单位为秒</td>
+</tr>
+<tr>
+<td>SingleLine</td>
+<td>是否单行显示 0x01——单行显示 0x02——多行显示 注意，点阵格式下该参数无效，默认为 0</td>
+</tr>
+<tr>
+<td>Lines_size</td>
+<td>行间距 注意，点阵格式下该参数无效，默认为 0</td>
+</tr>
+<tr>
+<td>NewLine</td>
+<td>是否自动换行 0x01——不自动换行，显示数据在换行时必须插入 换行符 0x02——自动换行，显示内容不需要换行符，但是 只能使用统一的中文字体和英文字体 注意，点阵格式下该参数无效，默认为 0</td>
+</tr>
+<tr>
+<td>StayTime</td>
+<td>显示停留时间，单位为 0.5s 注意，点阵格式下该参数无效，默认为 0。</td>
+</tr>
+<tr>
+<td>- 返回值</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>详见错误码及说明
+- 说明 
+设置特殊动态区（点阵）</p>
+<h3 id="531-bx5mk_sendpagedata"><em>5.31 BX5MK_SendPageData函数</em><a class="headerlink" href="#531-bx5mk_sendpagedata" title="Permanent link"></a></h3>
+<ul>
+<li>函数</li>
+</ul>
+<p><div class="highlight"><pre><span></span><code>public static extern int BX5MK_SendPageData(uint dwHand, byte PageNum, ushort PageDataLen, byte[] PageData);
+</code></pre></div>
+- 参数</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>dwHand</td>
+<td>连接控制卡函数的返回值</td>
+</tr>
+<tr>
+<td>PageNum</td>
+<td>页号，页号从 0 开始递增，不能大于总页数</td>
+</tr>
+<tr>
+<td>PageDataLen</td>
+<td>页数据长度</td>
+</tr>
+<tr>
+<td>PageData</td>
+<td>页数据</td>
+</tr>
+<tr>
+<td>- 返回值</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>详见错误码及说明</p>
+<ul>
+<li>说明
+发送分页数据</li>
+</ul>
+<h3 id="532-bx5mk_sendlatticemessage"><em>5.32 BX5MK_SendLatticeMessage函数</em><a class="headerlink" href="#532-bx5mk_sendlatticemessage" title="Permanent link"></a></h3>
+<ul>
+<li>函数</li>
+</ul>
+<p><div class="highlight"><pre><span></span><code>public static extern int BX5MK_SendLatticeMessage(uint dwHand,byte BlockFlag,ushort BlockAddr,byte[] BlockData,ushort BlockDataLen);
+</code></pre></div>
+- 参数</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>dwHand</td>
+<td>连接控制卡函数的返回值</td>
+</tr>
+<tr>
+<td>BlockFlag</td>
+<td>是否最后一包 0— 不是最后一包 1— 最后一包</td>
+</tr>
+<tr>
+<td>BlockAddr</td>
+<td>包地址，即把点阵信息分成若干包后每包的基址</td>
+</tr>
+<tr>
+<td>BlockData</td>
+<td>包数据，点阵信息分割而得</td>
+</tr>
+<tr>
+<td>BlockDataLen</td>
+<td>数据长度</td>
+</tr>
+<tr>
+<td>- 返回值</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>详见错误码及说明</p>
+<ul>
+<li>说明
+发送点阵信息</li>
+</ul>
+<h3 id="533-bx5mk_delspecialappdynamic"><em>5.33 BX5MK_DelSpecialAppDynamic函数</em><a class="headerlink" href="#533-bx5mk_delspecialappdynamic" title="Permanent link"></a></h3>
+<ul>
+<li>函数</li>
+</ul>
+<p><div class="highlight"><pre><span></span><code>public static extern int BX5MK_DelSpecialAppDynamic(uint dwHand);
+</code></pre></div>
+- 参数</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>dwHand</td>
+<td>连接控制卡函数的返回值</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>返回值</li>
+</ul>
+<p>详见错误码及说明</p>
+<ul>
+<li>说明</li>
+</ul>
+<p>删除特殊动态区</p>
+<h3 id="534-bx5mk_setipaddress"><em>5.34 BX5MK_SetIPAddress函数</em><a class="headerlink" href="#534-bx5mk_setipaddress" title="Permanent link"></a></h3>
+<ul>
+<li>函数</li>
+</ul>
+<p><div class="highlight"><pre><span></span><code>public static extern int BX5MK_SetIPAddress(uint dwHand, byte ConnnectMode, byte[] ip, byte[] SubnetMask, byte[] Gateway, ushort port,byte ServerMode, byte[] ServerIPAddress, ushort ServerPort, byte[] ServerAccessPassword, ushort HeartBeatInterval, byte[] NetID);
+</code></pre></div>
+- 参数</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>dwHand</td>
+<td>连接控制卡函数的返回值</td>
+</tr>
+<tr>
+<td>ConnectMode</td>
+<td>连接方式</td>
+</tr>
+<tr>
+<td>ip</td>
+<td>ip地址</td>
+</tr>
+<tr>
+<td>SubnetMask</td>
+<td>子网掩码</td>
+</tr>
+<tr>
+<td>Getway</td>
+<td>默认网关</td>
+</tr>
+<tr>
+<td>port</td>
+<td>端口号</td>
+</tr>
+<tr>
+<td>ServerMode</td>
+<td>服务器模式是否使能，  1 – 使能，0 – 禁止</td>
+</tr>
+<tr>
+<td>ServerIPAddress</td>
+<td>服务器 IP 地址</td>
+</tr>
+<tr>
+<td>ServerPort</td>
+<td>服务器 端口号</td>
+</tr>
+<tr>
+<td>ServerAccessPassword</td>
+<td>服务器访问密码</td>
+</tr>
+<tr>
+<td>HeartBeatInterval</td>
+<td>心跳时间间隔（单位：秒）</td>
+</tr>
+<tr>
+<td>NetID</td>
+<td>控制器网络 ID</td>
+</tr>
+<tr>
+<td>- 返回值</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>说明
+设置IP地址</li>
+</ul>
+<h3 id="535-bx5mk_setmacaddress"><em>5.35 BX5MK_SetMACAddress函数</em><a class="headerlink" href="#535-bx5mk_setmacaddress" title="Permanent link"></a></h3>
+<ul>
+<li>函数</li>
+</ul>
+<p><div class="highlight"><pre><span></span><code>public static extern int BX5MK_SetMACAddress(uint dwHand,byte[] MAC);
+</code></pre></div>
+- 参数</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>dwHand</td>
+<td>连接控制卡函数的返回值</td>
+</tr>
+<tr>
+<td>MAC</td>
+<td>MAC地址</td>
+</tr>
+<tr>
+<td>- 返回值</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>详见错误码及说明</p>
+<ul>
+<li>说明
+设置MAC地址</li>
+</ul>
+<h3 id="536-ofs_formatting"><em>5.36 OFS_Formatting函数</em><a class="headerlink" href="#536-ofs_formatting" title="Permanent link"></a></h3>
+<ul>
+<li>函数</li>
+</ul>
+<p><div class="highlight"><pre><span></span><code>public static extern int OFS_Formatting(uint dwHand);
+</code></pre></div>
+- 参数</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>dwHand</td>
+<td>连接控制卡函数的返回值</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>返回值</li>
+</ul>
+<p>详见错误码及说明</p>
+<ul>
+<li>说明</li>
+</ul>
+<p>该函数格式化控制卡数据，一般不要轻易格式化。</p>
+<h3 id="537-ofs_deletefile"><em>5.37 OFS_DeleteFile函数</em><a class="headerlink" href="#537-ofs_deletefile" title="Permanent link"></a></h3>
+<ul>
+<li>函数</li>
+</ul>
+<p><div class="highlight"><pre><span></span><code>public static extern int OFS_DeleteFile(uint dwHand,ushort FileNumber,byte[] pFileNameList);
+</code></pre></div>
+- 参数</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>dwHand</td>
+<td>连接控制卡函数的返回值</td>
+</tr>
+<tr>
+<td>FileNumber</td>
+<td>删除当前图文节目个数为1，删除所有节目该参数值为0</td>
+</tr>
+<tr>
+<td>pFileNameList</td>
+<td>删除当前图文节目的节目名，删除所有节目该参数值为null</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>返回值</li>
+</ul>
+<p>详见错误码及说明</p>
+<ul>
+<li>说明</li>
+</ul>
+<p>该函数用来删除图文区节目，若删除当前显示的节目，函数的参数FileName=1，pFileNameList的值为要删除的图文节目名，若删除所有节目，则函数的参数FileName=0，pFileNameList=null</p>
+<h3 id="538-ofs_sendfiledata"><em>5.38 OFS_SendFileData函数</em><a class="headerlink" href="#538-ofs_sendfiledata" title="Permanent link"></a></h3>
+<ul>
+<li>函数</li>
+</ul>
+<p><div class="highlight"><pre><span></span><code>public static extern int OFS_SendFileData(uint dwHand, byte overwrite, byte[] pFileName, ushort DisplayType, byte PlayTimes,byte[] ProgramLife, byte ProgramWeek, byte ProgramTime, byte[] Period, byte AreaNum, byte[] AreaDataList, int AreaDataListLen);
+</code></pre></div>
+- 参数</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>dwHand</td>
+<td>连接控制卡函数的返回值</td>
+</tr>
+<tr>
+<td>overwrite</td>
+<td>设置默认参数为1</td>
+</tr>
+<tr>
+<td>pFileName</td>
+<td>文件名 PXXX XXX为文件编号，ASCII码表示文件名为字符串发送按顺序发送，如“P123”，则先发送“P”最后发送“3”</td>
+</tr>
+<tr>
+<td>DisplayType</td>
+<td>节目播放方式默认设置为0 --顺序播放</td>
+</tr>
+<tr>
+<td>PlayTimes</td>
+<td>节目重复播放次数，默认为1</td>
+</tr>
+<tr>
+<td>ProgramLife</td>
+<td>节目生命周期即有效时间范围，默认设置为programLife= newbyte[8]ProgramLif[0]—ProgramLife[7]=0xff表示播放始终有效</td>
+</tr>
+<tr>
+<td>ProgramWeek</td>
+<td>节目的星期属性，默认设置为1，表示一周都有效</td>
+</tr>
+<tr>
+<td>ProgramTime</td>
+<td>节目定时播放参数，当前为非0，表示非定时</td>
+</tr>
+<tr>
+<td>Period</td>
+<td>节目播放时段，当前设置为null表示全天有效</td>
+</tr>
+<tr>
+<td>AreaNum</td>
+<td>节目播放个数</td>
+</tr>
+<tr>
+<td>AreaDataList</td>
+<td>区域数据参考区域数据格式设置</td>
+</tr>
+<tr>
+<td>AreaDataListLen</td>
+<td>区域数据长度</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>返回值</li>
+</ul>
+<p>详见错误码及说明</p>
+<ul>
+<li>说明</li>
+</ul>
+<p>通过制定的通讯模式连接到控制卡，向指定的图文区域发送图文节目，该节目断电后会自动保存。</p>
+<h3 id="539-ofs_sendfontdata"><em>5.39 OFS_SendFontData函数</em><a class="headerlink" href="#539-ofs_sendfontdata" title="Permanent link"></a></h3>
+<ul>
+<li>函数</li>
+</ul>
+<p><div class="highlight"><pre><span></span><code>public static extern int OFS_SendFontData(uint dwHand, byte overwrite, byte[] pFileName, byte FontWidth, byte FontHeight,byte[] LibData, int LibData_len, byte FontEncode, CloseFunc pCloseFunc);
+</code></pre></div>
+- 参数</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>dwHand</td>
+<td>连接控制卡函数的返回值</td>
+</tr>
+<tr>
+<td>overwrite</td>
+<td>默认1</td>
+</tr>
+<tr>
+<td>pFileName</td>
+<td>文件名</td>
+</tr>
+<tr>
+<td>FontWidth</td>
+<td>字体宽度</td>
+</tr>
+<tr>
+<td>FontHeigth</td>
+<td>字体高度</td>
+</tr>
+<tr>
+<td>LibData</td>
+<td>标准的字库数据格式</td>
+</tr>
+<tr>
+<td>LibData_len</td>
+<td>数据长度</td>
+</tr>
+<tr>
+<td>FontEncode</td>
+<td>字库编码格式。</td>
+</tr>
+<tr>
+<td>pCloseFunc</td>
+<td>回调，详见代码</td>
+</tr>
+<tr>
+<td>- 返回值</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>详见错误码及说明</p>
+<ul>
+<li>说明</li>
+</ul>
+<h3 id="540-ofs_sendfirmwaredata"><em>5.40 OFS_SendFirmwareData函数</em><a class="headerlink" href="#540-ofs_sendfirmwaredata" title="Permanent link"></a></h3>
+<ul>
+<li>函数</li>
+</ul>
+<p><div class="highlight"><pre><span></span><code>public static extern int OFS_SendFirmwareData(uint dwHand,byte overwrite,byte[] pFileName,byte[] pFirmwareData,int FirmwareDataLen,CloseFunc pCloseFunc);
+</code></pre></div>
+- 参数</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>dwHand</td>
+<td>连接控制卡函数的返回值</td>
+</tr>
+<tr>
+<td>overwrite</td>
+<td></td>
+</tr>
+<tr>
+<td>pFileName</td>
+<td>文件名</td>
+</tr>
+<tr>
+<td>pFirmwareData</td>
+<td>要发送的数据</td>
+</tr>
+<tr>
+<td>pFirmwareDataLne</td>
+<td>数据长度</td>
+</tr>
+<tr>
+<td>pCloseFunc</td>
+<td>回调，详见代码</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>返回值</li>
+</ul>
+<p>详见错误码及说明</p>
+<ul>
+<li>说明</li>
+</ul>
+<h3 id="541-ofs_sendscreendata"><em>5.41 OFS_SendScreenData函数</em><a class="headerlink" href="#541-ofs_sendscreendata" title="Permanent link"></a></h3>
+<ul>
+<li>函数</li>
+</ul>
+<p><div class="highlight"><pre><span></span><code>public static extern int OFS_SendScreenData(uint dwHand,byte overwrite,byte[] pFIleName,ushort Address,byte Baudrate,ushort ScreenWidth,ushort ScreenHeigth,byte color,byte MirrorMode,byte OE,byte DA,byte RowOrder,byte FrePar,byte OEAngle,byte CommTimeout);
+</code></pre></div>
+- 参数</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>dwHand</td>
+<td>连接控制卡函数的返回值</td>
+</tr>
+<tr>
+<td>overtime</td>
+<td></td>
+</tr>
+<tr>
+<td>pFileName</td>
+<td>文件名</td>
+</tr>
+<tr>
+<td>Address</td>
+<td>地址</td>
+</tr>
+<tr>
+<td>Baudrate</td>
+<td>波特率</td>
+</tr>
+<tr>
+<td>ScreenWidth</td>
+<td>屏幕宽度</td>
+</tr>
+<tr>
+<td>ScreenHeigth</td>
+<td>屏幕高度</td>
+</tr>
+<tr>
+<td>color</td>
+<td>颜色值</td>
+</tr>
+<tr>
+<td>MirrirMode</td>
+<td></td>
+</tr>
+<tr>
+<td>OE</td>
+<td>OE极性</td>
+</tr>
+<tr>
+<td>DA</td>
+<td>数据极性</td>
+</tr>
+<tr>
+<td>RowOrder</td>
+<td>行序模式</td>
+</tr>
+<tr>
+<td>FrePar</td>
+<td>扫描点频</td>
+</tr>
+<tr>
+<td>OEAngle</td>
+<td></td>
+</tr>
+<tr>
+<td>CommTimeout</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>返回值
+ 详见错误码及说明</li>
+<li>说明</li>
+</ul>
+<h3 id="542-ofs_endsenmultifiles"><em>5.42 OFS_EndSenMultiFiles函数</em><a class="headerlink" href="#542-ofs_endsenmultifiles" title="Permanent link"></a></h3>
+<ul>
+<li>函数</li>
+</ul>
+<p><div class="highlight"><pre><span></span><code>public static extern int OFS_EndSendMultiFiles(uint dwHand);
+</code></pre></div>
+- 参数</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>dwHand</td>
+<td>连接控制卡函数的返回值</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>返回值</li>
+</ul>
+<p>详见错误码及说明</p>
+<ul>
+<li>说明</li>
+</ul>
+<h3 id="543-startgprsserver"><em>5.43  StartGprsServer函数</em><a class="headerlink" href="#543-startgprsserver" title="Permanent link"></a></h3>
+<ul>
+<li>函数</li>
+</ul>
+<p><div class="highlight"><pre><span></span><code>public static extern int (uint port,CallBack pCallBackCon,ClaaBackLedClose pCallBackClose);
+</code></pre></div>
+- 参数</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>port</td>
+<td>端口</td>
+</tr>
+<tr>
+<td>pCallBackCon</td>
+<td>回调，详见代码</td>
+</tr>
+<tr>
+<td>pCallBackClose</td>
+<td>回调，详见代码</td>
+</tr>
+<tr>
+<td>- 返回值</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>详见错误码及说明
+- 说明</p>
+<h3 id="544closegprsserver"><em>5.44CloseGprsServer函数</em><a class="headerlink" href="#544closegprsserver" title="Permanent link"></a></h3>
+<ul>
+<li>函数</li>
+</ul>
+<p><div class="highlight"><pre><span></span><code>public static extern int CloseGprsServer();
+</code></pre></div>
+- 参数</p>
+<p>无
+- 返回值</p>
+<p>详见错误码及说明</p>
+<ul>
+<li>说明</li>
+</ul>
+<h2 id="_1">附录<a class="headerlink" href="#_1" title="Permanent link"></a></h2>
+<ul>
+<li>错误码</li>
+</ul>
+<div class="highlight"><pre><span></span><code>        public class bx5k_err
+        {
+            public const int ERR_NO = 0; //No Error 
+            public const int ERR_OUTOFGROUP = 1; //Command Group Error 
+            public const int ERR_NOCMD = 2; //Command Not Found 
+            public const int ERR_BUSY = 3; //The Controller is busy now 
+            public const int ERR_MEMORYVOLUME = 4; //Out of the Memory Volume 
+            public const int ERR_CHECKSUM = 5; //CRC16 Checksum Error 
+            public const int ERR_FILENOTEXIST = 6; //File Not Exist 
+            public const int ERR_FLASH = 7;//Flash Access Error 
+            public const int ERR_FILE_DOWNLOAD = 8; //File Download Error 
+            public const int ERR_FILE_NAME = 9; //Filename Error 
+            public const int ERR_FILE_TYPE = 10;//File type Error 
+            public const int ERR_FILE_CRC16 = 11;//File CRC16 Error 
+            public const int ERR_FONT_NOT_EXIST = 12;//Font Library Not Exist 
+            public const int ERR_FIRMWARE_TYPE = 13;//Firmware Type Error (Check the controller type) 
+            public const int ERR_DATE_TIME_FORMAT = 14;//Date Time format error 
+            public const int ERR_FILE_EXIST = 15;//File Exist for File overwrite 
+            public const int ERR_FILE_BLOCK_NUM = 16;//File block number error 
+            public const int ERR_COMMUNICATE = 100;//通信失败
+            public const int ERR_PROTOCOL = 101;//协议数据不正确
+            public const int ERR_TIMEOUT = 102;//通信超时
+            public const int ERR_NETCLOSE = 103;//通信断开
+            public const int ERR_INVALID_HAND = 104;//无效句柄
+            public const int ERR_PARAMETER = 105;//参数错误
+            public const int ERR_SHOULDREPEAT = 106;//需要重复上次数据包
+            public const int ERR_FILE = 107;//无效文件
+        }
+</code></pre></div>
+<ul>
+<li>控制器类型
+<div class="highlight"><pre><span></span><code>public enum bx_5k_card_type :  byte
+{
+    BX_Any = 0XFE, 
+    BX_5K1 = 0X51,
+    BX_5K2 = 0X58,
+    BX_5MK2 = 0X53,
+    BX_5K1Q_YY = 0X5C,
+    BX_6K1 = 0X61,
+    BX_6K2 = 0X62,
+    BX_6K3 = 0X63,
+}
+</code></pre></div></li>
+<li>串口数据位</li>
+</ul>
+<p><div class="highlight"><pre><span></span><code>public enum serial_databits : byte
+{
+    COM_4BITS = 4, //4位
+    COM_5BITS = 5, //5位
+    COM_6BITS = 6, //6位
+    COM_7BITS = 7, //7位
+    COM_8BITS = 8, //8位
+}
+</code></pre></div>
+- 串口检验模式</p>
+<p><div class="highlight"><pre><span></span><code>public enum serial_parity : byte
+{
+    COM_NOPARITY = 0, //无校验
+    COM_ODDPARITY = 1, //奇校验
+    COM_EVENPARITY = 2, //偶校验
+    COM_MARKPARITTY = 3,//标记校验
+    COM_SPACEPARITY = 4,//空格校验
+}
+</code></pre></div>
+- 串口停止位</p>
+<p><div class="highlight"><pre><span></span><code>public enum serial_stopbits : byte
+{
+    COM_ONESTOPBIT = 0, //1为
+    COM_ONE5STOPBITS = 1 , //1.5位
+    COM_TWOSTOPBITS = 2,//2位
+}
+</code></pre></div>
+- 结构体定义数据</p>
+<p><div class="highlight"><pre><span></span><code>public struct bx_5k_area_header
+{
+    public byte AreaType;
+    public short AreaX;
+    public short AreaY;
+    public short AreaWidth;
+    public short AreaHeigth;
+    public byte DynamicAreaLoc;
+    public byte Lines_sizes;
+    public byte RunMode;
+    public short Timeout;
+    public byte Reserved1;
+    public byte Reserved2;
+    public byte Reserved3;
+    public byte SingleLine;
+    public byte NewLine;
+    public byte DisplayMode;
+    public byte ExitMode;
+    public byte Speed;
+    public byte StayTime;
+    public int DataLen;
+}
+</code></pre></div>
+- 查询控制器状态</p>
+<p><div class="highlight"><pre><span></span><code>private void button35_Click(object sender, EventArgs e)
+{
+    listBox1.Items.Clear();
+    byte[] pStatus = new byte[1024];
+    for (int i = 0; i &lt; pStatus.Length; i++)
+    {
+        pStatus[i] = 0;
+    }
+    ushort len = 0;
+    int err = ONNONLed5KSDKD.Led5kSDK.CON_ControllerStatus(m_dwCurHand,
+    pStatus, ref len);
+    if (err == 0)
+    {
+        byte onoff = pStatus[0];
+        comboBox6.SelectedIndex = onoff - 1;
+        byte brightness = pStatus[1];
+        byte[] date = new byte[20];
+        ushort year = Convert.ToUInt16(pStatus[3] / 16 * 10 + pStatus[3] % 16+ pStatus[2] / 16 * 1000 + pStatus[2] % 16 * 100);
+        byte month = Convert.ToByte(pStatus[4] / 16 * 10 +pStatus[4]% 16);
+        byte day = Convert.ToByte(pStatus[5] / 16 * 10 +pStatus[5] % 16);
+        byte hour = Convert.ToByte(pStatus[7] / 16 * 10 +pStatus[7] % 16);
+        byte minute = Convert.ToByte(pStatus[8] / 16 * 10 +pStatus[8] % 16);
+        byte sec = Convert.ToByte(pStatus[6] / 16 * 10 +pStatus[6] % 16);
+        byte week = Convert.ToByte(pStatus[9] / 16 * 10 +pStatus[9] % 16);
+        string str;
+        str = brightness.ToString();
+        textBox24.Text = str;
+        textBox23.Text = string.Format(&quot;{0}-{1}-{2} {3}:{4}:{5}&quot;,
+        year, month, day, hour, minute, sec);
+        byte programnum = pStatus[10];
+        textBox20.Text = string.Format(&quot;{0:d}&quot;, programnum);
+        byte[] name = new byte[5];
+        for (int i = 0; i &lt; name.Length; i++)
+        {
+            name[i] = 0;
+        }
+        for (int j = 0; j &lt; 5; j++)
+        {
+            name[j] = pStatus[j + 11];
+        }
+        byte[] cur_program = new byte[5];
+        name.CopyTo(cur_program, 0);
+        textBox21.Text =System.Text.Encoding.Default.GetString(cur_program);
+        byte SpecialDynaArea = pStatus[16];
+        int z = pStatus[16];
+        comboBox12.SelectedIndex = z;
+        byte PageNum = pStatus[18];
+        textBox26.Text = PageNum.ToString();
+        byte DynaAreaNum = pStatus[17];
+        textBox22.Text = DynaAreaNum.ToString();
+        for (int i = listBox1.Items.Count; i &gt; 0; i--)
+        {
+            listBox1.Items.Remove(i - 1);
+        }
+        for (int i = 0; i &lt; DynaAreaNum; i++)
+        {
+            str = pStatus[18 + i].ToString();
+            listBox1.Items.Add(str);
+        }
+    }
+}
+</code></pre></div>
+- 区域数据格式设置</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>数据长度</th>
+<th>默认值</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AreaType</td>
+<td>1</td>
+<td>0x00</td>
+<td>区域类型</td>
+</tr>
+<tr>
+<td>AreaX</td>
+<td>2</td>
+<td></td>
+<td>区域X坐标，以字节为单位（8个像素点）</td>
+</tr>
+<tr>
+<td>AreaY</td>
+<td>2</td>
+<td></td>
+<td>区域Y坐标，以字节为单位（8个像素点）</td>
+</tr>
+<tr>
+<td>AreaWidth</td>
+<td>2</td>
+<td></td>
+<td>区域宽度，以字节为单位（8个像素点）</td>
+</tr>
+<tr>
+<td>AreaHeight</td>
+<td>2</td>
+<td></td>
+<td>区域高度，以字节为单位（8个像素点）</td>
+</tr>
+<tr>
+<td>DynamicAreaLoc</td>
+<td>1</td>
+<td>0XFF</td>
+<td>动态区编号注意，该参数只对动态区有效其他区域为默认值，动态区必须统一编号，编号从0开始递增</td>
+</tr>
+<tr>
+<td>Lines_sizes</td>
+<td>1</td>
+<td></td>
+<td>行间距</td>
+</tr>
+<tr>
+<td>RunMode</td>
+<td>1</td>
+<td></td>
+<td>动态区运行模式 0 动态区数据循环显示 1 动态区数据显示完成后静止显示最后一页数据 2 动态区域数据循环显示，超过设定时间后动态区仍未更新时删除动态区</td>
+</tr>
+<tr>
+<td>Timeout</td>
+<td>2</td>
+<td></td>
+<td>动态区数据超时时间，单位为s</td>
+</tr>
+<tr>
+<td>Reserved</td>
+<td>3</td>
+<td>0x00</td>
+<td>保留字</td>
+</tr>
+<tr>
+<td>SingleLine</td>
+<td>1</td>
+<td>0x02</td>
+<td>是否单行显示，0x01 单行显示 0x02 多行显示</td>
+</tr>
+<tr>
+<td>NewLine</td>
+<td>1</td>
+<td></td>
+<td>是否自动换行，0x01 不自动换行，显示数据在换行时必须插入换行符 0x02 自动换行 显示类容不需要插入换行符，但是只能使用统一的中文字体和英文字体</td>
+</tr>
+<tr>
+<td>DisplayMode</td>
+<td>1</td>
+<td></td>
+<td>显示方式，其定义如下： 0x01 静止显示，0x02 快速打出，0x03 向左移动，0x04 向右移动，0x05向上移动，0x06 向下移动</td>
+</tr>
+<tr>
+<td>ExitMode</td>
+<td>1</td>
+<td>0x00</td>
+<td>退出方式</td>
+</tr>
+<tr>
+<td>Speed</td>
+<td>1</td>
+<td></td>
+<td>显示速度，0x00最快，0x18最慢</td>
+</tr>
+<tr>
+<td>StayTime</td>
+<td>1</td>
+<td></td>
+<td>显示特技停留时间单位为0.5s</td>
+</tr>
+<tr>
+<td>DataLen</td>
+<td></td>
+<td></td>
+<td>数据长度（包括换行，颜色等转义参数）</td>
+</tr>
+<tr>
+<td>- 联系我们</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>上海仰邦科技股份有限公司（总部）</strong></p>
+<p>地址：上海市徐汇区钦州北路1199号88幢7楼</p>
+<p>电话：021-64554198 021-64554199</p>
+<p>传真：021-64955166</p>
+<p>邮编：200233</p>
+<p>网址：<a href="http://www.onbonbx.com/">ONBON</a></p>
+<p><strong>仰邦（江苏）光电实业有限公司（昆山光电实业基地）</strong></p>
+<p>地址：江苏省昆山市开发区富春江路1299号</p>
+<p>电话：0512-36912677 0512-36912688 0512-36912699</p>
+<p>传真： 0251-36912670</p>
+<p>邮编： 215300</p>
+<p><strong>苏州仰邦科技股份有限公司（分部）</strong></p>
+<p>地址： 苏州市吴中区塔韵路178号501</p>
+<p>电话： 0512-66589212</p>
+<p><strong>二次开发支持</strong></p>
+<p>邮箱：dev@onbonbx.com</p>
+<div class="highlight"><pre><span></span><code><span class="p">&lt;</span><span class="nt">script</span> <span class="na">src</span><span class="o">=</span><span class="s">&quot;../../js/raphael-min.js&quot;</span><span class="p">&gt;&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">script</span> <span class="na">src</span><span class="o">=</span><span class="s">&quot;../../js/underscore-min.js&quot;</span><span class="p">&gt;&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">script</span> <span class="na">src</span><span class="o">=</span><span class="s">&quot;../../js/sequence-diagram-min.js&quot;</span><span class="p">&gt;&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">script</span> <span class="na">src</span><span class="o">=</span><span class="s">&quot;../../js/uml-converter.js&quot;</span><span class="p">&gt;&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">script</span> <span class="na">src</span><span class="o">=</span><span class="s">&quot;../../js/sequence-loader.js&quot;</span><span class="p">&gt;&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
+</code></pre></div></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+                <p>Copyright ? 2020 onbon. All rights reserved. </p>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script>
+            var base_url = "../../..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../../../js/base.js" defer></script>
+        <script src="../../../js/raphael-min.js" defer></script>
+        <script src="../../../js/underscore-min.js" defer></script>
+        <script src="../../../js/sequence-diagram-min.js" defer></script>
+        <script src="../../../js/flowchart-min.js" defer></script>
+        <script src="../../../js/uml-converter.js" defer></script>
+        <script src="../../../js/flow-loader.js" defer></script>
+        <script src="../../../js/sequence-loader.js" defer></script>
+        <script src="../../../search/main.js" defer></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>

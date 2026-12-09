@@ -159,15 +159,15 @@ Semua dokumen online ONBON sudah diunduh ke folder ini:
 
 | File | Sumber | Ukuran |
 |---|---|---|
-| `protokol-bx5k-6k.md` | [Protokol BX-5K/6K](https://doc.onbonbx.com/zh/k/potocol/) | 90 KB, 1500+ baris |
-| `panduan-pengembangan-dual-color.md` | [Dev guide dual-color](https://doc.onbonbx.com/zh/dual/dual/) | 2.8 KB |
-| `panduan-pengembangan-k-series.md` | [Dev guide K series](https://doc.onbonbx.com/zh/k/k/) | 3.8 KB |
-| `sdk-cpp-dual-color.md` | [C/C++ SDK dual-color](https://doc.onbonbx.com/zh/dual/c/) | 3.3 KB |
-| `sdk-cpp-k-series.md` | [C/C++ SDK K series](https://doc.onbonbx.com/zh/k/c/) | 32 KB |
-| `sdk-csharp-dual-color.md` | [C# SDK dual-color](https://doc.onbonbx.com/zh/dual/csharp/) | 0.8 KB |
-| `sdk-csharp-k-series.md` | [C# SDK K series](https://doc.onbonbx.com/zh/k/csharp/) | 4.1 KB |
+| `protokol-bx5k-6k.html` | [Protokol BX-5K/6K](https://doc.onbonbx.com/zh/k/potocol/) | 167 KB |
+| `panduan-pengembangan-dual-color.html` | [Dev guide dual-color](https://doc.onbonbx.com/zh/dual/dual/) | 16 KB |
+| `panduan-pengembangan-k-series.html` | [Dev guide K series](https://doc.onbonbx.com/zh/k/k/) | 18 KB |
+| `sdk-cpp-dual-color.html` | [C/C++ SDK dual-color](https://doc.onbonbx.com/zh/dual/c/) | 17 KB |
+| `sdk-cpp-k-series.html` | [C/C++ SDK K series](https://doc.onbonbx.com/zh/k/c/) | 67 KB |
+| `sdk-csharp-dual-color.html` | [C# SDK dual-color](https://doc.onbonbx.com/zh/dual/csharp/) | 11 KB |
+| `sdk-csharp-k-series.html` | [C# SDK K series](https://doc.onbonbx.com/zh/k/csharp/) | 18 KB |
 
-Protokol BX-5K/6K (`protokol-bx5k-6k.md`) berisi:
+Protokol BX-5K/6K (`protokol-bx5k-6k.html`) berisi:
 - Struktur frame lengkap (header 14 byte)
 - Semua perintah OFS dan LED
 - Escape/unescape rules

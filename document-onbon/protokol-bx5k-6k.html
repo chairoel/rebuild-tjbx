@@ -1,0 +1,5822 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        <meta name="author" content="ONBON Team">
+        <link rel="canonical" href="https://doc.onbonbx.com/zh/k/potocol/">
+        <link rel="shortcut icon" href="../../../img/favicon.ico">
+        <title>开发协议 - ONBON Docs</title>
+        <link href="../../../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../../../css/font-awesome.min.css" rel="stylesheet">
+        <link href="../../../css/base.css" rel="stylesheet">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.5.0/styles/github.min.css">
+        <link href="../../../css/extra.css" rel="stylesheet">
+
+        <script src="../../../js/jquery-1.10.2.min.js" defer></script>
+        <script src="../../../js/bootstrap.min.js" defer></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.5.0/highlight.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.5.0/languages/yaml.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.5.0/languages/django.min.js"></script>
+        <script>hljs.initHighlightingOnLoad();</script>
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-274394082"></script>
+        <script>
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+
+          gtag('config', 'G-274394082');
+        </script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="../../..">ONBON Docs</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbar-collapse">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="navitem">
+                                <a href="../../.." class="nav-link">主页</a>
+                            </li>
+                            <li class="dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown">全彩播放器系列 <b class="caret"></b></a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../../y/y/" class="dropdown-item">开发指南</a>
+</li>
+                                    
+<li>
+    <a href="../../y/java/" class="dropdown-item">JAVA</a>
+</li>
+                                    
+<li>
+    <a href="../../y/c/" class="dropdown-item">C/C++</a>
+</li>
+                                    
+<li>
+    <a href="../../y/csharp/" class="dropdown-item">C#</a>
+</li>
+                                    
+<li>
+    <a href="../../y/potocol/" class="dropdown-item">开发协议</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown">单双色系列 <b class="caret"></b></a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../../dual/dual/" class="dropdown-item">开发指南</a>
+</li>
+                                    
+<li>
+    <a href="../../dual/java/" class="dropdown-item">JAVA</a>
+</li>
+                                    
+<li>
+    <a href="../../dual/c/" class="dropdown-item">C/C++</a>
+</li>
+                                    
+<li>
+    <a href="../../dual/csharp/" class="dropdown-item">C#</a>
+</li>
+                                    
+<li>
+    <a href="../../dual/potocol/" class="dropdown-item">开发协议</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="dropdown active">
+                                <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown">字库系列 <b class="caret"></b></a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../k/" class="dropdown-item">开发指南</a>
+</li>
+                                    
+<li>
+    <a href="../java/" class="dropdown-item">JAVA</a>
+</li>
+                                    
+<li>
+    <a href="../c/" class="dropdown-item">C/C++</a>
+</li>
+                                    
+<li>
+    <a href="../csharp/" class="dropdown-item">C#</a>
+</li>
+                                    
+<li>
+    <a href="./" class="dropdown-item active">开发协议</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown">常用工具 <b class="caret"></b></a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../../tool/wireshark/" class="dropdown-item">网络抓包</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="navitem">
+                                <a href="../../about/about/" class="nav-link">关于我们</a>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ml-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-toggle="modal" data-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                            <li class="nav-item">
+                                <a rel="prev" href="../csharp/" class="nav-link">
+                                    <i class="fa fa-arrow-left"></i> Previous
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a rel="next" href="../../tool/wireshark/" class="nav-link">
+                                    Next <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="https://github.com/onbonlab/onbonlab.github.io.git/edit/master/docs/zh/k/potocol.md" class="nav-link"><i class="fa fa-github"></i> Edit on GitHub</a>
+                            </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-light navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-toggle="collapse" data-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-secondary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-level="1"><a href="#bx-5k6k" class="nav-link">BX-5K/6K通讯协议用户版本</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-level="2"><a href="#version-list" class="nav-link">Version list</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#1" class="nav-link">1. 快速开发导读</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#2" class="nav-link">2. 概述</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#3" class="nav-link">3. 标准通讯格式</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#4" class="nav-link">4. 包头数据格式</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#5" class="nav-link">5. 数据域定义</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#6-cmderror" class="nav-link">6. 错误状态CmdError</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#7-acknack" class="nav-link">7. ACK和NACK</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#8" class="nav-link">8. 命令定义</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#9" class="nav-link">9. 节目文件格式定义</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#10" class="nav-link">10. 其他文件格式</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#11" class="nav-link">11. 图文区内容编辑</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-level="2"><a href="#_1" class="nav-link">附录</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="bx-5k6k">BX-5K/6K通讯协议用户版本<a class="headerlink" href="#bx-5k6k" title="Permanent link"></a></h1>
+<h2 id="version-list">Version list<a class="headerlink" href="#version-list" title="Permanent link"></a></h2>
+<table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Dte</th>
+<th>Author</th>
+<th>Comment,Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.0</td>
+<td>2020-06-19</td>
+<td>chenjd</td>
+<td>Markdown化的第一版</td>
+</tr>
+<tr>
+<td>1.1</td>
+<td>2020-06-23</td>
+<td>chenjd</td>
+<td>增加<a href="#826">继电器配置命令</a> <br />增加<a href="#827">设置外部继电器状态</a></td>
+</tr>
+<tr>
+<td>1.2</td>
+<td>2020-06-24</td>
+<td>chenjd</td>
+<td><a href="#826">继电器配置命令修改为一个bit控制一个继电器</a></td>
+</tr>
+<tr>
+<td>1.3</td>
+<td>2020-09-11</td>
+<td>chenjd</td>
+<td>1、修改查询字符附加信息命令为 A2 11避免和设置外部继电器状态命令冲突。<br />2、删除查询字符附加信息命令字库文件长度和整个文件的CRC值</td>
+</tr>
+<tr>
+<td>1.4</td>
+<td>2021-02-28</td>
+<td>caiss</td>
+<td>1.按照实际情况修改字库卡支持的节目及动态区域个数；<br />2.修正字库卡协议在转到Markdown时遗漏，错写的一些字节及描述；<br />3.完善部分命令示例说明，修改相应错漏；<br />4.增加小语种调用相关转义；<br />5.增加部分关于5代字库卡和6代字库卡的差异化描述；</td>
+</tr>
+</tbody>
+</table>
+<h2 id="1">1. 快速开发导读<a class="headerlink" href="#1" title="Permanent link"></a></h2>
+<p>如果你想尽快开发出一个能简单控制的软件，建议按以下流程阅读协议，并进行软件开发。</p>
+<ol>
+<li>阅读《BX-5K 5MK 控制器二次开发及使用说明书》，学习如何通过自带软件使用控制卡。如果都还不会正确使用本控制卡，谈何二次开发？所以这一步是必须的，开发中遇到的绝大多数问题都能在本文档及使用说明书中找到答案。注意说明书中的“二次开发必读入门指导”一章。</li>
+<li>阅读协议说明，熟悉协议的相关规定。</li>
+<li>阅读标准通讯格式章节，熟悉协议的结构、格式。由于协议采用了分层的方式，并对各个层次分开描述，建议用户将协议各层串联起来看，以形成一个整体认识。</li>
+<li>如果只开发实时信息刷新功能，请阅读发送实时显示信息和区域数据格式两个章节，其他命令可以不看，第 5、7 点可以略过。</li>
+<li>阅读节目文件定义章节，该部分对节目的分类，节目文件格式的定义进行了说明，并附有一个多分区节目文件实例，建议详细阅读这部分，能够修改或制作自己的节目文件。</li>
+<li>阅读图文区内容编辑章节，该部分教你编辑自己的节目内容，掌握编辑方法后你可以编辑自己的节目内容并制作节目文件。</li>
+<li>阅读开始写文件命令和写文件命令，掌握节目文件的发送，特别要注意文件单包发送和多包发送的区别，如果需要连续发送多个节目文件，还需阅读写多文件命令和结束写多文件命令。</li>
+<li>完成以上 7 点，你已经可以编辑并发布自己的节目文件了，如果想对控制器进行更灵活的控制，可以阅读命令定义里的其他命令定义，以实现更多功能。</li>
+</ol>
+<h2 id="2">2. 概述<a class="headerlink" href="#2" title="Permanent link"></a></h2>
+<h3 id="21">2.1 功能描述<a class="headerlink" href="#21" title="Permanent link"></a></h3>
+<p>类型：单/双/三色屏。</p>
+<p>扫描方式：1/4，1/8，1/16 扫，用命令可以修改。</p>
+<p>标准字库：16/24/32 点阵字库，以及非8像素点倍数的字库。</p>
+<p>数据类型：字库方式。</p>
+<p>播放方式：节目顺序播放/定长播放可选。</p>
+<p>通讯方式：RS232/TTL、RS485/TTL、GPRS，波特率 9600/57600可设，波特率自适应。</p>
+<p>外部闪存：512Kbyte/1Mbyte/2Mbyte/4Mbyte可选。</p>
+<p>节目个数：32 个，6代字库卡单个节目最多支持10个字库区，5代字库卡最多支持8个字库区。</p>
+<p>动态区域个数：6代字库卡5 个动态区(5代字库卡8个)，1 个特殊动态区。</p>
+<p>动态区刷新率：&gt;=1s。</p>
+<h3 id="22">2.2 通讯方式<a class="headerlink" href="#22" title="Permanent link"></a></h3>
+<ol>
+<li>RS232/485  波特率 ：9600/57600, 无校验, 8 位数据, 1 停止位。</li>
+<li>GPRS/RF  波特率 ：9600/57600, 无校验, 8 位数据, 1 停止位。</li>
+<li>Ethernet         TCP/IP：10/100M</li>
+</ol>
+<h3 id="23">2.3 术语和缩略语<a class="headerlink" href="#23" title="Permanent link"></a></h3>
+<table>
+<thead>
+<tr>
+<th>名称</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MSB</td>
+<td>高位字节（Most Significant Byte）</td>
+</tr>
+<tr>
+<td>LSB</td>
+<td>低位字节（Least Significant Byte ）</td>
+</tr>
+<tr>
+<td>CRC16</td>
+<td>16 位的 CRC 校验，校验算法参考附录</td>
+</tr>
+<tr>
+<td>CHK</td>
+<td>CRC 校验值</td>
+</tr>
+</tbody>
+</table>
+<h3 id="24">2.4 协议说明<a class="headerlink" href="#24" title="Permanent link"></a></h3>
+<ul>
+<li>本文档中十六进制数据表示为 0x？？，如 0x7E。</li>
+<li>本文档中涉及到的多字节参数，均以先低字节(LSB)后高字节(MSB)顺序发送，但是对于文件名和控制器名称等字符串参数，发送时按顺序发送，如“P123”则先发送‘P’，最后发送‘3’。</li>
+<li>本文档中提及的数据长度，如无特别说明，皆是以字节（byte）为单位。</li>
+<li>本文档中提及的时间相关的参数均采用 BCD 码。</li>
+<li>本文档中提及的颜色属性，均用 1Byte 来表示，其中，Bit0 表示红，bit1 表示绿，bit2 表示蓝，对于每一个 Bit，0 表示灭，1 表示亮。</li>
+<li>本文档中所有偏移量、块地址等参数如无特殊说明，均以 0 开始计算。</li>
+<li>本文档中区域的坐标定义按照左上角为坐标原点。横、纵坐标分别向右、向下延伸。</li>
+<li>本文档中提及的“读取”和“写入”都是指上位机对控制器的动作。</li>
+<li>本文档中提及的保留字全部默认发送 0x00。</li>
+</ul>
+<h2 id="3">3. 标准通讯格式<a class="headerlink" href="#3" title="Permanent link"></a></h2>
+<p>协议结构如下：</p>
+<table>
+<thead>
+<tr>
+<th>帧头</th>
+<th>包头数据</th>
+<th>数据域</th>
+<th>包校验</th>
+<th>帧尾</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0xA5(8byte)</td>
+<td>(14byte)</td>
+<td>(Nbyte)</td>
+<td>(2byte)</td>
+<td>0X5A(1byte)</td>
+</tr>
+</tbody>
+</table>
+<p>以下为协议中各项数据的说明：</p>
+<ol>
+<li>帧头由 8 个字节的0xA5组成，帧尾由一个字节的0x5A组成。帧头采用8个帧头，是为了防止0xA5丢失导致数据接收错误。在接收数据时，只要接收到一个0xA5就可认为接收到了帧头，然后等待下一个不是0xA5的数据，该数据为该帧的第一个有效数据。</li>
+<li>包头数据包含本包数据的一些属性，其定义参考<a href="#4">包头数据格式</a>定义。</li>
+<li>数据域为用户协议层数据，参考<a href="#5">数据域定义</a>。</li>
+<li>包校验为包头数据和数据域的校验值（CRC16 校验算法参考附录）。</li>
+</ol>
+<h3 id="31">3.1 协议的分层<a class="headerlink" href="#31" title="Permanent link"></a></h3>
+<p>协议采用分层模式，分为协议层和物理传输层两层，其中数据域属于协议层数据。物理传输层又分为PHY0和PHY1两层，其中PHY1层数据结构如下：</p>
+<table>
+<thead>
+<tr>
+<th>包头数据</th>
+<th>数据域</th>
+<th>包校验</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>14byte</td>
+<td>Nbyte</td>
+<td>2byte</td>
+</tr>
+</tbody>
+</table>
+<p>PHY1 层实现数据域的封包操作，它为数据域增加包头，并计算包数据的校验值。
+PHY0 层数据结构为：  </p>
+<table>
+<thead>
+<tr>
+<th>帧头</th>
+<th>PHY1层数据</th>
+<th>帧尾</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>8byte</td>
+<td>Nbyte</td>
+<td>1byte</td>
+</tr>
+</tbody>
+</table>
+<p>PHY0层为PHY1层数据增加帧头和帧尾，并对PHY1层数据进行转义（参考<a href="#33">字符转义</a>）。</p>
+<h3 id="32">3.2 数据流向<a class="headerlink" href="#32" title="Permanent link"></a></h3>
+<p>在发送端，协议层数据先提交到 PHY1 层，对数据域进行封包操作。然后 PHY1 层报数据提交到PHY0层，对PHY1层数据进行字符转义并增加帧头帧尾，最后数据经过物理底层发送出去。
+在接收端，控制器将物理底层接收到的数据发送到PHY0层，PHY0层去除帧头帧尾，并对数据进行反转义，然后将数据提交到PHY1层。PHY1层将判断包数据的正确性，并去除包头和包校验值，向协议层提交有用数据。</p>
+<h3 id="33">3.3 字符转义<a class="headerlink" href="#33" title="Permanent link"></a></h3>
+<ul>
+<li>封帧中遇到0xA5，则将之转义为0xA6，0x02，如遇到0xA6，则将之转义为0xA6，0x01。</li>
+<li>封帧中遇到0x5A，则将之转义为0x5B，0x02，如遇到0x5B，则将之转义为0x5B，0x01。</li>
+<li>解帧过程如果遇到连续两个字节为0xA6，0x02，则反转义为 0xA5。</li>
+<li>解帧过程如果遇到连续两个字节为0xA6，0x01，则反转义为 0xA6。</li>
+<li>解帧过程如果遇到连续两个字节为0x5B，0x02，则反转义为 0x5A。</li>
+<li>解帧过程如果遇到连续两个字节为0x5B，0x01，则反转义为 0x5B。
+注意：封帧过程中，所涉及校验的数据皆是转义之前的数据，所涉及的数据长度皆是转义之前的数据长度。</li>
+</ul>
+<h2 id="4">4. 包头数据格式<a class="headerlink" href="#4" title="Permanent link"></a></h2>
+<p>包头数据包含数据来源和流向，以及设备类型和协议版本等信息，它与数据域、包校验一起组成PHY1层数据包。</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>数据长度</th>
+<th>默认值</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>屏地址(DstAddr )</td>
+<td>2</td>
+<td>0x0001</td>
+<td>屏地址。<br />在 PHY 层，广播地址定义如下：<br />0xFFFF为广播地址1，此种模式下，控制器不返回数据，其可用于广播校时等命令。<br />0xFFFE为广播地址2，此种模式主要用于广播设置屏参，控制器需返回数据。在返回的数据帧中，地址也应为0XFFFE。<br />0x8000~0xDFFF地址为保留地址，对于物理层类型为TCP/IP或GPRS这种不需要处理DstAddr的，可将其目标地址设置为这个范围中的一个，默认设置地址为0x8000。</td>
+</tr>
+<tr>
+<td>源地址(SrcAddr)</td>
+<td>2</td>
+<td>0x8000</td>
+<td>源地址，几个特殊地址定义如下：<br />PC客户端软件从 0x8000开始，范围为<br />0x8000——0xDFFF，用来代表不同客户端软件；<br />0xE000——0xFFFE为保留地址。</td>
+</tr>
+<tr>
+<td>保留(Reserved)</td>
+<td>3</td>
+<td>0x00</td>
+<td>此处保留。</td>
+</tr>
+<tr>
+<td>条码选项（BarCode Option）</td>
+<td>1</td>
+<td>0x00</td>
+<td>当该字节的BIT0为1时，需要发送接下来的16字节BarCode，这么做是为了便于在线设置控制器IP.反之，当该字节的BIT0为0时，不需要发送接下来的16字节BarCode.（该字节仅限6K/6K-YY/6K&amp;4G），其他类型控制卡请设置为0）<br /><strong>注意</strong>：<br />1. 只有设置IP命令需要将该字节的BIT0设置为1；<br />2. 上位机需要通过网络搜索命令来获取当前局域网内所有控制卡的BarCode</td>
+</tr>
+<tr>
+<td>条码（BarCode）</td>
+<td>16</td>
+<td></td>
+<td>注意：16字节的条码在生产时由生产部门烧写进控制器，控制器 APP 需要在程序中读取出该 16 字节条码，当BarCode Option 字节的 BIT0 为 1 时，与上位机下发的条码值进行比较，如果完全相同，则接受该数据包，否则丢弃。（仅限6K/6K-YY/6K&amp;4G适用）</td>
+</tr>
+<tr>
+<td>校验模式（CheckMode）</td>
+<td>1</td>
+<td>0x00</td>
+<td>校验值共两个字节，<br />当该字节为0时，采用CRC16方式；<br />当该字节为1时，采用和校验的方式，仅保留最低位两个字节，采用小端模式；<br />当该字节为2时（仅6K/6K-YY适用）），无校验，校验字节可以为任意值；</td>
+</tr>
+<tr>
+<td>显示模式(DisplayMode)</td>
+<td>1</td>
+<td>0x00</td>
+<td>0x00：普通模式，动态区与节目可同时显示，但各区域不可重叠。<br/>0x01：动态模式，优先显示动态区，无动态区则显示节目，动态区与节目区可重叠。<br />注：特殊动态区不支持动态模式。</td>
+</tr>
+<tr>
+<td>设备类型(DeviceType)</td>
+<td>1</td>
+<td>0x51</td>
+<td>用于区分网络中不同的设备类型，定义如下：<br/>0xFE——通配符<br />0x51——BX-5K1<br />0x58——BX-5K2<br />0x53——BX-5MK2<br />0x54——BX-5MK1<br />0x61——BX-6K1   与5K1 (0x51)兼容<br />0x62——BX-6K2   与5MK1 (0x54)  兼容<br />0x63——BX-6K3   与5K2,5MK2 (0x53/0x58)兼容<br />0x64——BX-6K1-YY<br />0x65——BX-6K2-YY<br />0x66——BX-6K3-YY<br />0x67——BX-6K1&amp;4G<br />0x68——BX-6K2&amp;4G<br />0x69——BX-6K4</td>
+</tr>
+<tr>
+<td>协议版本号(ProtocolVersion)</td>
+<td>1</td>
+<td>0x02</td>
+<td>协议版本号，用于区分控制卡使用的协议</td>
+</tr>
+<tr>
+<td>数据域长度(DataLen)</td>
+<td>2</td>
+<td>0x00</td>
+<td>数据域的长度（不包括帧头、帧尾、帧校验和包头）。</td>
+</tr>
+</tbody>
+</table>
+<p><strong>命令示例1：</strong>
+a5 a5 a5 a5 a5 a5 a5 a5 <strong>fe ff 00 80 00 00 00 00 00 00 fe 02 2c 00</strong> a3 06 01 00 00 00 01 23 00 00 00 80 00 00 80 80 20 00 00 00 00 0a 00 00 00 00 02 01 01 00 02 0a 08 00 00 00 bb b6 d3 ad b9 e2 c1 d9 3c 49 5a
+示例1中为动态命令，加粗部分数据为包头数据，控制卡型号此处使用通配符（0xfe）代替，屏号也用通配符（0xfe 0xff）代替，解析如下表所示；</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>数据</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>屏地址</td>
+<td>FE FF</td>
+<td>通配符（低位在前）</td>
+</tr>
+<tr>
+<td>源地址</td>
+<td>00 80</td>
+<td>源地址（低位在前）</td>
+</tr>
+<tr>
+<td>保留字节</td>
+<td>00 00 00</td>
+<td>保留字节</td>
+</tr>
+<tr>
+<td>是否有条码</td>
+<td>00</td>
+<td>无条码</td>
+</tr>
+<tr>
+<td>校验模式</td>
+<td>00</td>
+<td>选用CRC16校验</td>
+</tr>
+<tr>
+<td>显示模式</td>
+<td>00</td>
+<td>普通模式</td>
+</tr>
+<tr>
+<td>设备类型</td>
+<td>FE</td>
+<td>通配符</td>
+</tr>
+<tr>
+<td>协议版本号</td>
+<td>02</td>
+<td>协议版本号</td>
+</tr>
+<tr>
+<td>数据域长度</td>
+<td>2C 00</td>
+<td>数据域长度（低位在前）</td>
+</tr>
+</tbody>
+</table>
+<h2 id="5">5. 数据域定义<a class="headerlink" href="#5" title="Permanent link"></a></h2>
+<h3 id="51">5.1 请求与答复<a class="headerlink" href="#51" title="Permanent link"></a></h3>
+<p>信息(Message)可分为请求(Request)和答复(Response)两种，请求是指从上位机到控制器(LED Controller)的信息，答复是指从控制器到上位机的回复。所有的数据通讯必须由上位机来发起。通讯过程中广播通讯控制器不回复，点对点通讯时可配置控制器是否回复，配置为不回复的通讯必须采用单包模式（参考单包发送和分包发送）。配置为有回复的通讯，如果在超时时间(TimeoutValue)之内没有收到回复，上位机将产生超时错误(Timeout Error)。</p>
+<h4 id="511">5.1.1 请求信息<a class="headerlink" href="#511" title="Permanent link"></a></h4>
+<p>请求信息是PC机软件到控制器的信息，其格式如下：</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>数据长度</th>
+<th>默认值</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CmdGroup</td>
+<td>1</td>
+<td></td>
+<td>命令分组编号</td>
+</tr>
+<tr>
+<td>Cmd</td>
+<td>1</td>
+<td></td>
+<td>命令编号</td>
+</tr>
+<tr>
+<td>Response</td>
+<td>1</td>
+<td></td>
+<td>是否要求控制器回复。<br />0x01——控制器必须回复<br />0x02——控制器不必回复。</td>
+</tr>
+<tr>
+<td>Reserved</td>
+<td>2</td>
+<td>0</td>
+<td>保留</td>
+</tr>
+<tr>
+<td>Data</td>
+<td>N</td>
+<td></td>
+<td>发送的数据</td>
+</tr>
+</tbody>
+</table>
+<p><strong>命令示例2：</strong>
+a5 a5 a5 a5 a5 a5 a5 a5 fe ff 00 80 00 00 00 00 00 00 fe 02 2c 00 <strong>a3 06 01 00 00 00 01 23 00 00 00 80 00 00 80 80 20 00 00 00 00 0a 00 00 00 00 02 01 01 00 02 0a 08 00 00 00 bb b6 d3 ad b9 e2 c1 d9 </strong>3c 49 5a
+命令示例2为动态节目更新命令。控制卡型号：6K3, 屏大小为128*32，显示内容：欢迎光临，具体解析见下表。</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>数据</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>命令分组</td>
+<td>A3</td>
+<td>命令分组编号</td>
+</tr>
+<tr>
+<td>命令编号</td>
+<td>06</td>
+<td>命令编号</td>
+</tr>
+<tr>
+<td>控制器是否回复</td>
+<td>01</td>
+<td>需要回复</td>
+</tr>
+<tr>
+<td>保留字节</td>
+<td>00 00</td>
+<td>保留字节</td>
+</tr>
+<tr>
+<td>删除区域个数</td>
+<td>00</td>
+<td>删除区域</td>
+</tr>
+<tr>
+<td>更新区域个数</td>
+<td>01</td>
+<td>更新区域</td>
+</tr>
+<tr>
+<td>区域数据长度</td>
+<td>00 23</td>
+<td>区域数据长度</td>
+</tr>
+<tr>
+<td>区域类型</td>
+<td>00</td>
+<td>区域类型</td>
+</tr>
+<tr>
+<td>X坐标</td>
+<td>8000</td>
+<td>x轴坐标0（像素为单位）</td>
+</tr>
+<tr>
+<td>Y坐标</td>
+<td>0000</td>
+<td>y轴坐标0（像素为单位）</td>
+</tr>
+<tr>
+<td>区域宽度</td>
+<td>8080</td>
+<td>区域宽度为128（像素为单位）</td>
+</tr>
+<tr>
+<td>区域高度</td>
+<td>0020</td>
+<td>区域高度为32（像素为单位）</td>
+</tr>
+<tr>
+<td>动态区编号</td>
+<td>00</td>
+<td>动态区编号0</td>
+</tr>
+<tr>
+<td>行间距</td>
+<td>00</td>
+<td>行间距为0</td>
+</tr>
+<tr>
+<td>动态区运行模式</td>
+<td>00</td>
+<td>普通模式</td>
+</tr>
+<tr>
+<td>动态区超时时间</td>
+<td>00 0A</td>
+<td>超时时间10秒</td>
+</tr>
+<tr>
+<td>是否使能语音</td>
+<td>00</td>
+<td>不使能语音</td>
+</tr>
+<tr>
+<td>扩展位个数</td>
+<td>00</td>
+<td>默认0</td>
+</tr>
+<tr>
+<td>字体对齐方式</td>
+<td>00</td>
+<td>左对齐</td>
+</tr>
+<tr>
+<td>是否单行显示</td>
+<td>02</td>
+<td>多行显示</td>
+</tr>
+<tr>
+<td>是否自动换行</td>
+<td>01</td>
+<td>手动换行</td>
+</tr>
+<tr>
+<td>显示方式</td>
+<td>01</td>
+<td>静止显示</td>
+</tr>
+<tr>
+<td>退出方式</td>
+<td>00</td>
+<td>自动循环显示</td>
+</tr>
+<tr>
+<td>显示速度</td>
+<td>02</td>
+<td>速度02</td>
+</tr>
+<tr>
+<td>停留时间</td>
+<td>0A</td>
+<td>停留时间10秒</td>
+</tr>
+<tr>
+<td>显示数据长度</td>
+<td>00000008</td>
+<td>数据长度8个字节</td>
+</tr>
+<tr>
+<td>显示数据</td>
+<td>BB B6 D3 AD B9 E2 C1 D9</td>
+<td>显示内容数据</td>
+</tr>
+</tbody>
+</table>
+<h4 id="512">5.1.2 答复信息<a class="headerlink" href="#512" title="Permanent link"></a></h4>
+<p>答复信息为控制器到 PC 机软件的信息，其格式如下：</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>数据长度</th>
+<th>默认值</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CmdGroup</td>
+<td>1</td>
+<td></td>
+<td>命令分组编号</td>
+</tr>
+<tr>
+<td>Cmd</td>
+<td>1</td>
+<td></td>
+<td>命令编号</td>
+</tr>
+<tr>
+<td>CmdError</td>
+<td>1</td>
+<td></td>
+<td>命令处理状态</td>
+</tr>
+<tr>
+<td>Reserved</td>
+<td>2</td>
+<td>0</td>
+<td>保留</td>
+</tr>
+<tr>
+<td>Data</td>
+<td>N</td>
+<td></td>
+<td>发送的数据</td>
+</tr>
+</tbody>
+</table>
+<p><strong>命令示例3：</strong></p>
+<p>A5 A5 A5 A5 A5 A5 A5 A5 A5 00 80 FE FF 00 00 00 00 00 00 FE 02 05 00 <strong>A0 00 00 00 00 14 AC</strong> 5A</p>
+<p>命令3为控制卡接收正确命令时返回的ACK，具体分析见下表。</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>数据</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>命令分组</td>
+<td>A0</td>
+<td>命令分组编号</td>
+</tr>
+<tr>
+<td>命令编号</td>
+<td>00</td>
+<td>命令编号</td>
+</tr>
+<tr>
+<td>控制器是否回复</td>
+<td>00</td>
+<td>命令处理状态</td>
+</tr>
+<tr>
+<td>保留字节</td>
+<td>00 00</td>
+<td>2个保留字节</td>
+</tr>
+<tr>
+<td>CRC检验</td>
+<td>14 AC</td>
+<td>CRC16检验</td>
+</tr>
+</tbody>
+</table>
+<h4 id="513">5.1.3 单包发送和分包发送<a class="headerlink" href="#513" title="Permanent link"></a></h4>
+<p>由于控制器数据接收缓存为 1024byte，所以当数据域数据大小大于1024byte时采用分包发送，小于1024byte时采用单包发送。采用分包发送时控制器可以不回复，但是这种做法不推荐，因为无法保证数据的正确接收。无论采用单包发送还是分包发送，在写文件命令前，必须先发送开始写文件命令（参考<a href="###写文件">写文件</a>命令）。</p>
+<h2 id="6-cmderror">6. 错误状态CmdError<a class="headerlink" href="#6-cmderror" title="Permanent link"></a></h2>
+<table>
+<thead>
+<tr>
+<th>编号</th>
+<th>名称</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>ERR_NO</td>
+<td>No Error</td>
+</tr>
+<tr>
+<td>1</td>
+<td>ERR_OUTOFGROUP</td>
+<td>Command Group Error</td>
+</tr>
+<tr>
+<td>2</td>
+<td>ERR_NOCMD</td>
+<td>Command Not Found</td>
+</tr>
+<tr>
+<td>3</td>
+<td>ERR_BUSY</td>
+<td>The Controller is busy now</td>
+</tr>
+<tr>
+<td>4</td>
+<td>ERR_MEMORYVOLUME</td>
+<td>Out of the Memory Volume</td>
+</tr>
+<tr>
+<td>5</td>
+<td>ERR_CHECKSUM</td>
+<td>CRC16 Checksum Error</td>
+</tr>
+<tr>
+<td>6</td>
+<td>ERR_FILENOTEXIST</td>
+<td>File Not Exist</td>
+</tr>
+<tr>
+<td>7</td>
+<td>ERR_FLASH</td>
+<td>Flash Access Error</td>
+</tr>
+<tr>
+<td>8</td>
+<td>ERR_FILE_DOWNLOAD</td>
+<td>File Download Error</td>
+</tr>
+<tr>
+<td>9</td>
+<td>ERR_FILE_NAME</td>
+<td>Filename Error</td>
+</tr>
+<tr>
+<td>10</td>
+<td>ERR_FILE_TYPE</td>
+<td>File type Error</td>
+</tr>
+<tr>
+<td>11</td>
+<td>ERR_FILE_CRC16</td>
+<td>File CRC16 Error</td>
+</tr>
+<tr>
+<td>12</td>
+<td>ERR_FONT_NOT_EXIST</td>
+<td>Font Library Not Exist</td>
+</tr>
+<tr>
+<td>13</td>
+<td>ERR_FIRMWARE_TYPE</td>
+<td>Firmware Type Error (Check the controller type)</td>
+</tr>
+<tr>
+<td>14</td>
+<td>ERR_DATE_TIME_FORMAT</td>
+<td>Date Time format error</td>
+</tr>
+<tr>
+<td>15</td>
+<td>ERR_FILE_EXIST</td>
+<td>File Exist for File overwrite</td>
+</tr>
+<tr>
+<td>16</td>
+<td>ERR_FILE_BLOCK_NUM</td>
+<td>File block number error</td>
+</tr>
+</tbody>
+</table>
+<h2 id="7-acknack">7. ACK和NACK<a class="headerlink" href="#7-acknack" title="Permanent link"></a></h2>
+<p>ACK 和 NACK 常用于不需要返回额外数据的命令，比如PING命令时，设置命令需返回，则控制器返回ACK，表明控制器在线。</p>
+<h3 id="71-ack">7.1 ACK<a class="headerlink" href="#71-ack" title="Permanent link"></a></h3>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>数据长度</th>
+<th>默认值</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CmdGroup</td>
+<td>1</td>
+<td>0xA0</td>
+<td>命令分组编号</td>
+</tr>
+<tr>
+<td>Cmd</td>
+<td>1</td>
+<td>0x00</td>
+<td>命令编号</td>
+</tr>
+<tr>
+<td>CmdError</td>
+<td>1</td>
+<td></td>
+<td>命令处理状态</td>
+</tr>
+<tr>
+<td>Reserved</td>
+<td>2</td>
+<td>0</td>
+<td>保留</td>
+</tr>
+</tbody>
+</table>
+<p><strong>命令示例4：</strong></p>
+<p>A5 A5 A5 A5 A5 A5 A5 A5 A5 00 80 FE FF 00 00 00 00 00 00 FE 02 05 00 <strong>A0 00 00 00 00 </strong>14 AC 5A</p>
+<p>命令4即为控制卡返回的ACK，一般命令设置了控制卡需回复且发送命令正确时，控制卡会回复ACK。</p>
+<h3 id="72-nack">7.2 NACK<a class="headerlink" href="#72-nack" title="Permanent link"></a></h3>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>数据长度</th>
+<th>默认值</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CmdGroup</td>
+<td>1</td>
+<td>0xA0</td>
+<td>命令分组编号</td>
+</tr>
+<tr>
+<td>Cmd</td>
+<td>1</td>
+<td>0x01</td>
+<td>命令编号</td>
+</tr>
+<tr>
+<td>CmdError</td>
+<td>1</td>
+<td></td>
+<td>命令处理状态</td>
+</tr>
+<tr>
+<td>Reserved</td>
+<td>2</td>
+<td>0</td>
+<td>保留</td>
+</tr>
+</tbody>
+</table>
+<p><strong>命令示例5：</strong></p>
+<p>A5 A5 A5 A5 A5 A5 A5 A5 A5 00 80 FE FF 00 00 00 00 00 00 FE 02 05 00 <strong>A0 01 05 00 00 </strong>05 51 5A</p>
+<p>命令5即为控制卡返回的NACK，此时根据命令处理状态位的值，对应错误状态值表来检查发送命令，如此ACK处理状态位为0x05，对应的是CRC16校验错误；</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>数据</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>命令分组</td>
+<td>A0</td>
+<td>命令分组编号</td>
+</tr>
+<tr>
+<td>命令编号</td>
+<td>01</td>
+<td>命令编号</td>
+</tr>
+<tr>
+<td>控制器是否回复</td>
+<td>05</td>
+<td>命令处理状态</td>
+</tr>
+<tr>
+<td>保留字节</td>
+<td>00 00</td>
+<td>2个保留字节</td>
+</tr>
+</tbody>
+</table>
+<h2 id="8">8. 命令定义<a class="headerlink" href="#8" title="Permanent link"></a></h2>
+<h3 id="81">8.1  发送节目文件<a class="headerlink" href="#81" title="Permanent link"></a></h3>
+<p>注意：节目文件因掉电不丢失，存储在Flash中，Flash擦写寿命有限制，故不适合频繁更新的情况。</p>
+<h4 id="811">8.1.1 开始写文件<a class="headerlink" href="#811" title="Permanent link"></a></h4>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>header 2</th>
+<th>默认值</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CmdGroup</td>
+<td>1</td>
+<td>0XA1</td>
+<td>命令分组编号</td>
+</tr>
+<tr>
+<td>Cmd</td>
+<td>1</td>
+<td>0x05</td>
+<td>命令编号</td>
+</tr>
+<tr>
+<td>Response</td>
+<td>1</td>
+<td>0x01</td>
+<td>是否要求控制器回复<br />0x01——控制器必须回复<br />0x02——控制器不必回复。</td>
+</tr>
+<tr>
+<td>Reserved</td>
+<td>2</td>
+<td>0</td>
+<td>保留</td>
+</tr>
+<tr>
+<td>OverWrite</td>
+<td>1</td>
+<td></td>
+<td>文件覆盖方式：<br />0x00——若文件系统中已经存在该文件，则不再下发该文件，返回 ERR_FILE_EXIST状态。<br />0x01——若文件系统中已经存在该文件，则直接覆盖该文件。</td>
+</tr>
+<tr>
+<td>FileName</td>
+<td>4</td>
+<td></td>
+<td>文件名，参考<a href="#9">节目文件格式</a>。</td>
+</tr>
+<tr>
+<td>FileLength</td>
+<td>4</td>
+<td></td>
+<td>文件长度，参考<a href="#9">节目文件格式</a>。</td>
+</tr>
+</tbody>
+</table>
+<p>控制器接收到开始写文件命令后，首先检查文件系统剩余容量，若剩余容量不足，则返回ERR_MEMORYVOLUME 状态。返回值为 ACK 或 NACK。</p>
+<p><strong>命令示例6：</strong></p>
+<p>A5 A5 A5 A5 A5 A5 A5 A5 FE FF 00 80 00 00 00 00 00 00 FE 02 0E 00 <strong>A1 05 01 00 00 01 50 30 30 30 47 00 00 00</strong> 48 14 5A</p>
+<p>控制卡型号与屏号均设置为通配符，待发送节目名为P000，节目数据长度为0x47。</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>数据</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>命令分组</td>
+<td>A1</td>
+<td>命令分组编号</td>
+</tr>
+<tr>
+<td>命令编号</td>
+<td>05</td>
+<td>命令编号</td>
+</tr>
+<tr>
+<td>控制器是否回复</td>
+<td>01</td>
+<td>需要回复</td>
+</tr>
+<tr>
+<td>保留字节</td>
+<td>00 00</td>
+<td>2个保留字节</td>
+</tr>
+<tr>
+<td>文件覆盖方式</td>
+<td>01</td>
+<td>如果已经存在，直接覆盖</td>
+</tr>
+<tr>
+<td>文件名</td>
+<td>50 30 30 30</td>
+<td>节目名</td>
+</tr>
+<tr>
+<td>文件长度</td>
+<td>47 00 00 00</td>
+<td>文件长度（低位在前）</td>
+</tr>
+</tbody>
+</table>
+<h4 id="812">8.1.2 写文件<a class="headerlink" href="#812" title="Permanent link"></a></h4>
+<p>在发送该命令前请先发送开始写文件命令，以判断是否有足够空间存储该文件。该命令用于发送文件数据到控制器，如果文件大小不超出控制器接收缓冲区(6代字库卡最大为1024Byte，5代字库卡最大为512Byte)的大小，可以单包发送。如果已经超出接收缓冲区大小，则必须分包发送，分包大小可以自行定义。</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>数据长度</th>
+<th>默认值</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CmdGroup</td>
+<td>1</td>
+<td>0XA1</td>
+<td>命令分组编号</td>
+</tr>
+<tr>
+<td>Cmd</td>
+<td>1</td>
+<td>0x06</td>
+<td>命令编号</td>
+</tr>
+<tr>
+<td>Response</td>
+<td>1</td>
+<td>0x01</td>
+<td>是否要求控制器回复:<br />0x01——控制器必须回复<br />0x02——控制器不必回复。</td>
+</tr>
+<tr>
+<td>Reserved</td>
+<td>2</td>
+<td>0</td>
+<td>保留</td>
+</tr>
+<tr>
+<td>FileName</td>
+<td>4</td>
+<td></td>
+<td>文件名，参考节目文件格式</td>
+</tr>
+<tr>
+<td>LastBlockFlag</td>
+<td>1</td>
+<td>0x00</td>
+<td>用于标志是否最后一包<br />0x00——不是最后一包<br />0x01——最后一包。</td>
+</tr>
+<tr>
+<td>BlockNum</td>
+<td>2</td>
+<td></td>
+<td>包号，如果是单包发送，则默认为 0x00。</td>
+</tr>
+<tr>
+<td>BlockLen</td>
+<td>2</td>
+<td></td>
+<td>包长，若是单包发送，此处为文件长度。</td>
+</tr>
+<tr>
+<td>BlockAddr</td>
+<td>4</td>
+<td></td>
+<td>本包数据在文件中的起始位置，如果是单包发送，此处默认为 0。</td>
+</tr>
+<tr>
+<td>Data</td>
+<td>N</td>
+<td></td>
+<td>文件包数据，参考<a href="#9">节目文件格式</a>。</td>
+</tr>
+</tbody>
+</table>
+<p>控制器接收完最后一个Block后，需对整个文件进行CRC16校验，如校验错误则返回ERR_FILE_CRC16错误。控制器接收完一个文件后，如校验出现错误(ERR_FILE_CRC16,ERR_FIRMWARE_TYPE)，控制器会自动删除此文件。如 BlockAddr 出错，即 BlockAddr 不连续则返回ERR_FILE_BLOCK_NUM 错误状态和即将要写的块地址。返回值为：</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>数据长度</th>
+<th>默认值</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CmdGroup</td>
+<td>1</td>
+<td>0xA1</td>
+<td>命令分组编号</td>
+</tr>
+<tr>
+<td>Cmd</td>
+<td>1</td>
+<td>0x06</td>
+<td>命令编号</td>
+</tr>
+<tr>
+<td>CmdError</td>
+<td>1</td>
+<td></td>
+<td>命令处理状态</td>
+</tr>
+<tr>
+<td>Reserved</td>
+<td>2</td>
+<td>0</td>
+<td>保留</td>
+</tr>
+<tr>
+<td>BlockAddr</td>
+<td>4</td>
+<td></td>
+<td>包地址，如果当前包成功接收则返回下一包的文件地址，否则返回当前包的文件地址。</td>
+</tr>
+</tbody>
+</table>
+<p><strong>命令示例7：</strong></p>
+<p>A5 A5 A5 A5 A5 A5 A5 A5 FE FF 00 80 00 00 00 00 00 00 FE 02 59 00 <strong>A1 06 01 00 00 50 30 30 30 01 00 00 47 00 00 00 00 00 00 50 30 30 30 47 00 00 00 FF 00 00 01 FF FF FF FF FF FF FF FF 01 00 00 01 2C 00 00 00 00 00 80 00 00 80 80 20 00 FF 00 00 00 00 00 00 00 02 02 02 00 0A 0A 0D 00 00 00 BB B6 D3 AD B9 E2 C1 D9 4F 6E 62 6F 6E 0F 18 </strong>EC F0 5A</p>
+<p>相应写命令发送后，控制卡返回ACK后，发送命令7。命令7为发送的节目1的内容，节目名为P000。具体分析见下表。</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>数据</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>命令分组</td>
+<td>A1</td>
+<td>命令分组编号</td>
+</tr>
+<tr>
+<td>命令编号</td>
+<td>06</td>
+<td>命令编号</td>
+</tr>
+<tr>
+<td>控制器是否回复</td>
+<td>01</td>
+<td>需要回复</td>
+</tr>
+<tr>
+<td>保留字节</td>
+<td>00 00</td>
+<td>2个保留字节</td>
+</tr>
+<tr>
+<td>文件名</td>
+<td>50303030</td>
+<td>文件名</td>
+</tr>
+<tr>
+<td>是否最后一包</td>
+<td>01</td>
+<td>最后一包</td>
+</tr>
+<tr>
+<td>包号</td>
+<td>00 00</td>
+<td>包号</td>
+</tr>
+<tr>
+<td>包长</td>
+<td>47 00</td>
+<td>包长（低位在前）</td>
+</tr>
+<tr>
+<td>包位置</td>
+<td>00 00 00 00</td>
+<td>包位置默认为0</td>
+</tr>
+<tr>
+<td>数据</td>
+<td>00 50 30 30 30 47 00 00 00 FF 00 00 01 FF FF FF FF FF FF FF FF 01 00 00 01 2C 00 00 00 00 00 80 00 00 80 80 20 00 FF 00 00 00 00 00 00 00 02 02 02 00 0A 0A 0D 00 00 00 BB B6 D3 AD B9 E2 C1 D9 4F 6E 62 6F 6E 0F 18</td>
+<td>文件包数据，参考节目文件格式</td>
+</tr>
+</tbody>
+</table>
+<h4 id="813">8.1.3 写多文件命令<a class="headerlink" href="#813" title="Permanent link"></a></h4>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>数据长度</th>
+<th>默认值</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CmdGroup</td>
+<td>1</td>
+<td>0XA1</td>
+<td>命令分组编号</td>
+</tr>
+<tr>
+<td>Cmd</td>
+<td>1</td>
+<td>0x07</td>
+<td>命令编号</td>
+</tr>
+<tr>
+<td>Response</td>
+<td>1</td>
+<td>0x01</td>
+<td>是否要求控制器回复<br />0x01——控制器必须回复<br />0x02——控制器不必回复。</td>
+</tr>
+<tr>
+<td>Reserved</td>
+<td>2</td>
+<td>0</td>
+<td>保留</td>
+</tr>
+</tbody>
+</table>
+<p>在连续发送多个文件时，可以先发送写多文件命令，此时屏幕关闭，等待接收文件，在所有文件发送完毕后发送结束写多文件命令。结束等待。</p>
+<h4 id="814">8.1.4 结束写多文件命令<a class="headerlink" href="#814" title="Permanent link"></a></h4>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>数据长度</th>
+<th>默认值</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CmdGroup</td>
+<td>1</td>
+<td>0XA1</td>
+<td>命令分组编号</td>
+</tr>
+<tr>
+<td>Cmd</td>
+<td>1</td>
+<td>0x08</td>
+<td>命令编号</td>
+</tr>
+<tr>
+<td>Response</td>
+<td>1</td>
+<td>0x01</td>
+<td>是否要求控制器回复<br />0x01——控制器必须回复<br />0x02——控制器不必回复。</td>
+</tr>
+<tr>
+<td>Reserved</td>
+<td>2</td>
+<td>0x00</td>
+<td>保留</td>
+</tr>
+</tbody>
+</table>
+<h4 id="815">8.1.5 写客户信息<a class="headerlink" href="#815" title="Permanent link"></a></h4>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>数据长度</th>
+<th>默认值</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CmdGroup</td>
+<td>1</td>
+<td>0XA1</td>
+<td>命令分组编号</td>
+</tr>
+<tr>
+<td>Cmd</td>
+<td>1</td>
+<td>0x09</td>
+<td>命令编号</td>
+</tr>
+<tr>
+<td>Response</td>
+<td>1</td>
+<td>0x01</td>
+<td>是否要求控制器回复<br />0x01——控制器必须回复<br />0x02——控制器不必回复</td>
+</tr>
+<tr>
+<td>Reserved</td>
+<td>2</td>
+<td>0x00</td>
+<td>保留</td>
+</tr>
+<tr>
+<td>OverWrite</td>
+<td>1</td>
+<td></td>
+<td>文件覆盖方式：<br />0x00——若文件系统中已经存在该文件，则不再下发该文件，返回 ERR_FILE_EXIST 状态。<br />0x01——若文件系统中已经存在该文件，则直接覆盖该文件。</td>
+</tr>
+<tr>
+<td>ClientMsg</td>
+<td>16</td>
+<td></td>
+<td>客户信息用 16 个字符表示且全部用 ASCII 表示，如： XRY，前三个字符使用 ASCII，后面 13 个字符使用 NULL 的 ASCII</td>
+</tr>
+</tbody>
+</table>
+<h4 id="816">8.1.6 读取文件信息命令<a class="headerlink" href="#816" title="Permanent link"></a></h4>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>数据长度</th>
+<th>默认值</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CmdGroup</td>
+<td>1</td>
+<td>0XA1</td>
+<td>命令分组编号</td>
+</tr>
+<tr>
+<td>Cmd</td>
+<td>1</td>
+<td>0x0A</td>
+<td>命令编号</td>
+</tr>
+<tr>
+<td>Response</td>
+<td>1</td>
+<td>0x01</td>
+<td>是否要求控制器回复<br />0x01——控制器必须回复<br />0x02——控制器不必回复</td>
+</tr>
+<tr>
+<td>Reserved</td>
+<td>2</td>
+<td>0x00</td>
+<td>保留</td>
+</tr>
+<tr>
+<td>DataLen</td>
+<td>2</td>
+<td>0x04</td>
+<td>数据长度</td>
+</tr>
+<tr>
+<td>FileName</td>
+<td>4</td>
+<td></td>
+<td>文件名</td>
+</tr>
+</tbody>
+</table>
+<h4 id="817">8.1.7 返回文件信息命令<a class="headerlink" href="#817" title="Permanent link"></a></h4>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>数据长度</th>
+<th>默认值</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CmdGroup</td>
+<td>1</td>
+<td>0XA1</td>
+<td>命令分组编号</td>
+</tr>
+<tr>
+<td>Cmd</td>
+<td>1</td>
+<td>0x8A</td>
+<td>命令编号</td>
+</tr>
+<tr>
+<td>Response</td>
+<td>1</td>
+<td>0x00</td>
+<td>命令处理状态</td>
+</tr>
+<tr>
+<td>Reserved</td>
+<td>2</td>
+<td>0x00</td>
+<td>保留字节</td>
+</tr>
+<tr>
+<td>DataLen</td>
+<td>2</td>
+<td>0x0C</td>
+<td>文件长度</td>
+</tr>
+<tr>
+<td>FileName</td>
+<td>4</td>
+<td></td>
+<td>文件名</td>
+</tr>
+<tr>
+<td>FileSize</td>
+<td>4</td>
+<td></td>
+<td>文件长度</td>
+</tr>
+<tr>
+<td>FileCrc</td>
+<td>2</td>
+<td></td>
+<td>文件校验</td>
+</tr>
+</tbody>
+</table>
+<p>如果请求读的文件不存在，则返回 ERR_FILENOTEXIST 错误。</p>
+<h4 id="818">8.1.8 读取文件内容命令<a class="headerlink" href="#818" title="Permanent link"></a></h4>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>数据长度</th>
+<th>默认值</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CmdGroup</td>
+<td>1</td>
+<td>0XA1</td>
+<td>命令分组编号</td>
+</tr>
+<tr>
+<td>Cmd</td>
+<td>1</td>
+<td>0x0B</td>
+<td>命令编号</td>
+</tr>
+<tr>
+<td>Response</td>
+<td>1</td>
+<td>0x01</td>
+<td>是否要求控制器回复<br />0x01——控制器必须回复<br />0x02——控制器不必回复</td>
+</tr>
+<tr>
+<td>Reserved</td>
+<td>2</td>
+<td>0x00</td>
+<td>保留</td>
+</tr>
+<tr>
+<td>DataLen</td>
+<td>2</td>
+<td>0x08</td>
+<td>文件长度</td>
+</tr>
+<tr>
+<td>FileName</td>
+<td>4</td>
+<td></td>
+<td>文件名</td>
+</tr>
+<tr>
+<td>BlockOffset</td>
+<td>4</td>
+<td>0x00</td>
+<td>数据块偏移量</td>
+</tr>
+</tbody>
+</table>
+<h4 id="819">8.1.9 返回文件内容命令<a class="headerlink" href="#819" title="Permanent link"></a></h4>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>数据长度</th>
+<th>默认值</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CmdGroup</td>
+<td>1</td>
+<td>0XA1</td>
+<td>命令分组编号</td>
+</tr>
+<tr>
+<td>Cmd</td>
+<td>1</td>
+<td>0x8B</td>
+<td>命令编号</td>
+</tr>
+<tr>
+<td>Response</td>
+<td>1</td>
+<td>0x00</td>
+<td>是否要求控制器回复<br />0x01——控制器必须回复<br />0x02——控制器不必回复</td>
+</tr>
+<tr>
+<td>Reserved</td>
+<td>2</td>
+<td>0x00</td>
+<td>保留</td>
+</tr>
+<tr>
+<td>DataLen</td>
+<td>2</td>
+<td>N+9</td>
+<td>数据长度</td>
+</tr>
+<tr>
+<td>LastBlockFlag</td>
+<td>1</td>
+<td></td>
+<td>是否为最后一个Block</td>
+</tr>
+<tr>
+<td>FileName</td>
+<td>4</td>
+<td></td>
+<td>文件名</td>
+</tr>
+<tr>
+<td>BlockOffset</td>
+<td>4</td>
+<td></td>
+<td>数据包偏移量</td>
+</tr>
+<tr>
+<td>BlockData</td>
+<td>N</td>
+<td></td>
+<td>数据</td>
+</tr>
+</tbody>
+</table>
+<h3 id="82">8.2  发送实时显示信息<a class="headerlink" href="#82" title="Permanent link"></a></h3>
+<h4 id="821">8.2.1 发送实时显示区域数据<a class="headerlink" href="#821" title="Permanent link"></a></h4>
+<p>控制卡支持 5 个动态区，每个动态区数据量不能超过1024byte（5K为8个动态区，单个动态区容量最大为512byte），可以单独更新一个动态区，也可同时更新所有动态区。实时显示信息不能掉电保存，但可以无限次更新。</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>数据长度</th>
+<th>默认值</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CmdGroup</td>
+<td>1</td>
+<td>0XA3</td>
+<td>命令分组编号</td>
+</tr>
+<tr>
+<td>Cmd</td>
+<td>1</td>
+<td>0x06</td>
+<td>命令编号</td>
+</tr>
+<tr>
+<td>Response</td>
+<td>1</td>
+<td>0x01</td>
+<td>是否要求控制器回复。<br />0x01——控制器必须回复<br />0x02——控制器不必回复</td>
+</tr>
+<tr>
+<td>ProcessMode</td>
+<td>1</td>
+<td>0x00</td>
+<td>当该字节为 0 时，收到动态信息后不再进行清区域和初始化区域的操作，<br />当该字节为 1 时，收到动态信息后需要进行清区域和初始化区域的操作。</td>
+</tr>
+<tr>
+<td>Reserved</td>
+<td>1</td>
+<td>0x00</td>
+<td>保留</td>
+</tr>
+<tr>
+<td>DeleteAreaNum</td>
+<td>1</td>
+<td></td>
+<td>要删除的区域个数<br />注意：如果该值为0xFF，则删除所有动态区数据。如果该值为 0x00，则不删除区域。</td>
+</tr>
+<tr>
+<td>DeleteAreaId</td>
+<td>N</td>
+<td></td>
+<td>需要删除的区域ID号<br />如果要删除的区域个数（DeleteAreaNum）为 0，则该项不发送（N=0）。</td>
+</tr>
+<tr>
+<td>AreaNum</td>
+<td>1</td>
+<td></td>
+<td>区域个数，本次更新的区域个数</td>
+</tr>
+<tr>
+<td>AreaDataLen0</td>
+<td>2</td>
+<td></td>
+<td>区域 0 数据长度</td>
+</tr>
+<tr>
+<td>AreaData0</td>
+<td>N</td>
+<td></td>
+<td>区域 0 数据，其数据格式请参考<a href="#91">区域数据格式</a></td>
+</tr>
+<tr>
+<td>......</td>
+<td>......</td>
+<td>......</td>
+<td>......</td>
+</tr>
+<tr>
+<td>AreaDataLenN</td>
+<td>2</td>
+<td></td>
+<td>区域N数据长度</td>
+</tr>
+<tr>
+<td>AreaDataN</td>
+<td>N</td>
+<td></td>
+<td>区域 N 数据，其数据格式请参考<a href="#91">区域数据格式</a></td>
+</tr>
+</tbody>
+</table>
+<p>返回 ACK 或 NACK。</p>
+<p><strong>命令示例8：</strong>
+a5 a5 a5 a5 a5 a5 a5 a5 fe ff 00 80 00 00 00 00 00 00 fe 02 2c 00 <strong>a3 06 01 00 00 00 01 23 00 00 00 80 00 00 80 80 20 00 00 00 00 0a 00 00 00 00 02 01 01 00 02 0a 08 00 00 00 bb b6 d3 ad b9 e2 c1 d9</strong> 3c 49 5a
+命令8是更新动态区命令，屏幕大小128*32，显示内容：欢迎光临。</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>数据</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>命令分组</td>
+<td>A3</td>
+<td>命令分组编号</td>
+</tr>
+<tr>
+<td>命令编号</td>
+<td>06</td>
+<td>命令编号</td>
+</tr>
+<tr>
+<td>控制器是否回复</td>
+<td>01</td>
+<td>需要回复</td>
+</tr>
+<tr>
+<td>操作模式</td>
+<td>00</td>
+<td>不清区域</td>
+</tr>
+<tr>
+<td>保留字节</td>
+<td>00</td>
+<td>保留字节</td>
+</tr>
+<tr>
+<td>删除区域个数</td>
+<td>00</td>
+<td>删除区域个数</td>
+</tr>
+<tr>
+<td>更新区域个数</td>
+<td>01</td>
+<td>更新区域个数</td>
+</tr>
+<tr>
+<td>区域数据长度</td>
+<td>23 00</td>
+<td>区域0数据长度（低位在前）</td>
+</tr>
+<tr>
+<td>区域类型</td>
+<td>00 00 80 00 00 80 80 20 00 00 00 00 0a 00 00 00 00 02 01 01 00 02 0a 08 00 00 00 bb b6 d3 ad b9 e2 c1 d9</td>
+<td>区域0数据</td>
+</tr>
+</tbody>
+</table>
+<h3 id="83-bx-5k2-bx-5mk">8.3 BX-5K2 、BX-5MK 专属命令<a class="headerlink" href="#83-bx-5k2-bx-5mk" title="Permanent link"></a></h3>
+<h4 id="831">8.3.1 设置特殊应用动态区<a class="headerlink" href="#831" title="Permanent link"></a></h4>
+<p>控制器只支持一个特殊应用动态区，该区支持点阵和编码两种数据类型，当数据类型配置为编码格式时，区域支持数据分页循环播放和单独更新某页数据；当配置为点阵格式时，区域只支持数据单页显示，如果点阵信息大于1024byte，则必须分包发送。该区域的数据容量为16Kbyte(8192 个汉字)。</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>数据长度</th>
+<th>默认值</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CmdGroup</td>
+<td>1</td>
+<td>0xA4</td>
+<td>命令分组编号</td>
+</tr>
+<tr>
+<td>Cmd</td>
+<td>1</td>
+<td>0x01</td>
+<td>命令编号</td>
+</tr>
+<tr>
+<td>Response</td>
+<td>1</td>
+<td>0x01</td>
+<td>是否要求控制器回复<br />0x01——控制器必须回复<br />0x02——控制器不必回复</td>
+</tr>
+<tr>
+<td>Reserved</td>
+<td>2</td>
+<td>0</td>
+<td>保留</td>
+</tr>
+<tr>
+<td>AreaX</td>
+<td>2</td>
+<td></td>
+<td>区域 X 坐标，以字节(8 个像素点)为单位</td>
+</tr>
+<tr>
+<td>AreaY</td>
+<td>2</td>
+<td></td>
+<td>区域 Y 坐标，以像素点为单位</td>
+</tr>
+<tr>
+<td>AreaW</td>
+<td>2</td>
+<td></td>
+<td>区域宽度，以字节(8 个像素点)为单位</td>
+</tr>
+<tr>
+<td>AreaH</td>
+<td>2</td>
+<td></td>
+<td>区域高度，以像素点为单位</td>
+</tr>
+<tr>
+<td>DataType</td>
+<td>1</td>
+<td></td>
+<td>数据类型,<br />0— 编码格式<br />1— 点阵格式</td>
+</tr>
+<tr>
+<td>Pagetotal</td>
+<td>1</td>
+<td>0</td>
+<td>区域数据总页数,注意，数据类型为点阵格式时总页数强制为 0。</td>
+</tr>
+<tr>
+<td>RunState</td>
+<td>1</td>
+<td></td>
+<td>动态区运行模式<br />0—动态区数据循环显示<br />1—动态区数据显示完成后静止显示最后一页数据<br />2—动态区数据循环显示，超过设定时间后数据仍未更新时删除动态区信息。</td>
+</tr>
+<tr>
+<td>Timeout</td>
+<td>2</td>
+<td></td>
+<td>动态区数据超时时间，单位为秒</td>
+</tr>
+<tr>
+<td>SingleLine</td>
+<td>1</td>
+<td>0x02</td>
+<td>是否单行显示<br />0x01——单行显示<br />0x02——多行显示,注意，点阵格式下该参数无效，默认为 0。</td>
+</tr>
+<tr>
+<td>Lines_sizes</td>
+<td>1</td>
+<td></td>
+<td>行间距,注意，点阵格式下该参数无效，默认为 0。</td>
+</tr>
+<tr>
+<td>NewLine</td>
+<td>1</td>
+<td></td>
+<td>是否自动换行<br />0x01——不自动换行，显示数据在换行时必须插入换行符。<br />0x02——自动换行，显示内容不需要换行符，但是只能使用统一的中文字体和英文字体注意，点阵格式下该参数无效，默认为 0。</td>
+</tr>
+<tr>
+<td>StayTime</td>
+<td>2</td>
+<td></td>
+<td>显示停留时间，单位为0.5s注意，点阵格式下该参数无效，默认为 0。</td>
+</tr>
+<tr>
+<td>Reserved</td>
+<td>6</td>
+<td>0</td>
+<td>保留值</td>
+</tr>
+</tbody>
+</table>
+<p>返回 ACK 或 NACK。</p>
+<p>实例：
+A5 A5 A5 A5 A5 A5 A5 A5 01 00 00 80 00 00 00 00 00 00 FE 02 1D 00 A4 01 01 00 00 28 00 00 00 08 00 40 00 00 01 00 02 00 02 00 02 0A 00 00 00 00 00 00 00 FD C0 5A</p>
+<h4 id="832">8.3.2 发送分页数据<a class="headerlink" href="#832" title="Permanent link"></a></h4>
+<p>当动态区数据类型配置为编码类型时，选择该命令更新页数据。每页数据大小为（16kbyte）除以总页数且不能大于 1024byte。循环播放每页数据。</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>header 2</th>
+<th>header 2</th>
+<th>header 2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CmdGroup</td>
+<td>1</td>
+<td>0XA4</td>
+<td>命令分组编号</td>
+</tr>
+<tr>
+<td>Cmd</td>
+<td>1</td>
+<td>0x02</td>
+<td>命令编号</td>
+</tr>
+<tr>
+<td>Response</td>
+<td>1</td>
+<td>0x01</td>
+<td>是否要求控制器回复。<br />0x01——控制器必须回复<br />0x02——控制器不必回复。</td>
+</tr>
+<tr>
+<td>Reserved</td>
+<td>2</td>
+<td>0</td>
+<td>保留</td>
+</tr>
+<tr>
+<td>PageNum</td>
+<td>1</td>
+<td></td>
+<td>页号，页号从 0 开始递增，不能大于总页数。</td>
+</tr>
+<tr>
+<td>PageDataLen</td>
+<td>2</td>
+<td></td>
+<td>页数据长度</td>
+</tr>
+<tr>
+<td>PageData</td>
+<td>N</td>
+<td></td>
+<td>页数据，参考图文内容编辑</td>
+</tr>
+</tbody>
+</table>
+<p>返回 ACK 或 NACK。</p>
+<p>实例：（数据为 www.onbonbx.com）</p>
+<p>A5 A5 A5 A5 A5 A5 A5 A5 01 00 00 80 00 00 00 00 00 00 FE 02 17 00 A4 02 01 00 00 00 0F 00 77 77 77 2E 6F 6E 62 6F 6E 62 78 2E 63 6F 6D 68 B5 5A</p>
+<h4 id="833">8.3.3 删除页数据<a class="headerlink" href="#833" title="Permanent link"></a></h4>
+<p>如果特殊应用动态区使用分页显示数据的方式，则可以使用删除页数据来单独删除某一页数据。</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>数据长度</th>
+<th>默认值</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CmdGroup</td>
+<td>1</td>
+<td>0XA4</td>
+<td>命令分组编号</td>
+</tr>
+<tr>
+<td>Cmd</td>
+<td>1</td>
+<td>0x09</td>
+<td>命令编号</td>
+</tr>
+<tr>
+<td>Response</td>
+<td>1</td>
+<td>0x01</td>
+<td>是否要求控制器回复<br />0x01——控制器必须回复<br />0x02——控制器不必回复</td>
+</tr>
+<tr>
+<td>Reserved</td>
+<td>2</td>
+<td>0</td>
+<td>保留</td>
+</tr>
+<tr>
+<td>PageLog</td>
+<td>1</td>
+<td></td>
+<td>需要删除的页号</td>
+</tr>
+</tbody>
+</table>
+<p>返回 ACK 或 NACK。</p>
+<p>实例：</p>
+<p>A5 A5 A5 A5 A5 A5 A5 A5 01 00 00 80 00 00 00 00 00 00 FE 02 06 00 A4 09 01 00 00 00 65 9C 5A</p>
+<h4 id="834">8.3.4 发送点阵信息<a class="headerlink" href="#834" title="Permanent link"></a></h4>
+<p>当动态区数据类型配置为点阵类型时，选择该命令更新页数据。点阵信息长度不能大于 16Kbyte，大于1024byte时必须分包发送。接收信息时，屏幕静止显示之前数据。点阵信息需用户自己生成。</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>数据长度</th>
+<th>默认值</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CmdGroup</td>
+<td>1</td>
+<td>0XA4</td>
+<td>命令分组编号</td>
+</tr>
+<tr>
+<td>Cmd</td>
+<td>1</td>
+<td>0x03</td>
+<td>命令编号</td>
+</tr>
+<tr>
+<td>Response</td>
+<td>1</td>
+<td>0x01</td>
+<td>是否要求控制器回复<br />0x01——控制器必须回复<br />0x02——控制器不必回复</td>
+</tr>
+<tr>
+<td>Reserved</td>
+<td>2</td>
+<td>0</td>
+<td>保留</td>
+</tr>
+<tr>
+<td>BlockFlag</td>
+<td>1</td>
+<td>0</td>
+<td>是否最后一包，0— 不是最后一包，1— 最后一包</td>
+</tr>
+<tr>
+<td>BlockAddr</td>
+<td>2</td>
+<td></td>
+<td>包地址，即把点阵信息分成若干包后每包的基址</td>
+</tr>
+<tr>
+<td>BlockData</td>
+<td>N</td>
+<td></td>
+<td>包数据，点阵信息分割而得</td>
+</tr>
+</tbody>
+</table>
+<p>返回 ACK 或 NACK。</p>
+<p>实例：</p>
+<p>A5 A5 A5 A5 A5 A5 A5 A5 01 00 00 80 00 00 00 00 00 00 FE 02 08 02 A4 03 01 00 00 01 00 00 FF 00 FF 00 FF 00 FF 00 FF 00 FF 00 FF 00 FF 00 FF 00 FF 00 FF 00 FF 00 FF 00 FF 00 FF 00 FF 00 FF 00 FF 00 FF 00 FF 00 FF 00 FD 00 FF 00 FF 00 FC 00 FF 00 80 00 3F 00 FF 00 F0 00 07 00 FF 00 FE 00 7F 00 02 02 FF 80 FF 00 E0 00 00 00 7F 00 FF 00 9F 00 29 28 FF 00 FF 00 C0 00 02 00 7F 00 FF 00 CF 00 03 00 FF 00 FF 00 80 00 0E 00 7F 00 FF 00 E7 00 28 28 3F 00 FF 00 00 00 18 18 3F 00 FF 00 F0 00 00 00 7F 00 FE 00 FF EF F8 F8 3F 00 FF 00 FC 00 01 00 FF 00 FF 01 FE FF F8 F8 3F 00 FF 00 F8 00 03 00 FF 00 FF 01 FF FF F8 E8 7F 00 FF 00 F0 00 1F 00 FF 00 FE 00 1F 1F F0 F0 FF 00 FF 00 C0 00 8D 00 FF 00 FC 00 01 01 D0 D0 FF 00 FC 00 01 00 C7 00 FF 00 FC 00 00 00 01 00 FF 00 FC 00 61 00 A7 00 FF 00 FC 00 60 00 01 00 FF 00 FC 00 EF 20 FD 00 FF 00 FC 00 E0 00 03 00 FF 00 FD 01 8F 00 F7 00 FF 00 FC 00 85 00 07 00 FF 00 FC 00 0F 00 FF 00 FF 00 FC 00 07 00 9F 00 FF 00 FF 00 FF 00 FF 00 FF 00 FF 00 FF 00 FF 00 FF 00 FF 00 FF 00 FF 00 FF 00 FF 00 FF 00 FF 00 FF 00 FF 00 F5 00 9F 00 FF 00 FF 00 FF 00 FF 00 FF 00 FF 00 FD 08 9F 80 FF 00 FF 00 F2 02 CF 00 FF 00 FF 00 F8 08 9F 80 FF 00 FF 00 FF 0F 57 50 FF 00 FF 00 FF 00 FF 80 FF 00 FF 00 FF 00 DF C0 FF 00 FF 00 FF 00 FF 00 FF 00 FF 00 FF 00 EF 00 FF 00 FF 00 FF 00 FF 00 FF 00 FF 00 FF 00 FF 00 FF 00 DF 00 DF 00 DB 02 FF 00 FF 00 FF 00 FF 00 FF 00 C8 00 52 52 52 12 BF 80 FF 00 FF 00 FF 00 FF 00 DA 1A DB DB 52 52 C3 80 FF 00 FF 00 FF 00 FF 00 FF 00 FF 00 FF 00 FF 00 FF 00 FF 00 FF 00 FF 00 FF 00FF 00 FF 00 FF 00 FF 00 FF 00 FF 00 FF 00 FF 00 FF 00 FF 00 FF 00 FF 00 FF 00 FF 00 FF 00 2E 8B 5A</p>
+<h4 id="835">8.3.5 删除特殊应用动态区<a class="headerlink" href="#835" title="Permanent link"></a></h4>
+<p>该命令只有 BX-5MK 支持，其他控制器不支持该命令。</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>数据长度</th>
+<th>默认值</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CmdGroup</td>
+<td>1</td>
+<td>0XA4</td>
+<td>命令分组编号</td>
+</tr>
+<tr>
+<td>Cmd</td>
+<td>1</td>
+<td>0x04</td>
+<td>命令编号</td>
+</tr>
+<tr>
+<td>Response</td>
+<td>1</td>
+<td>0x01</td>
+<td>是否要求控制器回复。0x01——控制器必须回复，0x02——控制器不必回复</td>
+</tr>
+<tr>
+<td>Reserved</td>
+<td>2</td>
+<td>0</td>
+<td>保留</td>
+</tr>
+</tbody>
+</table>
+<p>返回 ACK 或 NACK。</p>
+<p>实例：</p>
+<p>A5 A5 A5 A5 A5 A5 A5 A5 01 00 00 80 00 00 00 00 00 00 FE 02 05 00 A4 04 01 00 00 E1 C8 5A</p>
+<h4 id="836-ip">8.3.6 设置IP地址<a class="headerlink" href="#836-ip" title="Permanent link"></a></h4>
+<p>TCP 端口号，默认值为 5005，UDP端口号为5007。BX-5MK系列只支持单机直连和固定 IP 模式。</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>数据长度</th>
+<th>默认值</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CmdGroup</td>
+<td>1</td>
+<td>0XA4</td>
+<td>命令分组编号</td>
+</tr>
+<tr>
+<td>Cmd</td>
+<td>1</td>
+<td>0x05</td>
+<td>命令编号</td>
+</tr>
+<tr>
+<td>Response</td>
+<td>1</td>
+<td>0x01</td>
+<td>是否要求控制器回复。<br />0x01——控制器必须回复<br />0x02——控制器不必回复</td>
+</tr>
+<tr>
+<td>Reserved</td>
+<td>2</td>
+<td>0</td>
+<td>保留</td>
+</tr>
+<tr>
+<td>ConnnectMode</td>
+<td>1</td>
+<td></td>
+<td>控制器连接模式：<br />0x00–单机直连（PC与控制器直接连接）<br />0x01 – 自动获取 IP（DHCP）<br />0x02 – 手动设置 IP（Static IP）<br />0x03 – 服务器模式（动态 IP）</td>
+</tr>
+<tr>
+<td>Static IP Settings</td>
+<td>Static IP Settings</td>
+<td>Static IP Settings</td>
+<td>Static IP Settings</td>
+</tr>
+<tr>
+<td>IPAddress</td>
+<td>4</td>
+<td></td>
+<td>IP 地址</td>
+</tr>
+<tr>
+<td>SubnetMask</td>
+<td>4</td>
+<td></td>
+<td>子网掩码</td>
+</tr>
+<tr>
+<td>Gateway</td>
+<td>4</td>
+<td></td>
+<td>默认网关</td>
+</tr>
+<tr>
+<td>Port</td>
+<td>2</td>
+<td></td>
+<td>端口号</td>
+</tr>
+<tr>
+<td>Server Mode Settings</td>
+<td>Server Mode Settings</td>
+<td>Server Mode Settings</td>
+<td>Server Mode Settings</td>
+</tr>
+<tr>
+<td>ServerMode</td>
+<td>1</td>
+<td></td>
+<td>服务器模式是否使能，<br />1 – 使能，0 – 禁止</td>
+</tr>
+<tr>
+<td>ServerIPAddress</td>
+<td>4</td>
+<td></td>
+<td>服务器 IP 地址</td>
+</tr>
+<tr>
+<td>ServerPort</td>
+<td>2</td>
+<td></td>
+<td>服务器，端口号</td>
+</tr>
+<tr>
+<td>ServerAccessPassword</td>
+<td>8</td>
+<td></td>
+<td>服务器访问密码</td>
+</tr>
+<tr>
+<td>HeartBeatInterval</td>
+<td>2</td>
+<td></td>
+<td>心跳时间间隔（单位：秒）</td>
+</tr>
+<tr>
+<td>NetID</td>
+<td>12</td>
+<td></td>
+<td>控制器网络 ID</td>
+</tr>
+</tbody>
+</table>
+<p>实例：</p>
+<p>A5 A5 A5 A5 A5 A5 A5 A5 FE FF 00 80 00 00 00 00 00 00 FE 02 31 00 A4 05 01 00 00 02 C0 A8 00 EB FF FF FF 00 C0 A8 00 01 8D 13 00 C0 A8 00 01 71 17 30 30 30 30 30 30 30 30 14 00 42 58 2D 4E 45 54 30 30 30 30 30 16 90 5A</p>
+<h4 id="837-mac">8.3.7 设置MAC地址<a class="headerlink" href="#837-mac" title="Permanent link"></a></h4>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>数据长度</th>
+<th>默认值</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CmdGroup</td>
+<td>1</td>
+<td>0XA4</td>
+<td>命令分组编号</td>
+</tr>
+<tr>
+<td>Cmd</td>
+<td>1</td>
+<td>0x06</td>
+<td>命令编号</td>
+</tr>
+<tr>
+<td>Response</td>
+<td>1</td>
+<td>0x01</td>
+<td>是否要求控制器回复。<br />0x01——控制器必须回复<br />0x02——控制器不必回复。</td>
+</tr>
+<tr>
+<td>Reserved</td>
+<td>2</td>
+<td>0</td>
+<td>保留</td>
+</tr>
+<tr>
+<td>MAC</td>
+<td>6</td>
+<td></td>
+<td>控制器MAC地址</td>
+</tr>
+</tbody>
+</table>
+<p>实例：</p>
+<p>A5 A5 A5 A5 A5 A5 A5 A5 FE FF 00 80 00 00 00 00 00 00 FE 02 0B 00 A4 06 01 00 00 00 FF FE 83 A8 56 1C 2C 5A</p>
+<h4 id="838">8.3.8 网络搜索<a class="headerlink" href="#838" title="Permanent link"></a></h4>
+<p>返回网络心跳。</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>数据长度</th>
+<th>默认值</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CmdGroup</td>
+<td>1</td>
+<td>0XA4</td>
+<td>命令分组编号</td>
+</tr>
+<tr>
+<td>Cmd</td>
+<td>1</td>
+<td>0x07</td>
+<td>命令编号</td>
+</tr>
+<tr>
+<td>Response</td>
+<td>1</td>
+<td>0x01</td>
+<td>是否要求控制器回复。<br />0x01——控制器必须回复<br />0x02——控制器不必回复</td>
+</tr>
+<tr>
+<td>Reserved</td>
+<td>2</td>
+<td>0</td>
+<td>保留</td>
+</tr>
+</tbody>
+</table>
+<h4 id="839">8.3.9 网络心跳<a class="headerlink" href="#839" title="Permanent link"></a></h4>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>数据长度</th>
+<th>默认值</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CmdGroup</td>
+<td>1</td>
+<td>0XA4</td>
+<td>命令分组编号</td>
+</tr>
+<tr>
+<td>Cmd</td>
+<td>1</td>
+<td>0x08</td>
+<td>命令编号</td>
+</tr>
+<tr>
+<td>Response</td>
+<td>1</td>
+<td>0x01</td>
+<td>是否要求控制器回复。<br />0x01——控制器必须回复，<br />0x02——控制器不必回复</td>
+</tr>
+<tr>
+<td>Reserved</td>
+<td>2</td>
+<td>0</td>
+<td>保留</td>
+</tr>
+<tr>
+<td>Status</td>
+<td>2</td>
+<td></td>
+<td>控制器状态</td>
+</tr>
+<tr>
+<td>Error</td>
+<td>2</td>
+<td></td>
+<td>错误状态寄存器</td>
+</tr>
+<tr>
+<td>IP</td>
+<td>4</td>
+<td></td>
+<td>控制器 IP 地址</td>
+</tr>
+<tr>
+<td>SubNetMask</td>
+<td>4</td>
+<td></td>
+<td>子网掩码</td>
+</tr>
+<tr>
+<td>Gate</td>
+<td>4</td>
+<td></td>
+<td>网关</td>
+</tr>
+<tr>
+<td>Port</td>
+<td>2</td>
+<td></td>
+<td>端口号</td>
+</tr>
+<tr>
+<td>Mac</td>
+<td>6</td>
+<td></td>
+<td>MAC地址</td>
+</tr>
+<tr>
+<td>NetID</td>
+<td>12</td>
+<td></td>
+<td>控制器网络 ID</td>
+</tr>
+</tbody>
+</table>
+<h3 id="84">8.4  查询控制器状态<a class="headerlink" href="#84" title="Permanent link"></a></h3>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>数据长度</th>
+<th>默认值</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CmdGroup</td>
+<td>1</td>
+<td>0XA1</td>
+<td>命令分组编号</td>
+</tr>
+<tr>
+<td>Cmd</td>
+<td>1</td>
+<td>0x02</td>
+<td>命令编号</td>
+</tr>
+<tr>
+<td>Response</td>
+<td>1</td>
+<td>0x01</td>
+<td>是否要求控制器回复<br />0x01——控制器必须回复<br />0x02——控制器不必回复<br />若为广播通讯，此值固定为 0x02，即控制器不回复。</td>
+</tr>
+<tr>
+<td>Reserved</td>
+<td>2</td>
+<td></td>
+<td>数据长度</td>
+</tr>
+</tbody>
+</table>
+<p>命令回复：</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>数据长度</th>
+<th>默认值</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CmdGroup</td>
+<td>1</td>
+<td>0xA1</td>
+<td>命令分组编号</td>
+</tr>
+<tr>
+<td>Cmd</td>
+<td>1</td>
+<td>0x02</td>
+<td>命令编号</td>
+</tr>
+<tr>
+<td>CmdError</td>
+<td>1</td>
+<td></td>
+<td>命令处理状态</td>
+</tr>
+<tr>
+<td>Reserved</td>
+<td>2</td>
+<td></td>
+<td>保留</td>
+</tr>
+<tr>
+<td>OnOff</td>
+<td>1</td>
+<td>0x02</td>
+<td>控制器开关机状态，<br />0x01——开机<br />0x02——关机</td>
+</tr>
+<tr>
+<td>Brightness</td>
+<td>1</td>
+<td></td>
+<td>控制器当前亮度</td>
+</tr>
+<tr>
+<td>SystemTime</td>
+<td>8</td>
+<td></td>
+<td>控制器时间，格式如下（时间表示均采用BCD码）：年(2)+月(1)+日(1)+星期(1)+时(1)+分(1)+秒(1)注：1. 年采用两个字节表示，如 2011 年表示为0x20,0x11。2. 星期用 1~7 来表示，其中 7 表示星期日</td>
+</tr>
+<tr>
+<td>ProgramNUM</td>
+<td>1</td>
+<td></td>
+<td>控制器中节目个数</td>
+</tr>
+<tr>
+<td>FileName</td>
+<td>4</td>
+<td></td>
+<td>当前播放的节目文件名</td>
+</tr>
+<tr>
+<td>SpecialDynaArea</td>
+<td>1</td>
+<td></td>
+<td>特殊动态区标志(BX-5K1不支持此项)，<br />0—不存在特殊动态区，1—存在特殊动态区</td>
+</tr>
+<tr>
+<td>PageNum</td>
+<td>1</td>
+<td></td>
+<td>特殊动态区总页数，如果不存在特殊动态区，该项为0(BX-5K1不支持此项)</td>
+</tr>
+<tr>
+<td>DynaAreaNum</td>
+<td>1</td>
+<td></td>
+<td>动态区个数</td>
+</tr>
+<tr>
+<td>DynaAreaID</td>
+<td>N</td>
+<td></td>
+<td>动态区 ID号，如果动态区个数为0，该项不发送。</td>
+</tr>
+<tr>
+<td>BarCode</td>
+<td>16</td>
+<td></td>
+<td>条码</td>
+</tr>
+<tr>
+<td>CustomId</td>
+<td>12</td>
+<td></td>
+<td>用户自定义网络 ID，服务器模式下为客户自定义的值，普通模式下均为 0</td>
+</tr>
+</tbody>
+</table>
+<h3 id="85">8.5 格式化<a class="headerlink" href="#85" title="Permanent link"></a></h3>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>数据长度</th>
+<th>默认值</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CmdGroup</td>
+<td>1</td>
+<td>0XA1</td>
+<td>命令分组编号</td>
+</tr>
+<tr>
+<td>Cmd</td>
+<td>1</td>
+<td>0x00</td>
+<td>命令编号</td>
+</tr>
+<tr>
+<td>Response</td>
+<td>1</td>
+<td>0x01</td>
+<td>是否要求控制器回复<br />0x01——控制器必须回复<br />0x02——控制器不必回复。</td>
+</tr>
+<tr>
+<td>Reserved</td>
+<td>2</td>
+<td>0</td>
+<td>保留</td>
+</tr>
+</tbody>
+</table>
+<p>格式化命令会删除控制器中的所有文件，包括节目文件和字库文件，如果只希望删除节目文件而保留字库文件，该命令需慎用。命令回复为 ACK 或 NACK。</p>
+<p>实例：</p>
+<p>A5 A5 A5 A5 A5 A5 A5 A5 01 00 00 80 00 00 00 00 00 00 FE 02 05 00 A1 00 01 00 00 2C F8 5A</p>
+<h3 id="86">8.6  删除文件<a class="headerlink" href="#86" title="Permanent link"></a></h3>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>数据长度</th>
+<th>默认值</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CmdGroup</td>
+<td>1</td>
+<td>0XA1</td>
+<td>命令分组编号</td>
+</tr>
+<tr>
+<td>Cmd</td>
+<td>1</td>
+<td>0x01</td>
+<td>命令编号</td>
+</tr>
+<tr>
+<td>Response</td>
+<td>1</td>
+<td>0x01</td>
+<td>是否要求控制器回复。<br />0x01——控制器必须回复<br />0x02——控制器不必回复</td>
+</tr>
+<tr>
+<td>Reserved</td>
+<td>2</td>
+<td>0</td>
+<td>保留</td>
+</tr>
+<tr>
+<td>FileNumber</td>
+<td>2</td>
+<td></td>
+<td>需要删除文件总数，如果该值为0则删除所有节目文件，后面的文件名数据不发送。</td>
+</tr>
+<tr>
+<td>FileName1</td>
+<td>4</td>
+<td></td>
+<td>文件名 1</td>
+</tr>
+<tr>
+<td>FileName2</td>
+<td>4</td>
+<td></td>
+<td>文件名 2</td>
+</tr>
+<tr>
+<td>......</td>
+<td>......</td>
+<td>......</td>
+<td>......</td>
+</tr>
+<tr>
+<td>FileNameN</td>
+<td>4</td>
+<td></td>
+<td>文件名 N</td>
+</tr>
+</tbody>
+</table>
+<p>删除文件命令可以删除控制器中任意文件，包括节目文件和字库文件。如果需要删除所有的节目文件，则将 FileNumber 置为 0 即可。命令回复为 ACK 或 NACK。</p>
+<h3 id="87-ping">8.7 PING 命令<a class="headerlink" href="#87-ping" title="Permanent link"></a></h3>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>数据长度</th>
+<th>默认值</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CmdGroup</td>
+<td>1</td>
+<td>0XA2</td>
+<td>命令分组编号</td>
+</tr>
+<tr>
+<td>Cmd</td>
+<td>1</td>
+<td>0x00</td>
+<td>命令编号</td>
+</tr>
+<tr>
+<td>Response</td>
+<td>1</td>
+<td>0x01</td>
+<td>是否要求控制器回复<br />0x01——控制器必须回复<br />0x02——控制器不必回复</td>
+</tr>
+<tr>
+<td>Reserved</td>
+<td>2</td>
+<td></td>
+<td>保留</td>
+</tr>
+</tbody>
+</table>
+<p>返回值为 ACK 或 NACK。</p>
+<p>PING 命令实例：</p>
+<p>A5 A5 A5 A5 A5 A5 A5 A5 01 00 00 80 00 00 00 00 00 00 FE 02 05 00 A2 00 01 00 00 68 F8 5A</p>
+<h3 id="88">8.8  波特率自适应<a class="headerlink" href="#88" title="Permanent link"></a></h3>
+<p>对于当前的控制器，只支持9600bps和57600bps两种波特率。所以，对于波特率自适应，我们这里采用简单的轮询模式。其过程如下：
+1. 上位机使用 9600 波特率向控制器发出 Ping 命令。
+2. 如上位机在 2S 内收到正确的回复，则说明控制器的波特率即为 9600 。
+3. 如上位机 2S 内没有收到正确的回复信息，则改用 57600 重复 1,2 。
+4. 如上位机在 2S 内收到正确的回复，则说明控制器的波特率为 57600 。
+5. 如上位机 2S 内没有收到正确的回复信息，则重复1,2,3,4 。
+6. 如 1,2,3,4仍失败，则说明通讯失败，此时需提醒客户检查通讯线路。</p>
+<h3 id="89">8.9  系统复位命令<a class="headerlink" href="#89" title="Permanent link"></a></h3>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>数据长度</th>
+<th>默认值</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CmdGroup</td>
+<td>1</td>
+<td>0XA2</td>
+<td>命令分组编号</td>
+</tr>
+<tr>
+<td>Cmd</td>
+<td>1</td>
+<td>0x01</td>
+<td>命令编号</td>
+</tr>
+<tr>
+<td>Response</td>
+<td>1</td>
+<td>0x01</td>
+<td>是否要求控制器回复<br />0x01——控制器必须回复<br />0x02——控制器不必回复</td>
+</tr>
+<tr>
+<td>Reserved</td>
+<td>2</td>
+<td>0</td>
+<td>保留</td>
+</tr>
+</tbody>
+</table>
+<p>控制器接接收到系统复位命令后，擦除除Firmware文件外的所有数据文件，然后复位 CPU。命令返回ACK 或 NACK。</p>
+<h3 id="810">8.10  系统时间校正命令<a class="headerlink" href="#810" title="Permanent link"></a></h3>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>数据长度</th>
+<th>默认值</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CmdGroup</td>
+<td>1</td>
+<td>0XA2</td>
+<td>命令分组编号</td>
+</tr>
+<tr>
+<td>Cmd</td>
+<td>1</td>
+<td>0x03</td>
+<td>命令编号</td>
+</tr>
+<tr>
+<td>Response</td>
+<td>1</td>
+<td>0x01</td>
+<td>是否要求控制器回复<br />0x01——控制器必须回复<br />0x02——控制器不必回复</td>
+</tr>
+<tr>
+<td>Reserved</td>
+<td>2</td>
+<td>0</td>
+<td>保留</td>
+</tr>
+<tr>
+<td>SystemTime</td>
+<td>8</td>
+<td>8</td>
+<td>控制器时间，发送顺序如下（时间表示均采用BCD码）：年(2)+月(1)+日(1) +时(1)+分(1)+秒(1) +星期(1)。注：年采用两个字节表示，如 2011 年表示为0x20,0x11。先发送低位字节，后发送高位字节。星期用 1~7 来表示，其中 7 表示星期日</td>
+</tr>
+</tbody>
+</table>
+<p>返回 ACK 或 NACK。</p>
+<p>校时命令实例：</p>
+<p>A5 A5 A5 A5 A5 A5 A5 A5 01 00 00 80 00 00 00 00 00 00 FE 02 0D 00 A2 03 01 08 00 13 20 01 25 11 17 26 05 B0 3F 5A</p>
+<h3 id="811-id">8.11  设置屏 ID<a class="headerlink" href="#811-id" title="Permanent link"></a></h3>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>数据长度</th>
+<th>默认值</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CmdGroup</td>
+<td>1</td>
+<td>0XA2</td>
+<td>命令分组编号</td>
+</tr>
+<tr>
+<td>Cmd</td>
+<td>1</td>
+<td>0x06</td>
+<td>命令编号</td>
+</tr>
+<tr>
+<td>Response</td>
+<td>1</td>
+<td>0x01</td>
+<td>是否要求控制器回复<br />0x01——控制器必须回复<br />0x02——控制器不必回复</td>
+</tr>
+<tr>
+<td>Reserved</td>
+<td>2</td>
+<td>0</td>
+<td>保留</td>
+</tr>
+<tr>
+<td>保留</td>
+<td>2</td>
+<td></td>
+<td>屏 ID，由两个字节组成，范围为 0x0000—0x7FFF</td>
+</tr>
+</tbody>
+</table>
+<p>返回 ACK 或 NACK。设置屏ID时必需采用广播模式（见<a href="#4">包头数据格式</a>中目标地址的说明）。</p>
+<h3 id="812-id">8.12  读取屏 ID<a class="headerlink" href="#812-id" title="Permanent link"></a></h3>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>数据长度</th>
+<th>默认值</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CmdGroup</td>
+<td>1</td>
+<td>0XA2</td>
+<td>命令分组编号</td>
+</tr>
+<tr>
+<td>Cmd</td>
+<td>1</td>
+<td>0x07</td>
+<td>命令编号</td>
+</tr>
+<tr>
+<td>Response</td>
+<td>1</td>
+<td>0x01</td>
+<td>是否要求控制器回复<br />0x01——控制器必须回复<br />0x02——控制器不必回复</td>
+</tr>
+<tr>
+<td>Reserved</td>
+<td>2</td>
+<td>0</td>
+<td>保留</td>
+</tr>
+</tbody>
+</table>
+<p>读取屏 ID 时必需采用广播模式（见<a href="#4">包头数据格式</a>中目标地址的说明）。</p>
+<p>返回值：</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>数据长度</th>
+<th>默认值</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CmdGroup</td>
+<td>1</td>
+<td>0XA2</td>
+<td>命令分组编号</td>
+</tr>
+<tr>
+<td>Cmd</td>
+<td>1</td>
+<td>0x07</td>
+<td>命令编号</td>
+</tr>
+<tr>
+<td>CmdError</td>
+<td>1</td>
+<td></td>
+<td>命令处理状态</td>
+</tr>
+<tr>
+<td>Reserved</td>
+<td>2</td>
+<td>0</td>
+<td>保留</td>
+</tr>
+<tr>
+<td>ScreenID</td>
+<td>2</td>
+<td></td>
+<td>屏 ID</td>
+</tr>
+</tbody>
+</table>
+<h3 id="813_1">8.13  强制开关机<a class="headerlink" href="#813_1" title="Permanent link"></a></h3>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>数据长度</th>
+<th>默认值</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CmdGroup</td>
+<td>1</td>
+<td>0XA3</td>
+<td>命令分组编号</td>
+</tr>
+<tr>
+<td>Cmd</td>
+<td>1</td>
+<td>0x00</td>
+<td>命令编号</td>
+</tr>
+<tr>
+<td>Response</td>
+<td>1</td>
+<td>0x01</td>
+<td>是否要求控制器回复<br />0x01——控制器必须回复<br />0x02——控制器不必回复</td>
+</tr>
+<tr>
+<td>Reserved</td>
+<td>2</td>
+<td>0</td>
+<td>保留</td>
+</tr>
+<tr>
+<td>OnOffFlag</td>
+<td>1</td>
+<td></td>
+<td>开关状态<br />0x01——开机<br />0x02——关机</td>
+</tr>
+</tbody>
+</table>
+<p>返回 ACK 或 NACK。强制开关机命令的优先级高于定时开关机。如果发送强制开机命令，则在下一个定时开关机关机时段前都为开机状态，如果发送强制关机命令，则在下一个定时开关机开机时段前都为关机状态。</p>
+<h3 id="814_1">8.14 定时开关机<a class="headerlink" href="#814_1" title="Permanent link"></a></h3>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>数据长度</th>
+<th>默认值</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CmdGroup</td>
+<td>1</td>
+<td>0XA3</td>
+<td>命令分组编号</td>
+</tr>
+<tr>
+<td>Cmd</td>
+<td>1</td>
+<td>0x01</td>
+<td>命令编号</td>
+</tr>
+<tr>
+<td>Response</td>
+<td>1</td>
+<td>0x01</td>
+<td>是否要求控制器回复<br />0x01——控制器必须回复<br />0x02——控制器不必回复</td>
+</tr>
+<tr>
+<td>Reserved</td>
+<td>2</td>
+<td>0</td>
+<td>保留</td>
+</tr>
+<tr>
+<td>TimerNum</td>
+<td>1</td>
+<td></td>
+<td>定时器组数(最大只支持 3 组)</td>
+</tr>
+<tr>
+<td>Timer1On</td>
+<td>2</td>
+<td></td>
+<td>第一组定时开机时间，BCD码表示，格式如下：时（1）+分（1）</td>
+</tr>
+<tr>
+<td>Timer1Off</td>
+<td>2</td>
+<td></td>
+<td>第一组定时关机时间，BCD码表示，格式如下：时（1）+分（1）</td>
+</tr>
+<tr>
+<td>......</td>
+<td>......</td>
+<td>......</td>
+<td>......</td>
+</tr>
+<tr>
+<td>Timer(n) On</td>
+<td>2</td>
+<td></td>
+<td>第n组定时关机时间，BCD码表示，格式如下：时（1）+分（1）</td>
+</tr>
+<tr>
+<td>Timer(n) Off</td>
+<td>2</td>
+<td></td>
+<td>第n组定时关机时间，BCD码表示，格式如下：时（1）+分（1）</td>
+</tr>
+</tbody>
+</table>
+<p>返回 ACK 或 NACK。定时开关机一旦设置，则一直有效直到取消定时开关机为止。</p>
+<p>注意！关机时间一定要比开机时间大，不支持跨天设置。时间的发送顺序为先发小时后发分钟</p>
+<h3 id="815_1">8.15  取消定时开关机<a class="headerlink" href="#815_1" title="Permanent link"></a></h3>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>数据长度</th>
+<th>默认值</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CmdGroup</td>
+<td>1</td>
+<td>0XA3</td>
+<td>命令分组编号</td>
+</tr>
+<tr>
+<td>Cmd</td>
+<td>1</td>
+<td>0x08</td>
+<td>命令编号</td>
+</tr>
+<tr>
+<td>Response</td>
+<td>1</td>
+<td>0x01</td>
+<td>是否要求控制器回复。<br />0x01——控制器必须回复<br />0x02——控制器不必回复</td>
+</tr>
+<tr>
+<td>Reserved</td>
+<td>2</td>
+<td>0</td>
+<td>保留</td>
+</tr>
+</tbody>
+</table>
+<p>返回 ACK 或 NACK。</p>
+<h3 id="816_1">8.16 清屏<a class="headerlink" href="#816_1" title="Permanent link"></a></h3>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>数据长度</th>
+<th>默认值</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CmdGroup</td>
+<td>1</td>
+<td>0XA3</td>
+<td>命令分组编号</td>
+</tr>
+<tr>
+<td>Cmd</td>
+<td>1</td>
+<td>0x10</td>
+<td>命令编号</td>
+</tr>
+<tr>
+<td>Response</td>
+<td>1</td>
+<td>0x01</td>
+<td>是否要求控制器回复。<br/>0x01——控制器必须回复<br/>0x02——控制器不必回复</td>
+</tr>
+<tr>
+<td>Reserved</td>
+<td>2</td>
+<td>0</td>
+<td>保留</td>
+</tr>
+</tbody>
+</table>
+<p>返回 ACK 或 NACK。</p>
+<h3 id="817_1">8.17  设置亮度<a class="headerlink" href="#817_1" title="Permanent link"></a></h3>
+<p>该命令包含强制设置亮度和定时设置亮度功能。</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>数据长度</th>
+<th>默认值</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CmdGroup</td>
+<td>1</td>
+<td>0XA3</td>
+<td>命令分组编号</td>
+</tr>
+<tr>
+<td>Cmd</td>
+<td>1</td>
+<td>0x02</td>
+<td>命令编号</td>
+</tr>
+<tr>
+<td>Response</td>
+<td>1</td>
+<td>0x01</td>
+<td>是否要求控制器回复。<br />0x01——控制器必须回复<br />0x02——控制器不必回复</td>
+</tr>
+<tr>
+<td>Reserved</td>
+<td>2</td>
+<td>0</td>
+<td>保留</td>
+</tr>
+<tr>
+<td>BrightnessType</td>
+<td>1</td>
+<td></td>
+<td>亮度调节方式:<br />0x01——强制调节亮度,<br />0x02——定时调节亮度;<br />注：若设置为强制调节方式，则 BrightnessValue 不必发送;若设置为定时调节方式，则 CurrentBrightness 默认为 0</td>
+</tr>
+<tr>
+<td>CurrentBrightness</td>
+<td>1</td>
+<td></td>
+<td>当前亮度，强制调节亮度时有效。亮度值为 0-15 共 16 级。亮度值为 15 时亮度最高</td>
+</tr>
+<tr>
+<td>BrightnessValue</td>
+<td>48</td>
+<td></td>
+<td>亮度值列表，用于定时调亮,把一天分为48个时段，每 30 分钟为一个时段，此处 48 个字节为每个时段对应的亮度值</td>
+</tr>
+</tbody>
+</table>
+<p>返回 ACK 或 NACK。</p>
+<h3 id="818_1">8.18  锁定 / 解锁节目<a class="headerlink" href="#818_1" title="Permanent link"></a></h3>
+<p>被锁定的节目将一直播放直至解锁，该命令常用于节目的的选择播放。</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>数据长度</th>
+<th>默认值</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CmdGroup</td>
+<td>1</td>
+<td>0XA3</td>
+<td>命令分组编号</td>
+</tr>
+<tr>
+<td>Cmd</td>
+<td>1</td>
+<td>0x04</td>
+<td>命令编号</td>
+</tr>
+<tr>
+<td>Response</td>
+<td>1</td>
+<td>0x01</td>
+<td>是否要求控制器回复。<br />0x01——控制器必须回复,<br />0x02——控制器不必回复</td>
+</tr>
+<tr>
+<td>Reserved</td>
+<td>2</td>
+<td>0</td>
+<td>保留</td>
+</tr>
+<tr>
+<td>StoreMode</td>
+<td>1</td>
+<td>0x00</td>
+<td>锁定状态保存方式：0x00——掉电不保存,0x01——掉电保存</td>
+</tr>
+<tr>
+<td>LockFlag</td>
+<td>1</td>
+<td>0x00</td>
+<td>锁定状态:0x00——解锁状态,0x01——锁定状态</td>
+</tr>
+<tr>
+<td>ProgramFileName</td>
+<td>4</td>
+<td></td>
+<td>节目文件名</td>
+</tr>
+</tbody>
+</table>
+<p>如果需锁定的节目不存在，则返回 ERR_FILENOTEXIST 错误状态，返回 ACK或NACK。
+命令实例（掉电不保存）：
+锁定节目0：A5 A5 A5 A5 A5 A5 A5 A5 01 00 00 80 00 00 00 00 00 00 FE 02 0B 00 A3 04 01 00 00 00 01 50 30 30 30 C2 40 5A</p>
+<p>解锁节目0：A5 A5 A5 A5 A5 A5 A5 A5 01 00 00 80 00 00 00 00 00 00 FE 02 0B 00 A3 04 01 00 00 00 00 50 30 30 30 FF 80 5A</p>
+<h3 id="819_1">8.19 设置是否显示轮播信息命令<a class="headerlink" href="#819_1" title="Permanent link"></a></h3>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>数据长度</th>
+<th>默认值</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CmdGroup</td>
+<td>1</td>
+<td>0XA2</td>
+<td>命令分组编号</td>
+</tr>
+<tr>
+<td>Cmd</td>
+<td>1</td>
+<td>0x08</td>
+<td>命令编号</td>
+</tr>
+<tr>
+<td>Response</td>
+<td>1</td>
+<td>0x01</td>
+<td>是否要求控制器回复。<br />0x01——控制器必须回复<br />0x02——控制器不必回复</td>
+</tr>
+<tr>
+<td>Reserved</td>
+<td>2</td>
+<td>0</td>
+<td>保留</td>
+</tr>
+<tr>
+<td>IsDispInfo</td>
+<td>1</td>
+<td></td>
+<td>是否显示轮播信息<br />0x00——显示轮播信息<br />0x01——不显示轮播信息</td>
+</tr>
+</tbody>
+</table>
+<p>返回 ACK 或 NACK。</p>
+<p>命令实例：</p>
+<p>不显示轮播信息命令：</p>
+<p>A5 A5 A5 A5 A5 A5 A5 A5 FE FF 00 80 FF 00 00 00 00 00 FE 02 06 00 A2 08 01 00 00 01 BC 51 5A</p>
+<p>显示轮播信息命令：</p>
+<p>A5 A5 A5 A5 A5 A5 A5 A5 FE FF 00 80 FF 00 00 00 00 00 FE 02 06 00 A2 08 01 00 00 00 7D 91 5A</p>
+<h3 id="820">8.20 查询字库信息命令<a class="headerlink" href="#820" title="Permanent link"></a></h3>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>数据长度</th>
+<th>默认值</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CmdGroup</td>
+<td>1</td>
+<td>0XA2</td>
+<td>命令分组编号</td>
+</tr>
+<tr>
+<td>Cmd</td>
+<td>1</td>
+<td>0x09</td>
+<td>命令编号</td>
+</tr>
+<tr>
+<td>Response</td>
+<td>1</td>
+<td>0x01</td>
+<td>是否要求控制器回复。<br />0x01——控制器必须回复,<br />0x02——控制器不必回复</td>
+</tr>
+<tr>
+<td>Reserved</td>
+<td>2</td>
+<td>0</td>
+<td>保留</td>
+</tr>
+</tbody>
+</table>
+<p>实例：</p>
+<p>查询字库信息命令：</p>
+<p>A5 A5 A5 A5 A5 A5 A5 A5 FE FF 00 80 FF 00 00 00 00 00 FE 02 05 00 A2 09 01 00 00 F0 00 5A</p>
+<p>返回值：</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>数据长度</th>
+<th>默认值</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CmdGroup</td>
+<td>1</td>
+<td>0XA2</td>
+<td>命令分组编号</td>
+</tr>
+<tr>
+<td>Cmd</td>
+<td>1</td>
+<td>0x09</td>
+<td>命令编号</td>
+</tr>
+<tr>
+<td>CmdError</td>
+<td>1</td>
+<td></td>
+<td>命令处理状态</td>
+</tr>
+<tr>
+<td>FontNum</td>
+<td>1</td>
+<td></td>
+<td>字库总个数</td>
+</tr>
+<tr>
+<td>Font1Type</td>
+<td>1</td>
+<td></td>
+<td>字库 1 类型：0x00——英文,0x01——中文</td>
+</tr>
+<tr>
+<td>Font1Width</td>
+<td>1</td>
+<td></td>
+<td>字库 1 中字模宽度，单位为像素点</td>
+</tr>
+<tr>
+<td>Font1Height</td>
+<td>1</td>
+<td></td>
+<td>字库 1 中字模高度，单位为像素点</td>
+</tr>
+<tr>
+<td>......</td>
+<td>......</td>
+<td>......</td>
+<td>......</td>
+</tr>
+<tr>
+<td>FontNType</td>
+<td>1</td>
+<td></td>
+<td>字库 N 类型：0x00——英文,0x01——中文</td>
+</tr>
+<tr>
+<td>FontNWidth</td>
+<td>1</td>
+<td></td>
+<td>字库 N 中字模宽度，单位为像素点</td>
+</tr>
+<tr>
+<td>FontNHeight</td>
+<td>1</td>
+<td></td>
+<td>字库 N 中字模高度，单位为像素点</td>
+</tr>
+</tbody>
+</table>
+<h3 id="821_1">8.21 参数回读命令<a class="headerlink" href="#821_1" title="Permanent link"></a></h3>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>数据长度</th>
+<th>默认值</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CmdGroup</td>
+<td>1</td>
+<td>0XA2</td>
+<td>命令分组编号</td>
+</tr>
+<tr>
+<td>Cmd</td>
+<td>1</td>
+<td>0x0A</td>
+<td>命令编号</td>
+</tr>
+<tr>
+<td>Response</td>
+<td>1</td>
+<td>0x01</td>
+<td>是否要求控制器回复。<br />0x01——控制器必须回复<br />0x02——控制器不必回复</td>
+</tr>
+<tr>
+<td>Reserved</td>
+<td>2</td>
+<td>0</td>
+<td>保留</td>
+</tr>
+</tbody>
+</table>
+<p>返回值：</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>数据长度</th>
+<th>默认值</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CmdGroup</td>
+<td>1</td>
+<td>0xA2</td>
+<td>命令分组编号</td>
+</tr>
+<tr>
+<td>Cmd</td>
+<td>1</td>
+<td>0x0A</td>
+<td>命令编号</td>
+</tr>
+<tr>
+<td>CmdError</td>
+<td>1</td>
+<td></td>
+<td>命令处理状态</td>
+</tr>
+<tr>
+<td>Reserved</td>
+<td>2</td>
+<td></td>
+<td>保留</td>
+</tr>
+<tr>
+<td>Address</td>
+<td>2</td>
+<td>0x0001</td>
+<td>屏地址。在PHY层，广播地址定义如下：0xFFFF为广播地址1，此种模式下，控制器不返回数据，其可用于广播校时等命令。0xFFFE为广播地址2，此种模式主要用于广播设置屏参，控制器需返回数据。在返回的数据帧中，地址也应为0XFFFE。0x8000~0xDFFF地址为保留地址，对于物理层类型为TCP/IP或GPRS这种不需要处理DstAddr的，可将其目标地址设置为这个范围中的一个，默认设置地址为 0x8000。</td>
+</tr>
+<tr>
+<td>DeviceType</td>
+<td>1</td>
+<td></td>
+<td>用于区分网络中不同的设备类型，定义如下：0x51——BX-5K1，0x58——BX-5K2，0x53——BX-5MK2，0x54——BX-5MK1</td>
+</tr>
+<tr>
+<td>Baudrate</td>
+<td>1</td>
+<td></td>
+<td>波特率，0x00 – 保持原有波特率丌变，0x01 – 强制设置为9600，0x02 – 强制设置为57600</td>
+</tr>
+<tr>
+<td>ScreenWidth</td>
+<td>2</td>
+<td></td>
+<td>屏幕宽度</td>
+</tr>
+<tr>
+<td>ScreenHeight</td>
+<td>2</td>
+<td></td>
+<td>屏幕高度</td>
+</tr>
+<tr>
+<td>Color</td>
+<td>1</td>
+<td></td>
+<td>屏型：0x01——单色，0x02——双色</td>
+</tr>
+<tr>
+<td>DA</td>
+<td>1</td>
+<td></td>
+<td>数据极性，0x00 ——数据低有效，0x01 ——数据高有效</td>
+</tr>
+<tr>
+<td>OE</td>
+<td>1</td>
+<td></td>
+<td>OE极性：0x00 ——OE低有效，0x01—— OE高有效</td>
+</tr>
+<tr>
+<td>FreqPar</td>
+<td>1</td>
+<td></td>
+<td>CLK分频倍数</td>
+</tr>
+<tr>
+<td>RowOrder</td>
+<td>1</td>
+<td></td>
+<td>行顺序</td>
+</tr>
+<tr>
+<td>MirrorMode</td>
+<td>1</td>
+<td></td>
+<td>镜像属性：0x00 ——无镜像，0x01 ——镜像</td>
+</tr>
+<tr>
+<td>OEAngle</td>
+<td>1</td>
+<td></td>
+<td>OE 提前角</td>
+</tr>
+<tr>
+<td>ScanMode</td>
+<td>1</td>
+<td>0x10</td>
+<td>几扫：0x10 – 1/16 扫，0x08 – 1/8 扫，0x04 –1/4扫，0x02–1/2扫，0x01 – 静态扫描</td>
+</tr>
+<tr>
+<td>ScanConfNum</td>
+<td>1</td>
+<td></td>
+<td>扫描配置编号上位机软件需要对扫描方式编号，以方便回读</td>
+</tr>
+<tr>
+<td>LatticeMode</td>
+<td>1</td>
+<td>0x10</td>
+<td>点阵模式0：R+G模式；1：G+R模式</td>
+</tr>
+<tr>
+<td>Reserved</td>
+<td>7</td>
+<td></td>
+<td>保留字节</td>
+</tr>
+</tbody>
+</table>
+<h3 id="822">8.22 客户信息回读命令<a class="headerlink" href="#822" title="Permanent link"></a></h3>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>数据长度</th>
+<th>默认值</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CmdGroup</td>
+<td>1</td>
+<td>0XA2</td>
+<td>命令分组编号</td>
+</tr>
+<tr>
+<td>Cmd</td>
+<td>1</td>
+<td>0x0B</td>
+<td>命令编号</td>
+</tr>
+<tr>
+<td>Response</td>
+<td>1</td>
+<td>0x01</td>
+<td>是否要求控制器回复。<br />0x01——控制器必须回复<br />0x02——控制器不必回复</td>
+</tr>
+<tr>
+<td>Reserved</td>
+<td>2</td>
+<td>0</td>
+<td>保留</td>
+</tr>
+</tbody>
+</table>
+<p>返回值：</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>数据长度</th>
+<th>默认值</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CmdGroup</td>
+<td>1</td>
+<td>0xA2</td>
+<td>命令分组编号</td>
+</tr>
+<tr>
+<td>Cmd</td>
+<td>1</td>
+<td>0x0B</td>
+<td>命令编号</td>
+</tr>
+<tr>
+<td>CmdError</td>
+<td>1</td>
+<td></td>
+<td>命令处理状态</td>
+</tr>
+<tr>
+<td>ClientMsg</td>
+<td>16</td>
+<td></td>
+<td>客户信息用 16 个字符表示且全部用 ASCII 表示，如： XRY，前三个字符使用 ASCII，后面 13 个字符使用 NULL 的 ASCII</td>
+</tr>
+</tbody>
+</table>
+<h3 id="823">8.23 设置提示信息<a class="headerlink" href="#823" title="Permanent link"></a></h3>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>数据长度</th>
+<th>默认值</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CmdGroup</td>
+<td>1</td>
+<td>0XA2</td>
+<td>命令分组编号</td>
+</tr>
+<tr>
+<td>Cmd</td>
+<td>1</td>
+<td>0x0C</td>
+<td>命令编号</td>
+</tr>
+<tr>
+<td>Response</td>
+<td>1</td>
+<td>0x01</td>
+<td>是否要求控制器回复。0x01——控制器必须回复,0x02——控制器不必回复</td>
+</tr>
+<tr>
+<td>Reserved</td>
+<td>2</td>
+<td>0</td>
+<td>保留</td>
+</tr>
+<tr>
+<td>InfoNum</td>
+<td>2</td>
+<td></td>
+<td>提示信息个数</td>
+</tr>
+<tr>
+<td>Info0Offset</td>
+<td>4</td>
+<td></td>
+<td>第一个提示信息偏移量</td>
+</tr>
+<tr>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+</tr>
+<tr>
+<td>InfoNOffset</td>
+<td>4</td>
+<td></td>
+<td>第N个提示信息偏移量</td>
+</tr>
+<tr>
+<td>Info0Data</td>
+<td>N</td>
+<td></td>
+<td>第1个提示信息数据</td>
+</tr>
+<tr>
+<td>InfoNData</td>
+<td>N</td>
+<td></td>
+<td>第N个提示信息数据</td>
+</tr>
+</tbody>
+</table>
+<p>返回值： ACK 或 NACK。</p>
+<p>数据格式：</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>数据长度</th>
+<th>默认值</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>字节宽度</td>
+<td>1</td>
+<td></td>
+<td>W</td>
+</tr>
+<tr>
+<td>像素宽度</td>
+<td>1</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>像素高度</td>
+<td>1</td>
+<td></td>
+<td>H</td>
+</tr>
+<tr>
+<td>数据</td>
+<td>W*H</td>
+<td></td>
+<td>1-0ff,0-on</td>
+</tr>
+</tbody>
+</table>
+<h3 id="824">8.24 删除提示信息<a class="headerlink" href="#824" title="Permanent link"></a></h3>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>数据长度</th>
+<th>默认值</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CmdGroup</td>
+<td>1</td>
+<td>0XA2</td>
+<td>命令分组编号</td>
+</tr>
+<tr>
+<td>Cmd</td>
+<td>1</td>
+<td>0x0D</td>
+<td>命令编号</td>
+</tr>
+<tr>
+<td>Response</td>
+<td>1</td>
+<td>0x01</td>
+<td>是否要求控制器回复。0x01——控制器必须回复,0x02——控制器不必回复</td>
+</tr>
+<tr>
+<td>Reserved</td>
+<td>2</td>
+<td>0</td>
+<td>保留</td>
+</tr>
+<tr>
+<td>DelInfoNum</td>
+<td>1</td>
+<td>1</td>
+<td>删除所有自定义提示信息</td>
+</tr>
+</tbody>
+</table>
+<p>返回值： ACK 或 NACK。</p>
+<h3 id="825">8.25 添加语音信息<a class="headerlink" href="#825" title="Permanent link"></a></h3>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>数据长度</th>
+<th>默认值</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CmdGroup</td>
+<td>1</td>
+<td>0XA2</td>
+<td>命令分组编号</td>
+</tr>
+<tr>
+<td>Cmd</td>
+<td>1</td>
+<td>0x0E</td>
+<td>命令编号</td>
+</tr>
+<tr>
+<td>Response</td>
+<td>1</td>
+<td>0x01</td>
+<td>是否要求控制器回复。<br />0x01——控制器必须回复,<br />0x02——控制器不必回复</td>
+</tr>
+<tr>
+<td>Reserved</td>
+<td>8</td>
+<td>0</td>
+<td>保留</td>
+</tr>
+<tr>
+<td>StoreFlag</td>
+<td>1</td>
+<td>0x01</td>
+<td>该值为 1 表示需要存储到 FLASH 中，掉电信息不丢失；该值为 0 表示不需要存储到 FLASH 中，掉电信息丢失</td>
+</tr>
+<tr>
+<td>SoundPerson</td>
+<td>1</td>
+<td>0x00</td>
+<td>发音人,该值范围是 0-5，共 6 种选择,默认为 0</td>
+</tr>
+<tr>
+<td>SoundVolum</td>
+<td>1</td>
+<td>0x05</td>
+<td>音量该值范围是 0~10，共 11 种， 0 表示静音该值默认为 5</td>
+</tr>
+<tr>
+<td>SoundSpeed</td>
+<td>1</td>
+<td>0x05</td>
+<td>语速该值范围是 0~10，共 11 种,该值默认为 5</td>
+</tr>
+<tr>
+<td>SoundDataMode</td>
+<td>1</td>
+<td>0x00</td>
+<td>SoundData 的编码格式：该值意义如下：<br />0X00 GB2312；<br />0X01 GBK；<br />0X02 BIG5；<br />0X03 UNICODE</td>
+</tr>
+<tr>
+<td>SoundReplayTimes</td>
+<td>4</td>
+<td>0x00000000</td>
+<td>重播次数,该值为 0，表示播放 1 次该值为 1，表示播放 2 次......该值为 0xffffffff，表示播放无限次, 该值默认为 0；</td>
+</tr>
+<tr>
+<td>SoundReplayDelay</td>
+<td>4</td>
+<td>0x00000000</td>
+<td>重播时间间隔，该值表示两次播放语音的时间间隔，单位为 10ms，该值默认为 0；</td>
+</tr>
+<tr>
+<td>SoundReservedParaLen</td>
+<td>1</td>
+<td>0x00</td>
+<td>语音参数保留长度</td>
+</tr>
+<tr>
+<td>SoundReservedPara</td>
+<td>N</td>
+<td></td>
+<td>语音参数保留参数当 SoundReservedParaLen 为 0 时不发送该部分参数</td>
+</tr>
+<tr>
+<td>SoundDataLen</td>
+<td>4</td>
+<td></td>
+<td>语音数据长度</td>
+</tr>
+<tr>
+<td>SoundData</td>
+<td>N</td>
+<td></td>
+<td>语音数据</td>
+</tr>
+</tbody>
+</table>
+<p>返回值： ACK 或 NACK。</p>
+<p>注意：该命令对所有节目均有效，主要适用于所有节目均需要播放相同的语音信息情况下，客户不需要对每个节目重复设置语音信息；或者客户发送临时语音信息，便于频繁更新语音信息。播放某个节目时，如果该节目内有语音区，同时又发送了该命令，则以该命令为准进行播放，也就是说，该命令的优先级高于节目自带语音信息。</p>
+<h3 id="826">8.26 继电器配置命令<a class="headerlink" href="#826" title="Permanent link"></a></h3>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>数据长度</th>
+<th>默认值</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CmdGroup</td>
+<td>1</td>
+<td>0XA2</td>
+<td>命令分组编号</td>
+</tr>
+<tr>
+<td>Cmd</td>
+<td>1</td>
+<td>0x0F</td>
+<td>命令编号</td>
+</tr>
+<tr>
+<td>Response</td>
+<td>1</td>
+<td>0x01</td>
+<td>是否要求控制器回复。<br />0x01——控制器必须回复<br />0x02——控制器不必回复</td>
+</tr>
+<tr>
+<td>Reserved</td>
+<td>8</td>
+<td>0</td>
+<td>保留</td>
+</tr>
+<tr>
+<td>StoreFlag</td>
+<td>1</td>
+<td>0x01</td>
+<td>该值为 1 表示需要存储到 FLASH 中，掉电信息不丢失；<br />该值为 0 表示不需要存储到 FLASH 中，掉电信息丢失</td>
+</tr>
+<tr>
+<td>Relayconf</td>
+<td>1</td>
+<td>0x00</td>
+<td>继电器配置，一个bit控制一个继电器，每个bit对应点击前关系，后面新板子会有板载继电器 <br />0 -开关机， 包括强制开关机和定时开关 机。<br />1-自定义，和 8.27 的设置外部继电器状 态关联。</td>
+</tr>
+</tbody>
+</table>
+<p>返回值： ACK 或 NACK。</p>
+<p>注： 配置为开关机时，关机时保持继电器断开达到断开屏幕电源目的  </p>
+<h3 id="827">8.27 设置外部继电器状态<a class="headerlink" href="#827" title="Permanent link"></a></h3>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>数据长度</th>
+<th>默认值</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CmdGroup</td>
+<td>1</td>
+<td>0XA2</td>
+<td>命令分组编号</td>
+</tr>
+<tr>
+<td>Cmd</td>
+<td>1</td>
+<td>0x10</td>
+<td>命令编号</td>
+</tr>
+<tr>
+<td>Response</td>
+<td>1</td>
+<td>0x01</td>
+<td>是否要求控制器回复。<br />0x01——控制器必须回复<br />0x02——控制器不必回复</td>
+</tr>
+<tr>
+<td>Reserved</td>
+<td>8</td>
+<td>0</td>
+<td>保留</td>
+</tr>
+<tr>
+<td>RelayStatus</td>
+<td>1</td>
+<td>0x01</td>
+<td>Bit1 用来控制继电器管脚，进而控制继 电器，此处采用 Bit1 是为了与外部信号 选节目管脚的定义顺序保持一致，便于 之后扩展多路继电器 <br />当该位为 1 时，表示继电器管脚控制的 继电器闭合<br /> 当该位为 0 时，表示继电器管脚控制的 继电器断开 <br /><br />由于 MCU 管脚驱动能力较弱，不能直接 驱动继电器，可以采用如下链接的继电器<br /> <a href="https://item.taobao.com/item.htm?spm=a230r.1.14.16.6f1031e461oKik&amp;id=570578720722&amp;ns=1&amp;abbucket=16#detail">购买继电器链接</a></td>
+</tr>
+</tbody>
+</table>
+<p>返回值： ACK 或 NACK。</p>
+<h3 id="828">8.28 查询字库附加信息命令<a class="headerlink" href="#828" title="Permanent link"></a></h3>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>数据长度</th>
+<th>默认值</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CmdGroup</td>
+<td>1</td>
+<td>0XA2</td>
+<td>命令分组编号</td>
+</tr>
+<tr>
+<td>Cmd</td>
+<td>1</td>
+<td>0x11</td>
+<td>命令编号</td>
+</tr>
+<tr>
+<td>Response</td>
+<td>1</td>
+<td>0x01</td>
+<td>是否要求控制器回复。0x01——控制器必须回复,0x02——控制器不必回复</td>
+</tr>
+<tr>
+<td>Reserved</td>
+<td>2</td>
+<td>0</td>
+<td>保留</td>
+</tr>
+</tbody>
+</table>
+<p>返回值：</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>数据长度</th>
+<th>默认值</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CmdGroup</td>
+<td>1</td>
+<td>0XA2</td>
+<td>命令分组编号</td>
+</tr>
+<tr>
+<td>Cmd</td>
+<td>1</td>
+<td>0x11</td>
+<td>命令编号</td>
+</tr>
+<tr>
+<td>CmdError</td>
+<td>1</td>
+<td></td>
+<td>命令处理状态</td>
+</tr>
+<tr>
+<td>FontNum</td>
+<td>1</td>
+<td></td>
+<td>字库总个数</td>
+</tr>
+<tr>
+<td>NumOfFontPara</td>
+<td>1</td>
+<td></td>
+<td>每个字库参数信息长度</td>
+</tr>
+<tr>
+<td>FileName</td>
+<td>4</td>
+<td>OXXX</td>
+<td>字库1文件名第一个字节O为中英文字库标志，定义：<br />E——英文字库；<br />O——中文字库；<br />K——其余外文<br />后面三个字节（XXX）为文件编号，ASCII码表示文件名为字符串，发送按顺序发送，如“F123”则先发送‘F’，最后发送‘3’。</td>
+</tr>
+<tr>
+<td>FontWidth</td>
+<td>1</td>
+<td></td>
+<td>字库1中字模宽度，单位为像素点</td>
+</tr>
+<tr>
+<td>FontHeight</td>
+<td>1</td>
+<td></td>
+<td>字库1中字模高度，单位为像素点</td>
+</tr>
+<tr>
+<td>Language CRC</td>
+<td>2</td>
+<td></td>
+<td>字库1从Extended parameter length到 Revolving font 这10个参数的CRC校验，用于分辨新旧命令</td>
+</tr>
+<tr>
+<td>Revolving font</td>
+<td>1</td>
+<td>0x00</td>
+<td>字库1字体是否旋转，没有旋转为0x00，顺时针旋转90°为0x01，顺时针旋转180°为0x02，顺时针旋转270°为0x03</td>
+</tr>
+<tr>
+<td>Font tilt</td>
+<td>1</td>
+<td>0x00</td>
+<td>字库1字体外形，0x00表示常规，0x01表示倾斜</td>
+</tr>
+<tr>
+<td>Font bold</td>
+<td>1</td>
+<td>0x00</td>
+<td>字库1字体外形，0x00表示常规，0x01表示加粗</td>
+</tr>
+<tr>
+<td>Underline</td>
+<td>1</td>
+<td>0x00</td>
+<td>字库1下划线，0x00表示没有下划线，0x01表示有下划线</td>
+</tr>
+<tr>
+<td>Font file format version number</td>
+<td>1</td>
+<td>0x01</td>
+<td>字库1字库文件版本号 .0x00为老固件，0x01为新固件</td>
+</tr>
+<tr>
+<td>Language type</td>
+<td>1</td>
+<td></td>
+<td>字库1语言类型，<br />英文为0，<br />中文为1，<br />韩文为2，<br />法语为3，<br />德语为4，<br />俄语为5，<br />日语为6，<br />越南语为7，<br />剩余部分待添加</td>
+</tr>
+<tr>
+<td>Font type</td>
+<td>2</td>
+<td></td>
+<td>字库1字体类型，<br />宋体为0（0x0000），<br />楷体为1（0x0001），<br />黑体为2（0x0002），<br />仿宋为3（0x0003），<br />微软雅黑为4（0x0004）,<br />后续支持其他的，上位机定义好告知后增加</td>
+</tr>
+<tr>
+<td>LibData length</td>
+<td>4</td>
+<td></td>
+<td>字库1字库点阵文件的长度</td>
+</tr>
+<tr>
+<td>Font file generation time</td>
+<td>8</td>
+<td></td>
+<td>字库文件生成时间.与版本时间格式保持一致都是8个字节</td>
+</tr>
+<tr>
+<td>Extended parameter length</td>
+<td>1</td>
+<td>0x12</td>
+<td>字库1扩展参数长度，以字节为单位，决定扩展参数个数</td>
+</tr>
+<tr>
+<td>FontEncode</td>
+<td>1</td>
+<td>0x00</td>
+<td>字库1字库编码格式。<br />0x01：GB2312编码,<br />0x02：GBK编码,<br />英文字库使用默认值 0x00</td>
+</tr>
+<tr>
+<td>......</td>
+<td>......</td>
+<td>......</td>
+<td>......</td>
+</tr>
+<tr>
+<td>NumOfFontPara</td>
+<td>1</td>
+<td></td>
+<td>每个字库参数信息长度</td>
+</tr>
+<tr>
+<td>FileName</td>
+<td>4</td>
+<td>OXXX</td>
+<td>字库N文件名第一个字节O为中英文字库标志，定义：<br />E——英文字库；<br />O——中文字库；<br />K——其余外文<br />后面三个字节（XXX）为文件编号，ASCII码表示文件名为字符串，发送按顺序发送，如“F123”则先发送‘F’，最后发送‘3’。</td>
+</tr>
+<tr>
+<td>FontWidth</td>
+<td>1</td>
+<td></td>
+<td>字库N中字模宽度，单位为像素点</td>
+</tr>
+<tr>
+<td>FontHeight</td>
+<td>1</td>
+<td></td>
+<td>字库N中字模高度，单位为像素点</td>
+</tr>
+<tr>
+<td>Language CRC</td>
+<td>2</td>
+<td></td>
+<td>字库N从Extended parameter length到 Revolving font 这10个参数的CRC校验，用于分辨新旧命令</td>
+</tr>
+<tr>
+<td>Revolving font</td>
+<td>1</td>
+<td>0x00</td>
+<td>字库N字体是否旋转，<br />没有旋转为0x00，<br />顺时针旋转90°为0x01，<br />顺时针旋转180°为0x02，<br />顺时针旋转270°为0x03</td>
+</tr>
+<tr>
+<td>Font tilt</td>
+<td>1</td>
+<td>0x00</td>
+<td>字库N字体外形，0x00表示常规，0x01表示倾斜</td>
+</tr>
+<tr>
+<td>Font bold</td>
+<td>1</td>
+<td>0x00</td>
+<td>字库N字体外形，0x00表示常规，0x01表示加粗</td>
+</tr>
+<tr>
+<td>Underline</td>
+<td>1</td>
+<td>0x00</td>
+<td>字库N下划线，0x00表示没有下划线，0x01表示有下划线</td>
+</tr>
+<tr>
+<td>Font file format version number</td>
+<td>1</td>
+<td>0x01</td>
+<td>字库N字库文件版本号 .0x00为老固件，0x01为新固件</td>
+</tr>
+<tr>
+<td>Language type</td>
+<td>1</td>
+<td></td>
+<td>字库N语言类型，<br />英文为0，<br />中文为1，<br />韩文为2，<br />法语为3，<br />德语为4，<br />俄语为5，<br />日语为6，<br />越语为7，<br />剩余部分待添加</td>
+</tr>
+<tr>
+<td>Font type</td>
+<td>2</td>
+<td></td>
+<td>字库N字体类型，<br />宋体为0（0x0000），<br />楷体为1（0x0001），<br />黑体为2（0x0002），<br />仿宋为3（0x0003），<br />微软雅黑为4（0x0004）,<br />后续支持其他的，上位机定义好告知后增加</td>
+</tr>
+<tr>
+<td>LibData length</td>
+<td>4</td>
+<td></td>
+<td>字库N字库点阵文件的长度</td>
+</tr>
+<tr>
+<td>Font file generation time</td>
+<td>8</td>
+<td></td>
+<td>字库N文件生成时间.与版本时间格式保持一致都是8个字节</td>
+</tr>
+<tr>
+<td>Extended parameter length</td>
+<td>1</td>
+<td>0x12</td>
+<td>字库N扩展参数长度，以字节为单位，决定扩展参数个数</td>
+</tr>
+<tr>
+<td>FontEncode</td>
+<td>1</td>
+<td>0x00</td>
+<td>字库N字库编码格式。0x01：GB2312编码,0x02：GBK编码,英文字库使用默认值 0x00</td>
+</tr>
+</tbody>
+</table>
+<h3 id="829">8.29 配置多个外部继电器<a class="headerlink" href="#829" title="Permanent link"></a></h3>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>数据长度</th>
+<th>默认值</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CmdGroup</td>
+<td>1</td>
+<td>0xA2</td>
+<td>命令组</td>
+</tr>
+<tr>
+<td>Cmd</td>
+<td>1</td>
+<td>0x12</td>
+<td>命令编号</td>
+</tr>
+<tr>
+<td>Response</td>
+<td>1</td>
+<td>0x01</td>
+<td>是否要求控制器回复。<br />0x01——控制器必须回复<br />0x02——控制器不必回复数据长度</td>
+</tr>
+<tr>
+<td>Relaynum</td>
+<td>1</td>
+<td>0x10</td>
+<td>继电器数量</td>
+</tr>
+<tr>
+<td>RelayStatus1</td>
+<td>1</td>
+<td>0x01</td>
+<td>板载继电器;板载继电器上电默认闭合     为1时，表示继电器闭合(如果不是板载继电器，就输出1) 为0时，表示继电器断开(如果不是板载继电器，就输出0)由于MCU管脚驱动能力较弱，不能直接驱动继电器，可以采用如下链接的继电器<a href="https://item.taobao.com/item.htm?spm=a230r.1.14.16.6f1031e461oKik&amp;id=570578720722&amp;ns=1&amp;abbucket=16#detail">购买继电器链接</a></td>
+</tr>
+<tr>
+<td>RelayStatus2</td>
+<td>1</td>
+<td>0x01</td>
+<td>管脚EXP01；上电默认低电平    为1时，表示继电器闭合(如果不是板载继电器，就输出1)为0时，表示继电器断开(如果不是板载继电器，就输出0)</td>
+</tr>
+<tr>
+<td>RelayStatus3</td>
+<td>1</td>
+<td>0x01</td>
+<td>管脚EXP02 ; 上电默认低电平     为1时，表示继电器闭合(如果不是板载继电器，就输出1)为0时，表示继电器断开(如果不是板载继电器，就输出0)</td>
+</tr>
+<tr>
+<td>RelayStatus4</td>
+<td>1</td>
+<td>0x01</td>
+<td>为1时，表示继电器闭合(如果不是板载继电器，就输出1)为0时，表示继电器断开(如果不是板载继电器，就输出0)</td>
+</tr>
+<tr>
+<td>RelayStatus5</td>
+<td>1</td>
+<td>0x01</td>
+<td>为1时，表示继电器闭合(如果不是板载继电器，就输出1)为0时，表示继电器断开(如果不是板载继电器，就输出0)</td>
+</tr>
+<tr>
+<td>RelayStatus6</td>
+<td>1</td>
+<td>0x01</td>
+<td>为1时，表示继电器闭合(如果不是板载继电器，就输出1)为0时，表示继电器断开(如果不是板载继电器，就输出0)</td>
+</tr>
+<tr>
+<td>RelayStatus7</td>
+<td>1</td>
+<td>0x02</td>
+<td>为1时，表示继电器闭合(如果不是板载继电器，就输出1)为0时，表示继电器断开(如果不是板载继电器，就输出0)</td>
+</tr>
+<tr>
+<td>RelayStatus8</td>
+<td>1</td>
+<td>0x02</td>
+<td>为1时，表示继电器闭合(如果不是板载继电器，就输出1)为0时，表示继电器断开(如果不是板载继电器，就输出0)</td>
+</tr>
+<tr>
+<td>RelayStatus9</td>
+<td>1</td>
+<td>0x02</td>
+<td>为1时，表示继电器闭合(如果不是板载继电器，就输出1)为0时，表示继电器断开(如果不是板载继电器，就输出0)</td>
+</tr>
+<tr>
+<td>RelayStatus10</td>
+<td>1</td>
+<td>0x02</td>
+<td>为1时，表示继电器闭合(如果不是板载继电器，就输出1)为0时，表示继电器断开(如果不是板载继电器，就输出0)</td>
+</tr>
+<tr>
+<td>……</td>
+<td>……</td>
+<td>……</td>
+<td>……</td>
+</tr>
+</tbody>
+</table>
+<p>实例：</p>
+<p>配置多个外部继电器:</p>
+<p>A5 A5 A5 A5 A5 A5 A5 A5 FE FF 00 80 FF 00 00 00 00 00 FE 02 06 00 A2 12 01 03 00 01 00 FF FF 5A</p>
+<h2 id="9">9. 节目文件格式定义<a class="headerlink" href="#9" title="Permanent link"></a></h2>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>数据长度</th>
+<th>默认值</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FileType</td>
+<td>1</td>
+<td>0x00</td>
+<td>文件类型</td>
+</tr>
+<tr>
+<td>FileName</td>
+<td>4</td>
+<td>PXXX</td>
+<td>文件名XXX为文件编号，ASCII码表示文件名为字符串，发送按顺序发送，如“P123”则先发送‘P’，最后发送‘3’。开机 LOGO 文件名为“LOGO”。</td>
+</tr>
+<tr>
+<td>FileLen</td>
+<td>4</td>
+<td></td>
+<td>文件长度</td>
+</tr>
+<tr>
+<td>Priority</td>
+<td>1</td>
+<td>0x00</td>
+<td>节目播放优先级</td>
+</tr>
+<tr>
+<td>DisplayType</td>
+<td>2</td>
+<td></td>
+<td>节目播放方式，0——顺序播放，其他——定长播放的时间，单位为秒</td>
+</tr>
+<tr>
+<td>PlayTimes</td>
+<td>1</td>
+<td></td>
+<td>节目重复播放次数</td>
+</tr>
+<tr>
+<td>ProgramLife</td>
+<td>8</td>
+<td></td>
+<td>节目生命周期，发送顺序为：起始年(2)+起始月(1)+起始日(1)+结束年(2)+结束月(1)+结束日(1)注：1. 时间均采用 BCD 码的方式2. 年范围为 0x1900—0x2099，0xffff 为永久有效，先发送 LSB，后发送 MSB</td>
+</tr>
+<tr>
+<td>ProgramWeek</td>
+<td>1</td>
+<td></td>
+<td>节目的星期属性<br />1. Bit0 为 1 表示一周中的每一天都播放。<br />2. Bit0 为 0 时，需判断 bit1-bit7 的来决定每天播放，bit1-bit7依次表示周一到周日。<br />3.比特为0表示禁止播放，为 1 表示播放。</td>
+</tr>
+<tr>
+<td>ProgramTime</td>
+<td>1</td>
+<td></td>
+<td>定时节目位 0 非定时，注：为 0 时则播放时段组数设置为 0</td>
+</tr>
+<tr>
+<td>PlayPeriodGrpNum</td>
+<td>1</td>
+<td></td>
+<td>节目播放时段组数，最多支持一组，当为 0 时 PlayPeriodSetting</td>
+</tr>
+<tr>
+<td>PlayPeriodSetting0</td>
+<td>6</td>
+<td></td>
+<td>播放组0，发送顺序为：起始小时(1)+起始分钟(1)+起始秒(1)+结束小时(1)+结束分钟(1)+结束秒(1)</td>
+</tr>
+<tr>
+<td>AreaNum</td>
+<td>1</td>
+<td></td>
+<td>区域个数</td>
+</tr>
+<tr>
+<td>AreaDataLen0</td>
+<td>4</td>
+<td></td>
+<td>区域 0 数据长度</td>
+</tr>
+<tr>
+<td>AreaData0</td>
+<td>N</td>
+<td></td>
+<td>区域 0 数据，其数据格式请参考<a href="#91">区域数据格式</a>（9.1节）</td>
+</tr>
+<tr>
+<td>......</td>
+<td>......</td>
+<td>......</td>
+<td>......</td>
+</tr>
+<tr>
+<td>AreaDataLenN</td>
+<td>4</td>
+<td></td>
+<td>区域 N 数据长度</td>
+</tr>
+<tr>
+<td>AreaDataN</td>
+<td>N</td>
+<td></td>
+<td>区域 N 数据，其数据格式请参考<a href="#91">区域数据格式</a>（9.1节）</td>
+</tr>
+<tr>
+<td>CHK</td>
+<td>2</td>
+<td></td>
+<td>整个节目文件的 CRC16 校验值（从 FileType 到 AreaDataN），此校验值不可被忽略。</td>
+</tr>
+</tbody>
+</table>
+<h3 id="91">9.1  区域数据格式<a class="headerlink" href="#91" title="Permanent link"></a></h3>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>数据长度</th>
+<th>默认值</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AreaType</td>
+<td>1</td>
+<td>0x00</td>
+<td>区域类型</td>
+</tr>
+<tr>
+<td>AreaX</td>
+<td>2</td>
+<td></td>
+<td>区域 X 坐标，<br />高字节最高位为 1 时，表示以像素点为单位<br />高字节最高位为 0时，表示以字节(8 个像素点)为单位</td>
+</tr>
+<tr>
+<td>AreaY</td>
+<td>2</td>
+<td></td>
+<td>区域 Y 坐标，以像素点为单位</td>
+</tr>
+<tr>
+<td>AreaWidth</td>
+<td>2</td>
+<td></td>
+<td>区域宽度，<br />高字节最高位为 1 时，表示以像素点为单位<br />高字节最高位为 0 时，表示以字节(8 个像素点)为单位</td>
+</tr>
+<tr>
+<td>AreaHeight</td>
+<td>2</td>
+<td></td>
+<td>区域高度，以像素点为单位</td>
+</tr>
+<tr>
+<td>DynamicAreaLoc</td>
+<td>1</td>
+<td>0xFF</td>
+<td>动态区域编号,注意：该参数只对动态区有效，其他区域为默认值，动态区必须统一编号，编号从 0 开始递增。</td>
+</tr>
+<tr>
+<td>Lines_sizes</td>
+<td>1</td>
+<td></td>
+<td>行间距</td>
+</tr>
+<tr>
+<td>RunMode</td>
+<td>1</td>
+<td></td>
+<td>动态区运行模式：<br />0—动态区数据循环显示<br />1—动态区数据显示完成后静止显示最后一页数据<br />2— 动态区数据循环显示，超过设定时间后数据仍未更新时删除动态区信息。</td>
+</tr>
+<tr>
+<td>Timeout</td>
+<td>2</td>
+<td></td>
+<td>动态区数据超时时间，单位为秒</td>
+</tr>
+<tr>
+<td>SoundMode</td>
+<td>1</td>
+<td></td>
+<td>是否使能语音播放<br />0 表示不使能语音<br />1 表示播放下文中 Data 部分内容<br />2 表示播放下文中 SoundData 部分内容</td>
+</tr>
+<tr>
+<td>SoundPerson/Repeat<br/>Times（仅对支持语音播放控制卡有效）</td>
+<td>1</td>
+<td>0</td>
+<td>Bit0- Bit3 发音人，0~5，共 6 种。<br/>Bit4- Bit7 播放次数，0~15，共 16 种。<br />当 SoundMode不为0时才发送该字节，否则不发送</td>
+</tr>
+<tr>
+<td>SoundVolume（仅对支持语音播放控制卡有效）</td>
+<td>1</td>
+<td>5</td>
+<td>音量，0~10，共11种，0表示静音。<br />当SoundMode不为0时才发送该字节，否则不发送</td>
+</tr>
+<tr>
+<td>SoundSpeed（仅对支持语音播放控制卡有效）</td>
+<td>1</td>
+<td>5</td>
+<td>语速，0~10，共 10 种。<br />当 SoundMode 不为 0 时才发送该字节，否则不发送</td>
+</tr>
+<tr>
+<td>SoundDataLen（仅对支持语音播放控制卡有效）</td>
+<td>4</td>
+<td></td>
+<td>当 SoundMode 为 2 时，才发送该部分内容。表示 SoundData部分数据长度</td>
+</tr>
+<tr>
+<td>SoundData（仅对支持语音播放控制卡有效）</td>
+<td>N</td>
+<td></td>
+<td>当 SoundMode为2时，才发送该部分内容，否则不发送，具体格式请参考下文中 Data 的格式</td>
+</tr>
+<tr>
+<td>ExtendParaLen</td>
+<td>1</td>
+<td>N</td>
+<td>拓展位个数,如： 0x0A,则拓展位为 10 位（该值默认为0，仅对支持新版字库的控制卡固件有效）</td>
+</tr>
+<tr>
+<td>TypeSetting</td>
+<td>1</td>
+<td>0x00</td>
+<td>排 版 方 式 （ 上 下 左 右 有 优 先 级 ）<br />当 ExtendParaLen &gt; 0，才发送该字节，否则不发送<br />0：表示先从左往右，再从上往下<br />1：表示先从右往左，再从上往下<br />2：表示先从上往下，再从左往右<br />3：表示先从上往下，再从右往左</td>
+</tr>
+<tr>
+<td>Font_sizes</td>
+<td>1</td>
+<td></td>
+<td>字间距 ，当  ExtendParaLen &gt; 1时才发送，字间距，像素点为单位</td>
+</tr>
+<tr>
+<td>Reserved</td>
+<td>N-1</td>
+<td>0x00</td>
+<td>拓展保留位，当 ExtendParaLen &gt; 1，才发送，否则不发送根据 ExtendParaLen 数值大小确定长度</td>
+</tr>
+<tr>
+<td>TextAlignment</td>
+<td>1</td>
+<td>0x00</td>
+<td>字体对齐方式，<br />Bit1  Bit0： <br />0        0-----左对齐(左右默认)<br />0        1-----右对齐(左右)<br />1        0-----居中对齐(左右)<br />Bit3  Bit2： <br />0       0-----上对齐(上下默认)<br />0       1-----下对齐(上下)<br />1       0-----居中对齐(上下)</td>
+</tr>
+<tr>
+<td>SingleLine</td>
+<td>1</td>
+<td>0x02</td>
+<td>是否单行显示<br />0x01——单行显示<br />0x02——多行显示</td>
+</tr>
+<tr>
+<td>NewLine</td>
+<td>1</td>
+<td></td>
+<td>是否自动换行<br />0x01——不自动换行，显示数据在换行时必须插入换行符<br />0x02——自动换行，显示内容不需要换行符，但是只能使用统一的中文字体和英文字体</td>
+</tr>
+<tr>
+<td>DisplayMode</td>
+<td>1</td>
+<td></td>
+<td>显示方式，其定义如下：<br />0x01——静止显示<br />0x02——快速打出<br />0x03——向左移动<br />0x04——向右移动<br />0x05——向上移动<br />0x06——向下移动</td>
+</tr>
+<tr>
+<td>ExitMode</td>
+<td>1</td>
+<td>0x00</td>
+<td>退出方式</td>
+</tr>
+<tr>
+<td>Speed</td>
+<td>1</td>
+<td></td>
+<td>显示速度，定义如下：<br />0x00——最快<br />0x01——<br />......<br />0x18 ——最慢</td>
+</tr>
+<tr>
+<td>StayTime</td>
+<td>1</td>
+<td></td>
+<td>显示特技停留时间，单位为 0.5s</td>
+</tr>
+<tr>
+<td>DataLen</td>
+<td>4</td>
+<td></td>
+<td>数据长度（包括换行，颜色等转义参数）</td>
+</tr>
+<tr>
+<td>Data</td>
+<td>N</td>
+<td></td>
+<td>显示数据，即用户需显示的内容，包括所有特殊字符（请参考“图文区内容编辑”一章）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>命令示例9：</strong></p>
+<p>A5 A5 A5 A5 A5 A5 A5 A5 FE FF 00 80 00 00 00 00 00 00 FE 02 59 00 <strong>A1 06 01 00 00 50 30 30 30 01 00 00 47 00 00 00 00 00 00 50 30 30 30 47 00 00 00 FF 00 00 01 FF FF FF FF FF FF FF FF 01 00 00 01 2C 00 00 00 00 00 80 00 00 80 80 20 00 FF 00 00 00 00 00 00 00 02 02 02 00 0A 0A 0D 00 00 00 BB B6 D3 AD B9 E2 C1 D9 4F 6E 62 6F 6E 0F 18 </strong>EC F0 5A</p>
+<p>命令9发送，控制卡型号为6K3,屏幕大小为128X32，手动换行，多行显示，显示内容：“欢迎光临Onbon”，字体大小中文16X16，英文8X16，命令解析见下表。</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>数据</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>命令分组</td>
+<td>A1</td>
+<td>命令分组编号</td>
+</tr>
+<tr>
+<td>命令编号</td>
+<td>06</td>
+<td>命令编号</td>
+</tr>
+<tr>
+<td>控制器是否回复</td>
+<td>01</td>
+<td>需要回复</td>
+</tr>
+<tr>
+<td>保留字节</td>
+<td>00 00</td>
+<td>2个保留字节</td>
+</tr>
+<tr>
+<td>文件名</td>
+<td>50 30 30 30</td>
+<td>文件名</td>
+</tr>
+<tr>
+<td>是否最后一包</td>
+<td>01</td>
+<td>是否最后一包</td>
+</tr>
+<tr>
+<td>包号</td>
+<td>00 00</td>
+<td>包号</td>
+</tr>
+<tr>
+<td>包长</td>
+<td>47 00</td>
+<td>包长（低位在前）</td>
+</tr>
+<tr>
+<td>数据包位置</td>
+<td>00000000</td>
+<td>包位置</td>
+</tr>
+<tr>
+<td>文件类型</td>
+<td>00</td>
+<td>文件类型</td>
+</tr>
+<tr>
+<td>文件名</td>
+<td>50 30 30 30</td>
+<td>文件名</td>
+</tr>
+<tr>
+<td>文件长度</td>
+<td>47000000</td>
+<td>文件长度（低位在前）</td>
+</tr>
+<tr>
+<td>节目优先级</td>
+<td>FF</td>
+<td>节目播放优先级</td>
+</tr>
+<tr>
+<td>节目播放方式</td>
+<td>0000</td>
+<td>节目播放方式</td>
+</tr>
+<tr>
+<td>节目重复播放次数</td>
+<td>01</td>
+<td>节目重复播放次数</td>
+</tr>
+<tr>
+<td>节目生命周期</td>
+<td>FF FF FF FF FF FF FF FF</td>
+<td>节目生命周期</td>
+</tr>
+<tr>
+<td>节目星期属性</td>
+<td>01</td>
+<td>节目星期属性</td>
+</tr>
+<tr>
+<td>定时节目位</td>
+<td>00</td>
+<td>非定时节目</td>
+</tr>
+<tr>
+<td>节目播放时段组数</td>
+<td>00</td>
+<td>节目播放时段组数</td>
+</tr>
+<tr>
+<td>区域个数</td>
+<td>01</td>
+<td>区域个数</td>
+</tr>
+<tr>
+<td>区域数据长度</td>
+<td>2C 00 00 00</td>
+<td>区域数据长度（低位在前）</td>
+</tr>
+<tr>
+<td>区域类型</td>
+<td>00</td>
+<td>区域类型</td>
+</tr>
+<tr>
+<td>X坐标</td>
+<td>80 00</td>
+<td>坐标0（高字节在前，以像素点为单位）</td>
+</tr>
+<tr>
+<td>Y坐标</td>
+<td>00 00</td>
+<td>坐标0</td>
+</tr>
+<tr>
+<td>区域宽度</td>
+<td>80 80</td>
+<td>区域宽度128，以像素点为单位</td>
+</tr>
+<tr>
+<td>区域高度</td>
+<td>00 20</td>
+<td>区域高度32，以像素点为单位</td>
+</tr>
+<tr>
+<td>区域编号</td>
+<td>FF</td>
+<td>区域编号</td>
+</tr>
+<tr>
+<td>行间距</td>
+<td>00</td>
+<td>行间距</td>
+</tr>
+<tr>
+<td>区运行模式</td>
+<td>00</td>
+<td>区运行模式</td>
+</tr>
+<tr>
+<td>区超时时间</td>
+<td>0000</td>
+<td>超时时间</td>
+</tr>
+<tr>
+<td>是否使能语音</td>
+<td>00</td>
+<td>是否使能语音</td>
+</tr>
+<tr>
+<td>扩展位个数</td>
+<td>00</td>
+<td>扩展位个数</td>
+</tr>
+<tr>
+<td>字体对齐方式</td>
+<td>00</td>
+<td>左对齐</td>
+</tr>
+<tr>
+<td>是否单行显示</td>
+<td>02</td>
+<td>多行显示</td>
+</tr>
+<tr>
+<td>是否自动换行</td>
+<td>02</td>
+<td>自动换行</td>
+</tr>
+<tr>
+<td>显示方式</td>
+<td>02</td>
+<td>快速打出</td>
+</tr>
+<tr>
+<td>退出方式</td>
+<td>00</td>
+<td>退出方式</td>
+</tr>
+<tr>
+<td>显示速度</td>
+<td>0A</td>
+<td>显示速度</td>
+</tr>
+<tr>
+<td>停留时间</td>
+<td>0A</td>
+<td>停留时间</td>
+</tr>
+<tr>
+<td>显示数据长度</td>
+<td>0D 00 00 00</td>
+<td>显示数据长度(低位在前)</td>
+</tr>
+<tr>
+<td>显示数据</td>
+<td>BB B6 D3 AD B9 E2 C1 D9 4F 6E 62 6F 6E</td>
+<td>欢迎光临Onbon</td>
+</tr>
+<tr>
+<td>文件数据CRC校验</td>
+<td>0F 18</td>
+<td>整个节目文件的 CRC16 校验值（从 FileType 到AreaDataN）</td>
+</tr>
+<tr>
+<td>CRC校验</td>
+<td>EC F0</td>
+<td>整条命令的CRC16校验</td>
+</tr>
+</tbody>
+</table>
+<h3 id="92">9.2  多分区节目文件实例分析<a class="headerlink" href="#92" title="Permanent link"></a></h3>
+<p><strong>命令示例10：</strong></p>
+<p>A5 A5 A5 A5 A5 A5 A5 A5 01 00 00 80 00 00 00 00 00 00 63 02 77 00 <strong>A1 06 01 00 00 50 30 30 30 01 00 00 65 00 00 00 00 00 00 50 30 30 30 65 00 00 00 FF 00 00 01 FF FF FF FF FF FF FF FF 01 00 00 02 27 00 00 00 00 00 80 00 00 80 80 10 00 FF 00 00 00 00 00 00 00 02 02 03 00 0A 0A 08 00 00 00 BB B6 D3 AD B9 E2 C1 D9 23 00 00 00 00 00 80 10 00 80 80 10 00 FF 00 00 00 00 00 00 00 02 02 03 00 0A 0A 04 00 00 00 31 32 33 34 8A EC</strong> F7 4C 5A</p>
+<p>控制卡型号为6K3，屏大小128X32，手动换行，多行显示，区域1，起始坐标（0,0），区域大小为（128，16），显示内容：“欢迎光临”，区域2，起始坐标（0,16），区域大小为（128，16），显示内容：“1234”，字体为中文16X16，英文8X16。（本实例仅展示命令里各数据格式及其含义）</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>数据</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>命令分组</td>
+<td>A1</td>
+<td>命令分组编号</td>
+</tr>
+<tr>
+<td>命令编号</td>
+<td>06</td>
+<td>命令编号</td>
+</tr>
+<tr>
+<td>控制器是否回复</td>
+<td>01</td>
+<td>需要回复</td>
+</tr>
+<tr>
+<td>保留字节</td>
+<td>00 00</td>
+<td>2个保留字节</td>
+</tr>
+<tr>
+<td>文件名</td>
+<td>50303030</td>
+<td>文件名</td>
+</tr>
+<tr>
+<td>是否最后一包</td>
+<td>01</td>
+<td>是否最后一包</td>
+</tr>
+<tr>
+<td>包号</td>
+<td>00 00</td>
+<td>包号</td>
+</tr>
+<tr>
+<td>包长</td>
+<td>65 00</td>
+<td>包长</td>
+</tr>
+<tr>
+<td>包位置</td>
+<td>00000000</td>
+<td>包位置</td>
+</tr>
+<tr>
+<td>文件类型</td>
+<td>00</td>
+<td>文件类型</td>
+</tr>
+<tr>
+<td>文件名</td>
+<td>50303030</td>
+<td>文件名</td>
+</tr>
+<tr>
+<td>文件长度</td>
+<td>6500</td>
+<td>文件长度（低位在前）</td>
+</tr>
+<tr>
+<td>节目优先级</td>
+<td>FF</td>
+<td>节目优先级</td>
+</tr>
+<tr>
+<td>节目播放方式</td>
+<td>0000</td>
+<td>播放方式</td>
+</tr>
+<tr>
+<td>节目重复播放次数</td>
+<td>01</td>
+<td>播放次数</td>
+</tr>
+<tr>
+<td>节目生命周期</td>
+<td>FF FF FF FF FF FF FF FF</td>
+<td>生命周期</td>
+</tr>
+<tr>
+<td>节目星期属性</td>
+<td>01</td>
+<td>节目星期属性</td>
+</tr>
+<tr>
+<td>定时节目位</td>
+<td>00</td>
+<td>定时节目位</td>
+</tr>
+<tr>
+<td>节目播放时段组数</td>
+<td>00</td>
+<td>节目播放时段组数</td>
+</tr>
+<tr>
+<td>区域个数</td>
+<td>02</td>
+<td>区域个数</td>
+</tr>
+<tr>
+<td>区域0数据长度</td>
+<td>27 00 00 00</td>
+<td>区域0数据长度（低位在前）</td>
+</tr>
+<tr>
+<td>区域类型</td>
+<td>00</td>
+<td>区域0类型</td>
+</tr>
+<tr>
+<td>X坐标</td>
+<td>80 00</td>
+<td>坐标0（高字节在前，像素点为单位）</td>
+</tr>
+<tr>
+<td>Y坐标</td>
+<td>00 00</td>
+<td>坐标0</td>
+</tr>
+<tr>
+<td>区域宽度</td>
+<td>80 80</td>
+<td>区域0宽度128，像素点为单位</td>
+</tr>
+<tr>
+<td>区域高度</td>
+<td>00 10</td>
+<td>区域0高度16，像素点为单位</td>
+</tr>
+<tr>
+<td>区域编号</td>
+<td>FF</td>
+<td>区域编号</td>
+</tr>
+<tr>
+<td>行间距</td>
+<td>00</td>
+<td>行间距</td>
+</tr>
+<tr>
+<td>区域运行模式</td>
+<td>00</td>
+<td>区运行模式</td>
+</tr>
+<tr>
+<td>区域超时时间</td>
+<td>0000</td>
+<td>超时时间</td>
+</tr>
+<tr>
+<td>是否使能语音</td>
+<td>00</td>
+<td>不使能语音</td>
+</tr>
+<tr>
+<td>扩展位个数</td>
+<td>00</td>
+<td>扩展位个数</td>
+</tr>
+<tr>
+<td>字体对齐方式</td>
+<td>00</td>
+<td>字体对齐方式</td>
+</tr>
+<tr>
+<td>是否单行显示</td>
+<td>02</td>
+<td>多行显示</td>
+</tr>
+<tr>
+<td>是否自动换行</td>
+<td>02</td>
+<td>自动换行</td>
+</tr>
+<tr>
+<td>显示方式</td>
+<td>03</td>
+<td>向左移动</td>
+</tr>
+<tr>
+<td>退出方式</td>
+<td>00</td>
+<td>退出方式</td>
+</tr>
+<tr>
+<td>显示速度</td>
+<td>0A</td>
+<td>显示速度</td>
+</tr>
+<tr>
+<td>停留时间</td>
+<td>0A</td>
+<td>停留时间</td>
+</tr>
+<tr>
+<td>显示数据长度</td>
+<td>08 00 00 00</td>
+<td>显示数据长度（低位在前）</td>
+</tr>
+<tr>
+<td>显示数据</td>
+<td>BB B6 D3 AD B9 E2 C1 D9</td>
+<td>欢迎光临</td>
+</tr>
+<tr>
+<td>区域1数据长度</td>
+<td>23 00 00 00</td>
+<td>区域1数据长度（低位在前）</td>
+</tr>
+<tr>
+<td>区域类型</td>
+<td>00</td>
+<td>区域1类型</td>
+</tr>
+<tr>
+<td>X坐标</td>
+<td>80 00</td>
+<td>区域1的X坐标（高字节在前，像素点为单位）</td>
+</tr>
+<tr>
+<td>Y坐标</td>
+<td>00 10</td>
+<td>区域1的Y坐标</td>
+</tr>
+<tr>
+<td>区域宽度</td>
+<td>80 80</td>
+<td>区域1宽度128，像素点为单位</td>
+</tr>
+<tr>
+<td>区域高度</td>
+<td>00 10</td>
+<td>区域1高度16，像素点为单位</td>
+</tr>
+<tr>
+<td>区域编号</td>
+<td>FF</td>
+<td>区域1编号</td>
+</tr>
+<tr>
+<td>行间距</td>
+<td>00</td>
+<td>行间距</td>
+</tr>
+<tr>
+<td>区域运行模式</td>
+<td>00</td>
+<td>区域运行模式</td>
+</tr>
+<tr>
+<td>区域超时时间</td>
+<td>0000</td>
+<td>超时时间</td>
+</tr>
+<tr>
+<td>是否使能语音</td>
+<td>00</td>
+<td>不使能语音</td>
+</tr>
+<tr>
+<td>扩展位个数</td>
+<td>00</td>
+<td>扩展位个数</td>
+</tr>
+<tr>
+<td>字体对齐方式</td>
+<td>00</td>
+<td>字体对齐方式</td>
+</tr>
+<tr>
+<td>是否单行显示</td>
+<td>02</td>
+<td>多行显示</td>
+</tr>
+<tr>
+<td>是否自动换行</td>
+<td>02</td>
+<td>自动换行</td>
+</tr>
+<tr>
+<td>显示方式</td>
+<td>03</td>
+<td>向左移动</td>
+</tr>
+<tr>
+<td>退出方式</td>
+<td>00</td>
+<td>退出方式</td>
+</tr>
+<tr>
+<td>显示速度</td>
+<td>0A</td>
+<td>显示速度</td>
+</tr>
+<tr>
+<td>停留时间</td>
+<td>0A</td>
+<td>停留时间</td>
+</tr>
+<tr>
+<td>显示数据长度</td>
+<td>04 00 00 00</td>
+<td>显示数据长度（低位在前）</td>
+</tr>
+<tr>
+<td>显示数据</td>
+<td>31 32 33 34</td>
+<td>1234</td>
+</tr>
+<tr>
+<td>CRC校验</td>
+<td>8A EC</td>
+<td>文件数据的CRC16校验</td>
+</tr>
+</tbody>
+</table>
+<h2 id="10">10. 其他文件格式<a class="headerlink" href="#10" title="Permanent link"></a></h2>
+<h3 id="101">10.1  控制器参数配置文件<a class="headerlink" href="#101" title="Permanent link"></a></h3>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>数据长度</th>
+<th>默认值</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FileType</td>
+<td>1</td>
+<td>0x01</td>
+<td>文件类型</td>
+</tr>
+<tr>
+<td>FileName</td>
+<td>4</td>
+<td>CXXX</td>
+<td>文件名XXX为文件编号，从0开始文件名为字符串，发送按顺序发送，如“C123”则先发送‘C’，最后发送‘3’。</td>
+</tr>
+<tr>
+<td>FileLen</td>
+<td>4</td>
+<td></td>
+<td>文件长度</td>
+</tr>
+<tr>
+<td>ControlName</td>
+<td>8</td>
+<td>LEDCON01</td>
+<td>控制器名称,控制器名为字符串，发送时按先后顺序发送</td>
+</tr>
+<tr>
+<td>Address</td>
+<td>2</td>
+<td>0x0001</td>
+<td>控制器地址,控制器出厂默认地址为0x0001(0x0000地址将保留),控制除了对发送给自身地址的数据包进行处理外，还需对广播数据包进行处理。在PHY层，广播地址定义如下：0xffff为广播地址1，此种模式下，控制器不返回数据，其可用于广播校时等命令。0xfffe为广播地址2，此种模式主要用于广播设置屏参，控制器需返回数据。在返回的数据帧中，地址也应为0xfffe</td>
+</tr>
+<tr>
+<td>Baudrate</td>
+<td>1</td>
+<td>0x00</td>
+<td>波特率<br />0x00 – 保持原有波特率不变<br />0x01 – 强制设置为9600<br />0x02 – 强制设置为57600<br />0x03 – 强制设置为2400<br />0x04 – 强制设置为 4800<br />0x05 – 强制设置为 19200<br />0x06 – 强制设置为 115200</td>
+</tr>
+<tr>
+<td>ScreenWith</td>
+<td>2</td>
+<td></td>
+<td>屏幕宽度</td>
+</tr>
+<tr>
+<td>ScreenHeight</td>
+<td>2</td>
+<td></td>
+<td>屏幕高度</td>
+</tr>
+<tr>
+<td>Color</td>
+<td>1</td>
+<td></td>
+<td>显示屏颜色定义，单色时为1，双色时为3，三色时为7</td>
+</tr>
+<tr>
+<td>MirrorMode</td>
+<td>1</td>
+<td>0</td>
+<td>镜像属性<br />0x00 ——无镜像<br />0x01 ——镜像</td>
+</tr>
+<tr>
+<td>OE</td>
+<td>1</td>
+<td></td>
+<td>OE极性<br />0x00 ——OE低有效<br />0x01—— OE高有效</td>
+</tr>
+<tr>
+<td>DA</td>
+<td>1</td>
+<td></td>
+<td>数据极性<br />0x00 ——数据低有效<br />0x01 ——数据高有效</td>
+</tr>
+<tr>
+<td>RowOrder</td>
+<td>1</td>
+<td></td>
+<td>行顺序</td>
+</tr>
+<tr>
+<td>FreqPar</td>
+<td>1</td>
+<td></td>
+<td>CLK分频倍数</td>
+</tr>
+<tr>
+<td>OEWidth</td>
+<td>1</td>
+<td></td>
+<td>OE宽度</td>
+</tr>
+<tr>
+<td>OEAngle</td>
+<td>1</td>
+<td></td>
+<td>OE提前角</td>
+</tr>
+<tr>
+<td>FaultProcessMode</td>
+<td>1</td>
+<td>0</td>
+<td>控制器的错误处理模式,0x00–自动处理,0x01–手动处理(此模式仅供调试人员使用)</td>
+</tr>
+<tr>
+<td>CommTimeout</td>
+<td>1</td>
+<td>0x02</td>
+<td>通讯超时时间，单位秒,串口—2秒,GPRS—30秒</td>
+</tr>
+<tr>
+<td>RunMode</td>
+<td>1</td>
+<td>0</td>
+<td>控制器运行模式<br />0x00 – 正常模式<br />0x01 – 调试模式，输出信息到终端</td>
+</tr>
+<tr>
+<td>LogMode</td>
+<td>1</td>
+<td></td>
+<td>日志模式<br />0x00–无日志<br />0x01–记录控制器错误<br />0x02–记录控制器错误和上位机对控制器的所有操作</td>
+</tr>
+<tr>
+<td>TipLanguage</td>
+<td>1</td>
+<td>0x00</td>
+<td>0 表示上位机软件是中文版，底层固件在显示提示信息时需调用内置的中文提示信息；<br />1 表示上位机软件是英文版，底层固件在显示提示信息时需调用内置的英文提示信息；<br />255表示上位机软件是其他语言版，底层固件在显示提示信息时需调用自定义提示信息；</td>
+</tr>
+<tr>
+<td>LatticeMode</td>
+<td>1</td>
+<td>0x00</td>
+<td>点阵模式，0:R+G模式；1：G+R模式</td>
+</tr>
+<tr>
+<td>Reverse</td>
+<td>6</td>
+<td>0x00</td>
+<td>保留</td>
+</tr>
+<tr>
+<td>CHK</td>
+<td>2</td>
+<td></td>
+<td>整个文件的 CRC16 校验值</td>
+</tr>
+</tbody>
+</table>
+<h3 id="102">10.2  字库文件<a class="headerlink" href="#102" title="Permanent link"></a></h3>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>数据长度</th>
+<th>默认值</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FileType</td>
+<td>1</td>
+<td>0x04</td>
+<td>文件类型</td>
+</tr>
+<tr>
+<td>FileName</td>
+<td>4</td>
+<td>OXXX</td>
+<td>文件名第一个字节O为中英文字库标志，定义：<br />E——英文字库；<br />O——中文字库；<br />K——其余外文<br />后面三个字节（XXX）为文件编号，ASCII码表示文件名为字符串，发送按顺序发送，如“F123”则先发送‘F’，最后发送‘3’。</td>
+</tr>
+<tr>
+<td>FileLen</td>
+<td>4</td>
+<td></td>
+<td>文件长度</td>
+</tr>
+<tr>
+<td>FontWidth</td>
+<td>1</td>
+<td></td>
+<td>字体宽度</td>
+</tr>
+<tr>
+<td>FontHeight</td>
+<td>1</td>
+<td></td>
+<td>字体高度</td>
+</tr>
+<tr>
+<td>LibData</td>
+<td>N</td>
+<td></td>
+<td>标准的字库数据格式</td>
+</tr>
+<tr>
+<td>Extended parCRC</td>
+<td>2</td>
+<td></td>
+<td>字库N从Extended parameter length到 Revolving font 这10个参数的CRC校验，用于分辨新旧命令</td>
+</tr>
+<tr>
+<td>Revolving font</td>
+<td>1</td>
+<td>0x00</td>
+<td>字库N字体是否旋转，<br />没有旋转为0x00，<br />顺时针旋转90°为0x01，<br />顺时针旋转180°为0x02，<br />顺时针旋转270°为0x03</td>
+</tr>
+<tr>
+<td>Font tilt</td>
+<td>1</td>
+<td>0x00</td>
+<td>字库N字体外形，0x00表示常规，0x01表示倾斜</td>
+</tr>
+<tr>
+<td>Font bold</td>
+<td>1</td>
+<td>0x00</td>
+<td>字库N字体外形，0x00表示常规，0x01表示加粗</td>
+</tr>
+<tr>
+<td>Underline</td>
+<td>1</td>
+<td>0x00</td>
+<td>字库N下划线，0x00表示没有下划线，0x01表示有下划线</td>
+</tr>
+<tr>
+<td>Font file format version number</td>
+<td>1</td>
+<td>0x01</td>
+<td>字库N字库文件版本号 .0x00为老固件，0x01为新固件</td>
+</tr>
+<tr>
+<td>Language type</td>
+<td>1</td>
+<td></td>
+<td>字库N语言类型，<br />英文为0，<br />中文为1，<br />韩文为2，<br />法语为3，<br />德语为4，<br />俄语为5，<br />日语为6，<br />越语为7，<br />剩余部分待添加</td>
+</tr>
+<tr>
+<td>Font type</td>
+<td>2</td>
+<td></td>
+<td>字库N字体类型，<br />宋体为0（0x0000），<br />楷体为1（0x0001），<br />黑体为2（0x0002），<br />仿宋为3（0x0003），<br />微软雅黑为4（0x0004）,<br />后续支持其他的，上位机定义好告知后增加</td>
+</tr>
+<tr>
+<td>LibData length</td>
+<td>4</td>
+<td></td>
+<td>字库N字库点阵文件的长度</td>
+</tr>
+<tr>
+<td>Font file generation time</td>
+<td>8</td>
+<td></td>
+<td>字库N文件生成时间</td>
+</tr>
+<tr>
+<td>Extended parameter length</td>
+<td>1</td>
+<td>0x16</td>
+<td>字库N扩展参数长度，以字节为单位，决定扩展参数个数<br />备注：<br />不包括自身，从Font file generation time到Extended parCRC</td>
+</tr>
+<tr>
+<td>FontEncode</td>
+<td>1</td>
+<td>0x00</td>
+<td>字库编码格式。0x01：GB2312编码,0x02：GBK编码,英文字库使用默认值 0x00</td>
+</tr>
+<tr>
+<td>CHK</td>
+<td>2</td>
+<td></td>
+<td>整个文件的 CRC16 校验值</td>
+</tr>
+</tbody>
+</table>
+<h3 id="103">10.3  图库文件<a class="headerlink" href="#103" title="Permanent link"></a></h3>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>数据长度</th>
+<th>默认值</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FileType</td>
+<td>1</td>
+<td>0x04</td>
+<td>文件类型</td>
+</tr>
+<tr>
+<td>FileName</td>
+<td>4</td>
+<td>TXXX</td>
+<td>文件名XXX为文件编号，ASCII码表示文件名为字符串，发送按顺序发送，如“T123”则先发送‘T’，最后发送‘3’。</td>
+</tr>
+<tr>
+<td>FileLen</td>
+<td>4</td>
+<td></td>
+<td>文件长度</td>
+</tr>
+<tr>
+<td>LibData</td>
+<td>N</td>
+<td></td>
+<td>图库数据，参考 bitmap structure V1.1.doc 文档</td>
+</tr>
+<tr>
+<td>CHK</td>
+<td>2</td>
+<td></td>
+<td>整个文件的 CRC16 校验值</td>
+</tr>
+</tbody>
+</table>
+<h2 id="11">11. 图文区内容编辑<a class="headerlink" href="#11" title="Permanent link"></a></h2>
+<p>字库卡由于采用字符编码的方式，可以忽略不同区域类型数据的组织方式，每个区域都可以采用相同编辑的方式。编辑区域内容时将采用一些转义字符，以构成内容的显示样式。在显示文字前必须先定义文字使用的字库或图库名、文字颜色。如果文字样式没有改变，文字将按照之前设置的方式显示。在需要更改文字样式时，也要先定义文字使用的字库或图库名、文字颜色。编辑时间区时，时间参数也采用转义字符的方式，用户可以根据需要编辑出自己想要的各种显示样式。</p>
+<h3 id="111">11.1  转义字符定义<a class="headerlink" href="#111" title="Permanent link"></a></h3>
+<table>
+<thead>
+<tr>
+<th>编号</th>
+<th>转义字符</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>"\FXXXX"</td>
+<td>字库文件名，在编辑显示文字前，必须先定义文字使用哪种字库。<br />XXXX为文字使用的字库文件名，字库文件名的默认定义：<br />"X"(第一)O 表示中文，E 表示英文，K 表示外文，<br />O000——16点阵中文字库，<br />O001——24点阵中文字库，<br />O002——32 点阵中文字库，<br />E000——16点阵英文字库，<br />E001——24点阵英文字库，<br />E002——32点阵英文字库。<br />当为外文字库时（5代字库卡不支持下列小语种，6代字库卡较新固件已支持下列小语种），假设添加时字库名均为0，调用方式为：<br />FK000---法文<br />FK100---希伯来文<br />FK200---阿拉伯文<br />FK300---西里尔字母（俄文，蒙古文等）<br />FK400---日文<br />FK500---西班牙语<br />FK600---朝鲜文音节（韩文，朝鲜文）<br />FK700---泰文<br />FK800---老挝文<br />FK900---藏文<br />FKA00---缅甸文<br />注意：同一个区域内不允许有不同高度的字体出现。</td>
+</tr>
+<tr>
+<td>2</td>
+<td>"\TXXX"</td>
+<td>图库文件名，在编辑显示图片前，必须指出图片所在的图库名。每一幅图片前都必须添加。图库文件名后紧跟图片名称，并以"丨"作为结束符，图片名最长 8 个字符。</td>
+</tr>
+<tr>
+<td>3</td>
+<td>"\CX"</td>
+<td>文字颜色，"X"为颜色编码，其定义如下：<br />0x31——表示红色;<br />0x32——表示绿色;<br />0x33——表示黄色;<br />0x34——表示蓝色;<br />0x35——表示青色;<br />0x36——表示品红;<br />0x37——表示白色</td>
+</tr>
+<tr>
+<td>4</td>
+<td>"\DX"</td>
+<td>插入日期或时间的格式，X 定义如下：'S': 秒 ，'M': 分， 'H': 时，'D': 日 ，'L': 月 ，'Y': 年， 'W':星期</td>
+</tr>
+<tr>
+<td>5</td>
+<td>"\WXXXX"</td>
+<td>显示温度。<br />第一个”X”为温度单位，其定义如下：<br />‘C’:摄氏度 <br />‘F’:华氏度<br /><br />第二个”X”为数字，表示传感器类型，其定义如下：<br />0x0——DS18B20；<br />0x1——SHT11；<br /><br />第三个”X”为数字，显示温度的精度，其定义如下：<br />‘0’:表示整数 <br />‘1’:表示带一位小数；<br /><br />例如： “\WC01”表示用 DS18B20 传感器带一位小数的摄氏度显示当前温度</td>
+</tr>
+<tr>
+<td>6</td>
+<td>"\n"</td>
+<td>换行符</td>
+</tr>
+<tr>
+<td>7</td>
+<td>“[n?]”</td>
+<td>设置数字处理策略：<br />[n0] ——自动判断；<br />[n1] ——数字作号码处理；<br />[n2] ——数字作数值处理</td>
+</tr>
+<tr>
+<td>8</td>
+<td>“[g?]”</td>
+<td>合成语种设置：<br />[g0] ——自动判断语种；<br />[g1] ——阿拉伯数字、度量单位、特殊符号等合成为中文；<br />[g2] ——阿拉伯数字、度量单位、特殊符号等合成为英文</td>
+</tr>
+<tr>
+<td>5</td>
+<td>“[h?]”</td>
+<td>设置单词发音方式：<br />[h0] ——自动判断单词发音方式；<br />[h1] ——字母发音方式；<br />[h2] ——单词发音方式</td>
+</tr>
+</tbody>
+</table>
+<h3 id="112">11.2  文本内容编辑<a class="headerlink" href="#112" title="Permanent link"></a></h3>
+<p>图文区可以插入文字、图片、时间参数数据，下面将举例说明图文区的显示样式和数据格式：
+“\FO000\C1 上海仰邦\FE000onbon\n\FO001\C2 欢迎你”,字串中 O000 为 16点阵中文字库名，E000 为 16 点阵英文字库名，O001为24号中文字库，\C1为红色参数，\C2为绿色参数。</p>
+<p>值得注意的是内容开始时必须设置所使用的中文或英文字库以及文字颜色，文字将按照此规则显示直至参数改变。</p>
+<p>另外，编辑图片时，图片名以‘|’为结束符，也即图片名中不能包含有‘|’。</p>
+<p>例如：</p>
+<p>“\FO001\C1 上海仰邦\T000star|ABCD”，将显示汉字“上海仰邦”、图片star、字符“ABCD”。图片名最长 8 个字符。下面给出测试指令，该测试指令需将屏参设为 256*96：</p>
+<p>先发送开始写文件命令：
+A5 A5 A5 A5 A5 A5 A5 A5 01 00 00 80 00 00 00 00 00 00 FE 02 0E 00 A1 05 01 00 00 01 50 30 30 30 49 00 00 00 E2 16 5A</p>
+<p>然后发送写文件命令，该实例分区为(192,0,64,64),显示内容为“www.onbonbx.com”：</p>
+<p>A5 A5 A5 A5 A5 A5 A5 A5 01 00 00 80 00 00 00 00 00 00 FE 02 5B 01 00 A1 06 01 00 00 50 30 30 30 01 00 00 49 00 00 00 00 00 00 50 30 30 30 49 00 00 00 FF 00 00 01 FF FF 01 24 14 20 01 24 FF 00 00 01 2A 00 00 00 00 18 00 00 00 08 00 40 00 FF 00 00 00 00 00 00 00 02 02 01 00 00 0A 0F 00 00 00 77 77 77 2E 6F 6E 62 6F 6E 62 78 2E 63 6F 6D 52 4D 07 11 5A</p>
+<h3 id="113">11.3  时间内容编辑<a class="headerlink" href="#113" title="Permanent link"></a></h3>
+<p>通过插入时间参数的方式，客户可以编辑任意显示格式的时间，如以下字串:</p>
+<p>“\FO000\C1 今天是\FE000\DY 年\DL 月\DD 日\n\C3\DH 时\DM 分\DS 秒”</p>
+<h2 id="_1">附录<a class="headerlink" href="#_1" title="Permanent link"></a></h2>
+<h3 id="crc">CRC校验算法<a class="headerlink" href="#crc" title="Permanent link"></a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">For</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">calculation</span><span class="w"> </span><span class="n">of</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">CRC</span><span class="mi">-16</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">following</span><span class="w"> </span><span class="n">polynomial</span><span class="w"> </span><span class="n">is</span><span class="w"> </span><span class="nl">used</span><span class="p">:</span><span class="w"></span>
+<span class="n">X</span><span class="o">^</span><span class="mi">16</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">X</span><span class="w"> </span><span class="o">^</span><span class="mi">15</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">X</span><span class="o">^</span><span class="mi">2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">X</span><span class="o">^</span><span class="mi">15</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">).</span><span class="w"></span>
+<span class="n">For</span><span class="w"> </span><span class="n">this</span><span class="w"> </span><span class="n">polynomial</span><span class="w"> </span><span class="n">efficient</span><span class="w"> </span><span class="n">calculation</span><span class="w"> </span><span class="n">via</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">table</span><span class="w"> </span><span class="n">is</span><span class="w"> </span><span class="n">possible</span><span class="p">.</span><span class="w"> </span><span class="n">Below</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">algorithm</span><span class="w"> </span><span class="n">is</span><span class="w"> </span><span class="n">given</span><span class="w"> </span><span class="n">in</span><span class="w"> </span><span class="nl">C</span><span class="p">:</span><span class="w"></span>
+<span class="cp">#define CRC(crc,byte) (((crc) &gt;&gt; 8 ) ^ tabel[((crc) ^ (unsigned int) (byte)) &amp; 0XFF])</span>
+<span class="k">static</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">uint16</span><span class="w"> </span><span class="n">tabel</span><span class="p">[</span><span class="mi">256</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"></span>
+<span class="mh">0X0000</span><span class="p">,</span><span class="w"> </span><span class="mh">0XC0C1</span><span class="p">,</span><span class="w"> </span><span class="mh">0XC181</span><span class="p">,</span><span class="w"> </span><span class="mh">0X0140</span><span class="p">,</span><span class="w"> </span><span class="mh">0XC301</span><span class="p">,</span><span class="w"> </span><span class="mh">0X03C0</span><span class="p">,</span><span class="w"> </span><span class="mh">0X0280</span><span class="p">,</span><span class="w"> </span><span class="mh">0XC241</span><span class="p">,</span><span class="w"></span>
+<span class="mh">0XC601</span><span class="p">,</span><span class="w"> </span><span class="mh">0X06C0</span><span class="p">,</span><span class="w"> </span><span class="mh">0X0780</span><span class="p">,</span><span class="w"> </span><span class="mh">0XC741</span><span class="p">,</span><span class="w"> </span><span class="mh">0X0500</span><span class="p">,</span><span class="w"> </span><span class="mh">0XC5C1</span><span class="p">,</span><span class="w"> </span><span class="mh">0XC481</span><span class="p">,</span><span class="w"> </span><span class="mh">0X0440</span><span class="p">,</span><span class="w"></span>
+<span class="mh">0XCC01</span><span class="p">,</span><span class="w"> </span><span class="mh">0X0CC0</span><span class="p">,</span><span class="w"> </span><span class="mh">0X0D80</span><span class="p">,</span><span class="w"> </span><span class="mh">0XCD41</span><span class="p">,</span><span class="w"> </span><span class="mh">0X0F00</span><span class="p">,</span><span class="w"> </span><span class="mh">0XCFC1</span><span class="p">,</span><span class="w"> </span><span class="mh">0XCE81</span><span class="p">,</span><span class="w"> </span><span class="mh">0X0E40</span><span class="p">,</span><span class="w"></span>
+<span class="mh">0X0A00</span><span class="p">,</span><span class="w"> </span><span class="mh">0XCAC1</span><span class="p">,</span><span class="w"> </span><span class="mh">0XCB81</span><span class="p">,</span><span class="w"> </span><span class="mh">0X0B40</span><span class="p">,</span><span class="w"> </span><span class="mh">0XC901</span><span class="p">,</span><span class="w"> </span><span class="mh">0X09C0</span><span class="p">,</span><span class="w"> </span><span class="mh">0X0880</span><span class="p">,</span><span class="w"> </span><span class="mh">0XC841</span><span class="p">,</span><span class="w"></span>
+<span class="mh">0XD801</span><span class="p">,</span><span class="w"> </span><span class="mh">0X18C0</span><span class="p">,</span><span class="w"> </span><span class="mh">0X1980</span><span class="p">,</span><span class="w"> </span><span class="mh">0XD941</span><span class="p">,</span><span class="w"> </span><span class="mh">0X1B00</span><span class="p">,</span><span class="w"> </span><span class="mh">0XDBC1</span><span class="p">,</span><span class="w"> </span><span class="mh">0XDA81</span><span class="p">,</span><span class="w"> </span><span class="mh">0X1A40</span><span class="p">,</span><span class="w"></span>
+<span class="mh">0X1E00</span><span class="p">,</span><span class="w"> </span><span class="mh">0XDEC1</span><span class="p">,</span><span class="w"> </span><span class="mh">0XDF81</span><span class="p">,</span><span class="w"> </span><span class="mh">0X1F40</span><span class="p">,</span><span class="w"> </span><span class="mh">0XDD01</span><span class="p">,</span><span class="w"> </span><span class="mh">0X1DC0</span><span class="p">,</span><span class="w"> </span><span class="mh">0X1C80</span><span class="p">,</span><span class="w"> </span><span class="mh">0XDC41</span><span class="p">,</span><span class="w"></span>
+<span class="mh">0X1400</span><span class="p">,</span><span class="w"> </span><span class="mh">0XD4C1</span><span class="p">,</span><span class="w"> </span><span class="mh">0XD581</span><span class="p">,</span><span class="w"> </span><span class="mh">0X1540</span><span class="p">,</span><span class="w"> </span><span class="mh">0XD701</span><span class="p">,</span><span class="w"> </span><span class="mh">0X17C0</span><span class="p">,</span><span class="w"> </span><span class="mh">0X1680</span><span class="p">,</span><span class="w"> </span><span class="mh">0XD641</span><span class="p">,</span><span class="w"></span>
+<span class="mh">0XD201</span><span class="p">,</span><span class="w"> </span><span class="mh">0X12C0</span><span class="p">,</span><span class="w"> </span><span class="mh">0X1380</span><span class="p">,</span><span class="w"> </span><span class="mh">0XD341</span><span class="p">,</span><span class="w"> </span><span class="mh">0X1100</span><span class="p">,</span><span class="w"> </span><span class="mh">0XD1C1</span><span class="p">,</span><span class="w"> </span><span class="mh">0XD081</span><span class="p">,</span><span class="w"> </span><span class="mh">0X1040</span><span class="p">,</span><span class="w"></span>
+<span class="mh">0XF001</span><span class="p">,</span><span class="w"> </span><span class="mh">0X30C0</span><span class="p">,</span><span class="w"> </span><span class="mh">0X3180</span><span class="p">,</span><span class="w"> </span><span class="mh">0XF141</span><span class="p">,</span><span class="w"> </span><span class="mh">0X3300</span><span class="p">,</span><span class="w"> </span><span class="mh">0XF3C1</span><span class="p">,</span><span class="w"> </span><span class="mh">0XF281</span><span class="p">,</span><span class="w"> </span><span class="mh">0X3240</span><span class="p">,</span><span class="w"></span>
+<span class="mh">0X3600</span><span class="p">,</span><span class="w"> </span><span class="mh">0XF6C1</span><span class="p">,</span><span class="w"> </span><span class="mh">0XF781</span><span class="p">,</span><span class="w"> </span><span class="mh">0X3740</span><span class="p">,</span><span class="w"> </span><span class="mh">0XF501</span><span class="p">,</span><span class="w"> </span><span class="mh">0X35C0</span><span class="p">,</span><span class="w"> </span><span class="mh">0X3480</span><span class="p">,</span><span class="w"> </span><span class="mh">0XF441</span><span class="p">,</span><span class="w"></span>
+<span class="mh">0X3C00</span><span class="p">,</span><span class="w"> </span><span class="mh">0XFCC1</span><span class="p">,</span><span class="w"> </span><span class="mh">0XFD81</span><span class="p">,</span><span class="w"> </span><span class="mh">0X3D40</span><span class="p">,</span><span class="w"> </span><span class="mh">0XFF01</span><span class="p">,</span><span class="w"> </span><span class="mh">0X3FC0</span><span class="p">,</span><span class="w"> </span><span class="mh">0X3E80</span><span class="p">,</span><span class="w"> </span><span class="mh">0XFE41</span><span class="p">,</span><span class="w"></span>
+<span class="mh">0XFA01</span><span class="p">,</span><span class="w"> </span><span class="mh">0X3AC0</span><span class="p">,</span><span class="w"> </span><span class="mh">0X3B80</span><span class="p">,</span><span class="w"> </span><span class="mh">0XFB41</span><span class="p">,</span><span class="w"> </span><span class="mh">0X3900</span><span class="p">,</span><span class="w"> </span><span class="mh">0XF9C1</span><span class="p">,</span><span class="w"> </span><span class="mh">0XF881</span><span class="p">,</span><span class="w"> </span><span class="mh">0X3840</span><span class="p">,</span><span class="w"></span>
+<span class="mh">0X2800</span><span class="p">,</span><span class="w"> </span><span class="mh">0XE8C1</span><span class="p">,</span><span class="w"> </span><span class="mh">0XE981</span><span class="p">,</span><span class="w"> </span><span class="mh">0X2940</span><span class="p">,</span><span class="w"> </span><span class="mh">0XEB01</span><span class="p">,</span><span class="w"> </span><span class="mh">0X2BC0</span><span class="p">,</span><span class="w"> </span><span class="mh">0X2A80</span><span class="p">,</span><span class="w"> </span><span class="mh">0XEA41</span><span class="p">,</span><span class="w"></span>
+<span class="mh">0XEE01</span><span class="p">,</span><span class="w"> </span><span class="mh">0X2EC0</span><span class="p">,</span><span class="w"> </span><span class="mh">0X2F80</span><span class="p">,</span><span class="w"> </span><span class="mh">0XEF41</span><span class="p">,</span><span class="w"> </span><span class="mh">0X2D00</span><span class="p">,</span><span class="w"> </span><span class="mh">0XEDC1</span><span class="p">,</span><span class="w"> </span><span class="mh">0XEC81</span><span class="p">,</span><span class="w"> </span><span class="mh">0X2C40</span><span class="p">,</span><span class="w"></span>
+<span class="mh">0XE401</span><span class="p">,</span><span class="w"> </span><span class="mh">0X24C0</span><span class="p">,</span><span class="w"> </span><span class="mh">0X2580</span><span class="p">,</span><span class="w"> </span><span class="mh">0XE541</span><span class="p">,</span><span class="w"> </span><span class="mh">0X2700</span><span class="p">,</span><span class="w"> </span><span class="mh">0XE7C1</span><span class="p">,</span><span class="w"> </span><span class="mh">0XE681</span><span class="p">,</span><span class="w"> </span><span class="mh">0X2640</span><span class="p">,</span><span class="w"></span>
+<span class="mh">0X2200</span><span class="p">,</span><span class="w"> </span><span class="mh">0XE2C1</span><span class="p">,</span><span class="w"> </span><span class="mh">0XE381</span><span class="p">,</span><span class="w"> </span><span class="mh">0X2340</span><span class="p">,</span><span class="w"> </span><span class="mh">0XE101</span><span class="p">,</span><span class="w"> </span><span class="mh">0X21C0</span><span class="p">,</span><span class="w"> </span><span class="mh">0X2080</span><span class="p">,</span><span class="w"> </span><span class="mh">0XE041</span><span class="p">,</span><span class="w"></span>
+<span class="mh">0XA001</span><span class="p">,</span><span class="w"> </span><span class="mh">0X60C0</span><span class="p">,</span><span class="w"> </span><span class="mh">0X6180</span><span class="p">,</span><span class="w"> </span><span class="mh">0XA141</span><span class="p">,</span><span class="w"> </span><span class="mh">0X6300</span><span class="p">,</span><span class="w"> </span><span class="mh">0XA3C1</span><span class="p">,</span><span class="w"> </span><span class="mh">0XA281</span><span class="p">,</span><span class="w"> </span><span class="mh">0X6240</span><span class="p">,</span><span class="w"></span>
+<span class="mh">0X6600</span><span class="p">,</span><span class="w"> </span><span class="mh">0XA6C1</span><span class="p">,</span><span class="w"> </span><span class="mh">0XA781</span><span class="p">,</span><span class="w"> </span><span class="mh">0X6740</span><span class="p">,</span><span class="w"> </span><span class="mh">0XA501</span><span class="p">,</span><span class="w"> </span><span class="mh">0X65C0</span><span class="p">,</span><span class="w"> </span><span class="mh">0X6480</span><span class="p">,</span><span class="w"> </span><span class="mh">0XA441</span><span class="p">,</span><span class="w"></span>
+<span class="mh">0X6C00</span><span class="p">,</span><span class="w"> </span><span class="mh">0XACC1</span><span class="p">,</span><span class="w"> </span><span class="mh">0XAD81</span><span class="p">,</span><span class="w"> </span><span class="mh">0X6D40</span><span class="p">,</span><span class="w"> </span><span class="mh">0XAF01</span><span class="p">,</span><span class="w"> </span><span class="mh">0X6FC0</span><span class="p">,</span><span class="w"> </span><span class="mh">0X6E80</span><span class="p">,</span><span class="w"> </span><span class="mh">0XAE41</span><span class="p">,</span><span class="w"></span>
+<span class="mh">0XAA01</span><span class="p">,</span><span class="w"> </span><span class="mh">0X6AC0</span><span class="p">,</span><span class="w"> </span><span class="mh">0X6B80</span><span class="p">,</span><span class="w"> </span><span class="mh">0XAB41</span><span class="p">,</span><span class="w"> </span><span class="mh">0X6900</span><span class="p">,</span><span class="w"> </span><span class="mh">0XA9C1</span><span class="p">,</span><span class="w"> </span><span class="mh">0XA881</span><span class="p">,</span><span class="w"> </span><span class="mh">0X6840</span><span class="p">,</span><span class="w"></span>
+<span class="mh">0X7800</span><span class="p">,</span><span class="w"> </span><span class="mh">0XB8C1</span><span class="p">,</span><span class="w"> </span><span class="mh">0XB981</span><span class="p">,</span><span class="w"> </span><span class="mh">0X7940</span><span class="p">,</span><span class="w"> </span><span class="mh">0XBB01</span><span class="p">,</span><span class="w"> </span><span class="mh">0X7BC0</span><span class="p">,</span><span class="w"> </span><span class="mh">0X7A80</span><span class="p">,</span><span class="w"> </span><span class="mh">0XBA41</span><span class="p">,</span><span class="w"></span>
+<span class="mh">0XBE01</span><span class="p">,</span><span class="w"> </span><span class="mh">0X7EC0</span><span class="p">,</span><span class="w"> </span><span class="mh">0X7F80</span><span class="p">,</span><span class="w"> </span><span class="mh">0XBF41</span><span class="p">,</span><span class="w"> </span><span class="mh">0X7D00</span><span class="p">,</span><span class="w"> </span><span class="mh">0XBDC1</span><span class="p">,</span><span class="w"> </span><span class="mh">0XBC81</span><span class="p">,</span><span class="w"> </span><span class="mh">0X7C40</span><span class="p">,</span><span class="w"></span>
+<span class="mh">0XB401</span><span class="p">,</span><span class="w"> </span><span class="mh">0X74C0</span><span class="p">,</span><span class="w"> </span><span class="mh">0X7580</span><span class="p">,</span><span class="w"> </span><span class="mh">0XB541</span><span class="p">,</span><span class="w"> </span><span class="mh">0X7700</span><span class="p">,</span><span class="w"> </span><span class="mh">0XB7C1</span><span class="p">,</span><span class="w"> </span><span class="mh">0XB681</span><span class="p">,</span><span class="w"> </span><span class="mh">0X7640</span><span class="p">,</span><span class="w"></span>
+<span class="mh">0X7200</span><span class="p">,</span><span class="w"> </span><span class="mh">0XB2C1</span><span class="p">,</span><span class="w"> </span><span class="mh">0XB381</span><span class="p">,</span><span class="w"> </span><span class="mh">0X7340</span><span class="p">,</span><span class="w"> </span><span class="mh">0XB101</span><span class="p">,</span><span class="w"> </span><span class="mh">0X71C0</span><span class="p">,</span><span class="w"> </span><span class="mh">0X7080</span><span class="p">,</span><span class="w"> </span><span class="mh">0XB041</span><span class="p">,</span><span class="w"></span>
+<span class="mh">0X5000</span><span class="p">,</span><span class="w"> </span><span class="mh">0X90C1</span><span class="p">,</span><span class="w"> </span><span class="mh">0X9181</span><span class="p">,</span><span class="w"> </span><span class="mh">0X5140</span><span class="p">,</span><span class="w"> </span><span class="mh">0X9301</span><span class="p">,</span><span class="w"> </span><span class="mh">0X53C0</span><span class="p">,</span><span class="w"> </span><span class="mh">0X5280</span><span class="p">,</span><span class="w"> </span><span class="mh">0X9241</span><span class="p">,</span><span class="w"></span>
+<span class="mh">0X9601</span><span class="p">,</span><span class="w"> </span><span class="mh">0X56C0</span><span class="p">,</span><span class="w"> </span><span class="mh">0X5780</span><span class="p">,</span><span class="w"> </span><span class="mh">0X9741</span><span class="p">,</span><span class="w"> </span><span class="mh">0X5500</span><span class="p">,</span><span class="w"> </span><span class="mh">0X95C1</span><span class="p">,</span><span class="w"> </span><span class="mh">0X9481</span><span class="p">,</span><span class="w"> </span><span class="mh">0X5440</span><span class="p">,</span><span class="w"></span>
+<span class="mh">0X9C01</span><span class="p">,</span><span class="w"> </span><span class="mh">0X5CC0</span><span class="p">,</span><span class="w"> </span><span class="mh">0X5D80</span><span class="p">,</span><span class="w"> </span><span class="mh">0X9D41</span><span class="p">,</span><span class="w"> </span><span class="mh">0X5F00</span><span class="p">,</span><span class="w"> </span><span class="mh">0X9FC1</span><span class="p">,</span><span class="w"> </span><span class="mh">0X9E81</span><span class="p">,</span><span class="w"> </span><span class="mh">0X5E40</span><span class="p">,</span><span class="w"></span>
+<span class="mh">0X5A00</span><span class="p">,</span><span class="w"> </span><span class="mh">0X9AC1</span><span class="p">,</span><span class="w"> </span><span class="mh">0X9B81</span><span class="p">,</span><span class="w"> </span><span class="mh">0X5B40</span><span class="p">,</span><span class="w"> </span><span class="mh">0X9901</span><span class="p">,</span><span class="w"> </span><span class="mh">0X59C0</span><span class="p">,</span><span class="w"> </span><span class="mh">0X5880</span><span class="p">,</span><span class="w"> </span><span class="mh">0X9841</span><span class="p">,</span><span class="w"></span>
+<span class="mh">0X8801</span><span class="p">,</span><span class="w"> </span><span class="mh">0X48C0</span><span class="p">,</span><span class="w"> </span><span class="mh">0X4980</span><span class="p">,</span><span class="w"> </span><span class="mh">0X8941</span><span class="p">,</span><span class="w"> </span><span class="mh">0X4B00</span><span class="p">,</span><span class="w"> </span><span class="mh">0X8BC1</span><span class="p">,</span><span class="w"> </span><span class="mh">0X8A81</span><span class="p">,</span><span class="w"> </span><span class="mh">0X4A40</span><span class="p">,</span><span class="w"></span>
+<span class="mh">0X4E00</span><span class="p">,</span><span class="w"> </span><span class="mh">0X8EC1</span><span class="p">,</span><span class="w"> </span><span class="mh">0X8F81</span><span class="p">,</span><span class="w"> </span><span class="mh">0X4F40</span><span class="p">,</span><span class="w"> </span><span class="mh">0X8D01</span><span class="p">,</span><span class="w"> </span><span class="mh">0X4DC0</span><span class="p">,</span><span class="w"> </span><span class="mh">0X4C80</span><span class="p">,</span><span class="w"> </span><span class="mh">0X8C41</span><span class="p">,</span><span class="w"></span>
+<span class="mh">0X4400</span><span class="p">,</span><span class="w"> </span><span class="mh">0X84C1</span><span class="p">,</span><span class="w"> </span><span class="mh">0X8581</span><span class="p">,</span><span class="w"> </span><span class="mh">0X4540</span><span class="p">,</span><span class="w"> </span><span class="mh">0X8701</span><span class="p">,</span><span class="w"> </span><span class="mh">0X47C0</span><span class="p">,</span><span class="w"> </span><span class="mh">0X4680</span><span class="p">,</span><span class="w"> </span><span class="mh">0X8641</span><span class="p">,</span><span class="w"></span>
+<span class="mh">0X8201</span><span class="p">,</span><span class="w"> </span><span class="mh">0X42C0</span><span class="p">,</span><span class="w"> </span><span class="mh">0X4380</span><span class="p">,</span><span class="w"> </span><span class="mh">0X8341</span><span class="p">,</span><span class="w"> </span><span class="mh">0X4100</span><span class="p">,</span><span class="w"> </span><span class="mh">0X81C1</span><span class="p">,</span><span class="w"> </span><span class="mh">0X8081</span><span class="p">,</span><span class="w"> </span><span class="mh">0X4040</span><span class="w"></span>
+<span class="p">};</span><span class="w"></span>
+<span class="kt">unsigned</span><span class="w"> </span><span class="kt">short</span><span class="w"> </span><span class="n">CalcCRC</span><span class="p">(</span><span class="n">uint8</span><span class="w"> </span><span class="o">*</span><span class="n">data</span><span class="p">,</span><span class="w"> </span><span class="n">uint32</span><span class="w"> </span><span class="n">size</span><span class="p">)</span><span class="w"></span>
+<span class="p">{</span><span class="w"></span>
+<span class="n">uint32</span><span class="w"> </span><span class="n">i</span><span class="p">;</span><span class="w"></span>
+<span class="kt">unsigned</span><span class="w"> </span><span class="kt">short</span><span class="w"> </span><span class="n">crc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"></span>
+<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">size</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"></span>
+<span class="n">crc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CRC</span><span class="p">(</span><span class="n">crc</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="p">[</span><span class="n">i</span><span class="p">]);</span><span class="w"></span>
+<span class="p">}</span><span class="w"></span>
+<span class="k">return</span><span class="w"> </span><span class="n">crc</span><span class="p">;</span><span class="w"></span>
+<span class="p">}</span><span class="w"></span>
+</code></pre></div></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+                <p>Copyright ? 2020 onbon. All rights reserved. </p>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script>
+            var base_url = "../../..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../../../js/base.js" defer></script>
+        <script src="../../../js/raphael-min.js" defer></script>
+        <script src="../../../js/underscore-min.js" defer></script>
+        <script src="../../../js/sequence-diagram-min.js" defer></script>
+        <script src="../../../js/flowchart-min.js" defer></script>
+        <script src="../../../js/uml-converter.js" defer></script>
+        <script src="../../../js/flow-loader.js" defer></script>
+        <script src="../../../js/sequence-loader.js" defer></script>
+        <script src="../../../search/main.js" defer></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>
