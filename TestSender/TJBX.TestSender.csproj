@@ -7,6 +7,8 @@
     <UseWindowsForms>true</UseWindowsForms>
     <RootNamespace>TJBX.TestSender</RootNamespace>
     <AssemblyName>TJBX.TestSender</AssemblyName>
+    <OutputPath>..\build\sender\</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="System.IO.Ports" Version="8.0.0" />

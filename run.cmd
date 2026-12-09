@@ -12,7 +12,7 @@ echo Perintah:
 echo   run              jalankan pengirim serial
 echo   run sender       sama dengan run
 echo   run build        compile pengirim serial
-echo   run tjbx         compile TJBX.exe ke folder bin
+echo   run tjbx         compile TJBX.exe ke build\controller
 exit /b 1
 
 :sender
@@ -24,8 +24,8 @@ dotnet build TestSender -c Release
 exit /b %ERRORLEVEL%
 
 :tjbx
-if not exist bin mkdir bin
-"%WINDIR%\Microsoft.NET\Framework\v3.5\csc.exe" /nologo /target:exe /out:bin\TJBX.exe /r:System.dll /r:System.Core.dll /r:System.Drawing.dll /r:System.Xml.dll TJBX\*.cs Properties\AssemblyInfo.cs
+if not exist build\controller mkdir build\controller
+"%WINDIR%\Microsoft.NET\Framework\v3.5\csc.exe" /nologo /target:exe /out:build\controller\TJBX.exe /r:System.dll /r:System.Core.dll /r:System.Drawing.dll /r:System.Xml.dll TJBX\*.cs Properties\AssemblyInfo.cs
 if errorlevel 1 exit /b 1
-copy /Y TJBX.txt bin\TJBX.txt >nul
+copy /Y TJBX.txt build\controller\TJBX.txt >nul
 exit /b 0
