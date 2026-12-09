@@ -10,3 +10,8 @@ build/
 # Log percobaan menjalankan exe
 out.txt
 err.txt
+
+# Foto yang tidak perlu di repo
+*.jpeg
+*.jpg
+*.png
