@@ -2,7 +2,7 @@
 
 Sumber hasil decompile **TJBX 20170429**, pengontrol layar LED ONBON BX di OBU Transjakarta, plus jendela pengirim serial untuk pengujian.
 
-TJBX membaca teks berjalan dari `BTPort` pada 2400 baud, lalu mengirim frame biner ke layar lewat `RTPort` pada 57600 baud. Catatan perbandingan dengan image OBU dan paket installer ada di [RINGKASAN.md](RINGKASAN.md).
+TJBX membaca teks berjalan dari `BTPort` pada 2400 baud, lalu mengirim frame biner ke layar lewat `RTPort` pada 57600 baud. Langkah menjalankannya ada di [MENJALANKAN.md](MENJALANKAN.md). Catatan perbandingan dengan image OBU dan paket installer ada di [RINGKASAN.md](RINGKASAN.md).
 
 ## Isi proyek
 
@@ -12,6 +12,7 @@ TJBX membaca teks berjalan dari `BTPort` pada 2400 baud, lalu mengirim frame bin
 | `TJBX.txt` | Konfigurasi layar dari paket resmi 14 Juli 2017 |
 | `TestSender/` | Pengganti bagian serial aplikasi bus |
 | `run.cmd` | Perintah pendek untuk menjalankan dan meng-compile |
+| `MENJALANKAN.md` | Langkah menjalankan pengirim serial dan pengontrol |
 | `RINGKASAN.md` | Hasil pemeriksaan exe asli, konfigurasi, dan port |
 
 ## Kebutuhan
