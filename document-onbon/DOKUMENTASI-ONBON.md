@@ -153,16 +153,29 @@ Header (27 byte sebelum body):
 |---|---|
 | BX-5th RS485 welding method | Download dari https://en.onbonbx.com/download/usermanual/BX5seriesusermanual |
 
-## File protokol yang diunduh
+## File dokumentasi lokal (folder `document-onbon/`)
 
-Halaman protokol BX-5K/6K sudah diunduh ke file lokal (90 KB, 1500+ baris). Berisi:
-- Struktur frame lengkap
-- Format header 14 byte
+Semua dokumen online ONBON sudah diunduh ke folder ini:
+
+| File | Sumber | Ukuran |
+|---|---|---|
+| `protokol-bx5k-6k.md` | [Protokol BX-5K/6K](https://doc.onbonbx.com/zh/k/potocol/) | 90 KB, 1500+ baris |
+| `panduan-pengembangan-dual-color.md` | [Dev guide dual-color](https://doc.onbonbx.com/zh/dual/dual/) | 2.8 KB |
+| `panduan-pengembangan-k-series.md` | [Dev guide K series](https://doc.onbonbx.com/zh/k/k/) | 3.8 KB |
+| `sdk-cpp-dual-color.md` | [C/C++ SDK dual-color](https://doc.onbonbx.com/zh/dual/c/) | 3.3 KB |
+| `sdk-cpp-k-series.md` | [C/C++ SDK K series](https://doc.onbonbx.com/zh/k/c/) | 32 KB |
+| `sdk-csharp-dual-color.md` | [C# SDK dual-color](https://doc.onbonbx.com/zh/dual/csharp/) | 0.8 KB |
+| `sdk-csharp-k-series.md` | [C# SDK K series](https://doc.onbonbx.com/zh/k/csharp/) | 4.1 KB |
+
+Protokol BX-5K/6K (`protokol-bx5k-6k.md`) berisi:
+- Struktur frame lengkap (header 14 byte)
 - Semua perintah OFS dan LED
 - Escape/unescape rules
 - CRC16 algorithm
 - Contoh komunikasi
 - Prosedur auto-detect baud rate
+
+**Catatan:** Ini protokol BX-5K/6K (header 14 byte), bukan protokol OFS yang dipakai TJBX (header 22 byte). Dokumentasi protokol OFS ada di dalam BX-5 SDK (212 MB).
 
 ## Catatan untuk investigasi
 
