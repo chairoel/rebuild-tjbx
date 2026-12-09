@@ -18,7 +18,7 @@ TJBX adalah program konsol Windows (.NET Framework 2.0/3.5, build `TJBX 20170429
 
 | Salinan | Lokasi | Peran |
 |---|---|---|
-| Proyek ini | `decompiled-tjbx` | Sumber hasil decompile. Hasil compile ulang ditulis ke `build\controller\TJBX.exe` |
+| Proyek ini | `decompiled-tjbx` | Sumber hasil decompile. Hasil compile ulang bernama `TJBX.Rebuild.exe` |
 | Image OBU | `C:\Users\Andre Hutagalung\Documents\Liliput-OBU\liliput-tj-bx` | Image perangkat, berisi TJBX dan aplikasi bus (`AUTORUN.EXE`) |
 | Paket resmi | `C:\Users\Andre Hutagalung\Documents\TJBX_Transjakarta_20170429` | TJBX saja, tanpa aplikasi bus. Bertanggal 14 Juli 2017 |
 
@@ -28,7 +28,7 @@ TJBX adalah program konsol Windows (.NET Framework 2.0/3.5, build `TJBX 20170429
 
 `vspd.dll` di kedua tempat juga sama. Yang berbeda hanya `TJBX.txt`. Konfigurasi di OBU terakhir diubah 14 November 2017.
 
-Hasil compile ulang di proyek ini ditulis ke `build\controller\TJBX.exe`, terpisah dari folder sumber `TJBX`. Exe itu bukan byte yang sama dengan exe asli. Perilaku programnya mengikuti sumber decompile, yang sesuai dengan exe asli.
+Hasil compile ulang di proyek ini ditulis ke `build\controller\TJBX.Rebuild.exe`, terpisah dari folder sumber `TJBX` dan dari `TJBX.exe` asli. Exe itu bukan byte yang sama dengan exe asli. Perilaku programnya mengikuti sumber decompile, yang sesuai dengan exe asli.
 
 `TJBX.txt` di root proyek ini dan di `bin\` disalin dari paket resmi, bukan dari image OBU.
 
@@ -76,7 +76,7 @@ Compile ulang sumber di proyek ini memakai compiler .NET 3.5:
 
 ```powershell
 New-Item -ItemType Directory -Force -Path .\build\controller | Out-Null
-& "$env:WINDIR\Microsoft.NET\Framework\v3.5\csc.exe" /nologo /target:exe /out:build\controller\TJBX.exe /r:System.dll /r:System.Core.dll /r:System.Drawing.dll /r:System.Xml.dll TJBX\*.cs Properties\AssemblyInfo.cs
+& "$env:WINDIR\Microsoft.NET\Framework\v3.5\csc.exe" /nologo /target:exe /out:build\controller\TJBX.Rebuild.exe /r:System.dll /r:System.Core.dll /r:System.Drawing.dll /r:System.Xml.dll TJBX\*.cs Properties\AssemblyInfo.cs
 ```
 
-`TJBX.txt` harus berada di sebelah `build\controller\TJBX.exe`. Path di kode memakai `Assembly.CodeBase`. Kalau berkas konfigurasi sudah ada, pemuatan lewat URI itu berhasil. Kalau berkasnya belum ada, pembuatan default gagal dengan `URI formats are not supported.`
+`TJBX.txt` harus berada di sebelah `build\controller\TJBX.Rebuild.exe`. Path di kode memakai `Assembly.CodeBase`. Kalau berkas konfigurasi sudah ada, pemuatan lewat URI itu berhasil. Kalau berkasnya belum ada, pembuatan default gagal dengan `URI formats are not supported.`
