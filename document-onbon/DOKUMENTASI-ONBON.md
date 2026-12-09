@@ -122,50 +122,57 @@ Header (27 byte sebelum body):
 
 ### Halaman download ONBON
 
-| Dokumen | URL |
-|---|---|
-| **BX-5 series SDK** (212 MB, V20241105) | https://www.onbonbx.com/download/SDK/BX5 |
-| **BX-5K/6K font card SDK** (66 MB) | https://www.onbonbx.com/download/SDK/BX5 |
-| **BX-5 user manuals** (spesifikasi, manual) | https://en.onbonbx.com/download/usermanual/BX5seriesusermanual |
-| **BX-5 product manuals** (Cina) | https://www.onbonbx.com/download/productmanuals/BX5 |
+| Dokumen | Jenis | URL |
+|---|---|---|
+| **BX-5 series SDK** (212 MB, V20241105) | 📦 ZIP download | https://www.onbonbx.com/download/SDK/BX5 |
+| **BX-5K/6K font card SDK** (66 MB) | 📦 ZIP download | https://www.onbonbx.com/download/SDK/BX5 |
+| **BX-5 user manuals** (spesifikasi, manual) | 📄 PDF download | https://en.onbonbx.com/download/usermanual/BX5seriesusermanual |
+| **BX-5 product manuals** (Cina) | 📄 PDF download | https://www.onbonbx.com/download/productmanuals/BX5 |
 
 ### Dokumentasi protokol online
 
-| Dokumen | URL | Keterangan |
-|---|---|---|
-| **Protokol BX-5K/6K** (lengkap) | https://doc.onbonbx.com/zh/k/potocol/ | Header 14 byte, 1× 0x5A. **Berbeda dari TJBX** |
-| **C/C++ SDK guide** | https://doc.onbonbx.com/zh/k/c/ | Fungsi CreateComClient untuk RS485 |
-| **C# SDK guide** | https://doc.onbonbx.com/zh/k/csharp/ | Sama seperti C++ tapi untuk C# |
-| **Development guide (K series)** | https://doc.onbonbx.com/zh/k/k/ | Panduan pengembangan BX-5K/6K |
-| **Development guide (dual-color)** | https://doc.onbonbx.com/zh/dual/dual/ | Untuk BX-5A/5M/5E/5U, 6A/6M/6E/6Q |
+| Dokumen | Jenis | URL | Keterangan |
+|---|---|---|---|
+| **Protokol BX-5K/6K** (lengkap) | 🌐 Web page | https://doc.onbonbx.com/zh/k/potocol/ | Header 14 byte, 1× 0x5A. **Berbeda dari TJBX** |
+| **C/C++ SDK guide** | 🌐 Web page | https://doc.onbonbx.com/zh/k/c/ | Fungsi CreateComClient untuk RS485 |
+| **C# SDK guide** | 🌐 Web page | https://doc.onbonbx.com/zh/k/csharp/ | Sama seperti C++ tapi untuk C# |
+| **Development guide (K series)** | 🌐 Web page | https://doc.onbonbx.com/zh/k/k/ | Panduan pengembangan BX-5K/6K |
+| **Development guide (dual-color)** | 🌐 Web page | https://doc.onbonbx.com/zh/dual/dual/ | Untuk BX-5A/5M/5E/5U, 6A/6M/6E/6Q |
 
 ### Spesifikasi produk
 
-| Dokumen | URL |
-|---|---|
-| BX-5U1 product page | https://www.myledcard.com/onbon-bx5u1-usb-led-sign-panel-controller-card-p-297.html |
-| BX-5U1(U+S) (Rusia) | http://onbon.ru/product/kontrollery-dlya-monoxromnyx-i-dvuxcvetnyx-ekranov/bx-5u1-us |
-| BX-5K1(RS485) product page | https://www.onbonbx.com/product/476.html |
+| Dokumen | Jenis | URL |
+|---|---|---|
+| BX-5U1 product page | 🌐 Web page | https://www.myledcard.com/onbon-bx5u1-usb-led-sign-panel-controller-card-p-297.html |
+| BX-5U1(U+S) (Rusia) | 🌐 Web page | http://onbon.ru/product/kontrollery-dlya-monoxromnyx-i-dvuxcvetnyx-ekranov/bx-5u1-us |
+| BX-5K1(RS485) product page | 🌐 Web page | https://www.onbonbx.com/product/476.html |
 
 ### RS485 wiring
 
-| Dokumen | URL |
-|---|---|
-| BX-5th RS485 welding method | Download dari https://en.onbonbx.com/download/usermanual/BX5seriesusermanual |
+| Dokumen | Jenis | URL |
+|---|---|---|
+| BX-5th RS485 welding method | 📄 PDF download | https://en.onbonbx.com/download/usermanual/BX5seriesusermanual |
 
 ## File dokumentasi lokal (folder `document-onbon/`)
 
-Semua dokumen online ONBON sudah diunduh ke folder ini:
+Semua dokumen online (🌐 web page) ONBON sudah diunduh ke folder ini:
 
-| File | Sumber | Ukuran |
-|---|---|---|
-| `protokol-bx5k-6k.html` | [Protokol BX-5K/6K](https://doc.onbonbx.com/zh/k/potocol/) | 167 KB |
-| `panduan-pengembangan-dual-color.html` | [Dev guide dual-color](https://doc.onbonbx.com/zh/dual/dual/) | 16 KB |
-| `panduan-pengembangan-k-series.html` | [Dev guide K series](https://doc.onbonbx.com/zh/k/k/) | 18 KB |
-| `sdk-cpp-dual-color.html` | [C/C++ SDK dual-color](https://doc.onbonbx.com/zh/dual/c/) | 17 KB |
-| `sdk-cpp-k-series.html` | [C/C++ SDK K series](https://doc.onbonbx.com/zh/k/c/) | 67 KB |
-| `sdk-csharp-dual-color.html` | [C# SDK dual-color](https://doc.onbonbx.com/zh/dual/csharp/) | 11 KB |
-| `sdk-csharp-k-series.html` | [C# SDK K series](https://doc.onbonbx.com/zh/k/csharp/) | 18 KB |
+| Subfolder | File | Jenis | Sumber | Ukuran |
+|---|---|---|---|---|
+| `html/` | `protokol-bx5k-6k.html` | 🌐 HTML asli | [Protokol BX-5K/6K](https://doc.onbonbx.com/zh/k/potocol/) | 167 KB |
+| `html/` | `panduan-pengembangan-dual-color.html` | 🌐 HTML asli | [Dev guide dual-color](https://doc.onbonbx.com/zh/dual/dual/) | 16 KB |
+| `html/` | `panduan-pengembangan-k-series.html` | 🌐 HTML asli | [Dev guide K series](https://doc.onbonbx.com/zh/k/k/) | 18 KB |
+| `html/` | `sdk-cpp-dual-color.html` | 🌐 HTML asli | [C/C++ SDK dual-color](https://doc.onbonbx.com/zh/dual/c/) | 17 KB |
+| `html/` | `sdk-cpp-k-series.html` | 🌐 HTML asli | [C/C++ SDK K series](https://doc.onbonbx.com/zh/k/c/) | 67 KB |
+| `html/` | `sdk-csharp-dual-color.html` | 🌐 HTML asli | [C# SDK dual-color](https://doc.onbonbx.com/zh/dual/csharp/) | 11 KB |
+| `html/` | `sdk-csharp-k-series.html` | 🌐 HTML asli | [C# SDK K series](https://doc.onbonbx.com/zh/k/csharp/) | 18 KB |
+| `md/` | *(sama, versi .md)* | 📝 Markdown konversi | *(sama)* | — |
+
+**Catatan jenis dokumen:**
+- 🌐 **Web page** → sumber asli adalah halaman web, diunduh sebagai HTML
+- 📄 **PDF download** → file PDF/dokumen yang perlu didownload manual dari situs ONBON
+- 📦 **ZIP download** → arsip SDK besar yang perlu didownload manual
+- 📝 **Markdown konversi** → konversi otomatis dari web page, untuk dibaca di editor
 
 Protokol BX-5K/6K (`protokol-bx5k-6k.html`) berisi:
 - Struktur frame lengkap (header 14 byte)
