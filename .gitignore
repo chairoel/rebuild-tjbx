@@ -1,0 +1,11 @@
+# Hasil compile
+bin/
+obj/
+
+# Metadata macOS (Finder dan AppleDouble)
+.DS_Store
+._*
+
+# Log percobaan menjalankan exe
+out.txt
+err.txt
