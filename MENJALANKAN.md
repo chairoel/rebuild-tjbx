@@ -6,15 +6,17 @@ Ada dua program:
 
 | Program | Peran | Hasil compile |
 |---|---|---|
-| Pengirim serial | Menggantikan aplikasi bus. Menulis teks ke port pada 2400 baud | `build\sender\TJBX.TestSender.exe` |
+| Pengirim | Menggantikan aplikasi bus. Bawaan menyambung ke `127.0.0.1:5000`. Pilihan **Port serial** menulis ke port `COM` pada 2400 baud | `build\sender\TJBX.TestSender.exe` |
 | Pengontrol | `TJBX.Rebuild.exe`. Membaca teks itu, lalu menulis frame layar pada 57600 baud | `build\controller\TJBX.Rebuild.exe` |
 
-Pengirim serial bisa dicoba dengan satu USB serial. Uji sampai ke layar LED butuh dua port `COM` yang berbeda, karena kedua program tidak bisa membuka port yang sama.
+Pengirim dan pengontrol tersambung langsung lewat `127.0.0.1:5000`. Kabel USB `COM3` dipakai pengontrol untuk layar.
+
+Port virtual di aplikasi sumber (`VSP0`/`VSP1`) hanya menghubungkan dua program di OBU. `vspd.dll` pembuatnya untuk Windows CE, dan com0com di laptop ini tertahan Error kode 52. Sambungan TCP mengisi peran yang sama tanpa driver kernel.
 
 ## Yang perlu terpasang
 
 - Windows
-- .NET SDK 8, untuk pengirim serial
+- .NET SDK 8, untuk jendela pengirim
 - .NET Framework 3.5, untuk `csc.exe` yang membuat `TJBX.Rebuild.exe`
 
 Cek port yang terlihat:
@@ -25,11 +27,35 @@ Get-PnpDevice -Class Ports | Select-Object Status, FriendlyName
 
 `Status` harus `OK`. Pada pemeriksaan laptop ini, port yang ada adalah **USB Serial Port (COM3)**. `VSP1` dan `COM5` tidak ada.
 
-## 1. Pengirim serial saja
+## 1. Teks sampai ke layar
+
+`TJBX.local.txt` sudah mengarah ke sambungan langsung dan ke `COM3`. `TJBX.txt` resmi, dengan `VSP1` dan `COM5`, tidak diubah. `run tjbx` memakai berkas lokal bila ada.
+
+1. Tutup jendela pengirim jika masih terbuka.
+2. Compile dan jalankan pengontrol:
+
+```text
+run tjbx
+build\controller\TJBX.Rebuild.exe
+```
+
+Konsol harus menampilkan `TJBX 20170429.` lalu `Menunggu teks di 127.0.0.1:5000.` Program tetap menunggu.
+
+3. Di jendela lain, jalankan `run`. Sambungan biarkan **Langsung ke TJBX**. Tekan **Sambungkan**, lalu **Kirim**.
+
+Konsol pengontrol menulis `Pengirim tersambung.` dan, untuk tiap kanal yang cocok, `Screen N: write program success.` Layar 1 menerima `$000`. Layar 2, 3, dan 4 menerima `$200`. `write program failed` berarti `COM3` terbuka, tetapi perangkat di ujung kabel tidak menjawab.
+
+4. Ketik `q` lalu Enter di konsol pengontrol untuk keluar.
+
+## 2. Pengirim lewat kabel serial
+
+Pilih **Port serial** bila teks harus keluar ke port `COM`, bukan ke pengontrol di laptop yang sama. Baud untuk jalur teks adalah `2400`.
+
+## 3. Uji pengirim ke kabel USB
 
 Langkah ini memastikan laptop bisa menulis format teks bus ke kabel USB serial. Layar LED belum ikut.
 
-1. Tutup jendela pengirim serial jika masih terbuka.
+1. Tutup jendela pengirim jika masih terbuka.
 2. Jalankan:
 
 ```text
@@ -49,76 +75,21 @@ Teks yang terkirim berbentuk seperti ini:
 $000~Menuju Blok M%$100~1K|~Cibubur - Blok M%$200~1K|~Cibubur - Blok M%
 ```
 
-Log menampilkan jumlah byte dan teks yang sama. Itu tandanya pengirim serial berjalan.
+Log menampilkan jumlah byte dan teks yang sama. Itu tandanya pengirim berjalan.
 
 Kalau **Buka port** gagal karena port sedang dipakai, tutup program lain yang memegang port itu, termasuk `TJBX.Rebuild.exe`.
 
-`run build` hanya meng-compile pengirim serial ke `build\sender` tanpa membuka jendela. Tutup jendelanya dulu. Exe yang masih terbuka mengunci file hasil compile.
+`run build` hanya meng-compile pengirim ke `build\sender` tanpa membuka jendela. Tutup jendelanya dulu. Exe yang masih terbuka mengunci file hasil compile.
 
-## 2. Compile pengontrol
+## Konfigurasi
 
-```text
-run tjbx
-```
-
-Perintah ini membuat `build\controller\TJBX.Rebuild.exe` dan menyalin `TJBX.txt` dari root proyek ke folder yang sama. Exe membaca salinan di sebelahnya, bukan file di root.
-
-Jalankan:
-
-```text
-build\controller\TJBX.Rebuild.exe
-```
-
-Dengan `TJBX.txt` bawaan, program menulis `TJBX 20170429.` lalu berhenti:
-
-```text
-The given port name does not start with COM/com or does not resolve to a valid serial port.
-```
-
-Itu terjadi karena `BTPort` masih `VSP1`. Nama itu hanya ada di OBU Windows CE. Windows desktop menolaknya. Langkah berikut baru bisa dilanjutkan setelah port diganti.
-
-## 3. Uji sampai ke layar
-
-Siapkan dua port:
-
-- Satu port untuk teks masuk, misalnya pasangan virtual serial atau ujung kabel yang dibaca pengontrol.
-- Satu port lain untuk adapter layar LED.
-
-Jangan memakai `COM3` untuk keduanya.
-
-1. Edit `TJBX.txt` di root proyek.
+`run tjbx` menyalin `TJBX.local.txt` menjadi `build\controller\TJBX.txt`. Isi lokalnya:
 
 ```xml
-<BTPort>COM3</BTPort>
-<RTPort>COM4</RTPort>
+<BTPort>TCP:5000</BTPort>
+<RTPort>COM3</RTPort>
 ```
 
-Ganti `COM3` dan `COM4` dengan port yang benar-benar `OK`. `BTPort` menerima teks pada 2400 baud. `RTPort` mengarah ke layar pada 57600 baud.
+`BTPort` `TCP:5000` membuat pengontrol menunggu teks di `127.0.0.1:5000`. `RTPort` `COM3` adalah kabel USB ke layar. `TJBX.txt` di root tetap konfigurasi paket resmi (`VSP1` dan `COM5`). Selama `TJBX.local.txt` ada, `run tjbx` memakai berkas lokal itu.
 
-`TJBX.txt` paket resmi menaruh layar 1 pada `$000` dan layar 2–4 pada `$200`. Saat menguji konfigurasi itu, kirim kedua kanal tersebut. Kanal `$100` adalah kanal yang dikirim aplikasi bus di image OBU. Kanal yang tidak ada di `TJBX.txt` tidak tampil di layar mana pun.
-
-2. Compile ulang supaya salinan di samping exe ikut berubah:
-
-```text
-run tjbx
-```
-
-Kalau `TJBX.txt` hanya diubah di `build\controller`, `run tjbx` berikutnya menimpa file itu dengan salinan dari root.
-
-3. Jalankan pengontrol dari folder `build\controller`:
-
-```text
-build\controller\TJBX.Rebuild.exe
-```
-
-Yang diharapkan: baris `TJBX 20170429.` tetap di layar, dan program menunggu. Tidak ada pesan penolakan nama port.
-
-4. Di jendela lain, jalankan pengirim serial pada port `BTPort`, baud `2400`. Tekan **Buka port**, lalu **Kirim**.
-
-Yang diharapkan di konsol pengontrol: teks yang masuk, lalu `Screen 1: write program success.` untuk kanal yang `BTID`-nya cocok. `write program failed` berarti port layar terbuka tetapi perangkat tidak menjawab.
-
-5. Ketik `q` lalu Enter di konsol pengontrol untuk keluar. Konsol menulis `Port COMx Closed.`
-
-## Yang belum bisa dilakukan dengan satu USB serial
-
-Satu port `COM3` hanya cukup untuk langkah 1. Pengontrol dan pengirim serial tidak bisa membuka `COM3` bersamaan, dan tidak ada port kedua untuk layar. `RTPort` bawaan `COM5` juga tidak ada di laptop ini.
+Driver com0com yang terpasang tetap berstatus Error kode 52. Sambungan `TCP:5000` tidak memakai driver itu, karena peran port virtual di sini hanya mengantar teks di dalam laptop yang sama.

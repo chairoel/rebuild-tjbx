@@ -27,5 +27,9 @@ exit /b %ERRORLEVEL%
 if not exist build\controller mkdir build\controller
 "%WINDIR%\Microsoft.NET\Framework\v3.5\csc.exe" /nologo /target:exe /out:build\controller\TJBX.Rebuild.exe /r:System.dll /r:System.Core.dll /r:System.Drawing.dll /r:System.Xml.dll TJBX\*.cs Properties\AssemblyInfo.cs
 if errorlevel 1 exit /b 1
-copy /Y TJBX.txt build\controller\TJBX.txt >nul
+if exist TJBX.local.txt (
+  copy /Y TJBX.local.txt build\controller\TJBX.txt >nul
+) else (
+  copy /Y TJBX.txt build\controller\TJBX.txt >nul
+)
 exit /b 0

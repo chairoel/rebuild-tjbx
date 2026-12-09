@@ -1,10 +1,12 @@
 using System.IO.Ports;
+using System.Net.Sockets;
 using System.Text;
 
 namespace TJBX.TestSender;
 
 internal sealed class MainForm : Form
 {
+    private readonly ComboBox _linkCombo = new() { DropDownStyle = ComboBoxStyle.DropDownList, Width = 170 };
     private readonly ComboBox _portCombo = new() { DropDownStyle = ComboBoxStyle.DropDownList, Width = 110 };
     private readonly ComboBox _baudCombo = new() { Width = 90 };
     private readonly Button _refreshButton = new() { Text = "Segarkan", AutoSize = true };
@@ -32,6 +34,7 @@ internal sealed class MainForm : Form
     private readonly TextBox _log = new() { Multiline = true, ReadOnly = true, WordWrap = true, Dock = DockStyle.Fill, ScrollBars = ScrollBars.Vertical, Font = new Font(FontFamily.GenericMonospace, 9f) };
 
     private SerialPort? _port;
+    private TcpClient? _tcp;
 
     public MainForm()
     {
@@ -41,6 +44,9 @@ internal sealed class MainForm : Form
         StartPosition = FormStartPosition.CenterScreen;
         Font = new Font("Segoe UI", 9f);
 
+        _linkCombo.Items.AddRange(new object[] { "Langsung ke TJBX", "Port serial" });
+        _linkCombo.SelectedIndex = 0;
+        _linkCombo.SelectedIndexChanged += (_, _) => UpdateLinkMode();
         _baudCombo.Items.AddRange(new object[] { "2400", "4800", "9600", "19200", "38400", "57600", "115200" });
         _baudCombo.Text = "2400";
 
@@ -56,8 +62,11 @@ internal sealed class MainForm : Form
         FormClosing += (_, _) => ClosePort();
 
         RefreshPorts();
+        UpdateLinkMode();
         UpdatePreview();
     }
+
+    private bool DirectLink => _linkCombo.SelectedIndex == 0;
 
     private Control BuildConnection()
     {
@@ -68,7 +77,9 @@ internal sealed class MainForm : Form
             Padding = new Padding(12, 12, 12, 4),
             WrapContents = false
         };
-        panel.Controls.Add(new Label { Text = "Port", AutoSize = true, Padding = new Padding(0, 6, 0, 0) });
+        panel.Controls.Add(new Label { Text = "Sambungan", AutoSize = true, Padding = new Padding(0, 6, 8, 0) });
+        panel.Controls.Add(_linkCombo);
+        panel.Controls.Add(new Label { Text = "Port", AutoSize = true, Padding = new Padding(8, 6, 0, 0) });
         panel.Controls.Add(_portCombo);
         panel.Controls.Add(_refreshButton);
         panel.Controls.Add(new Label { Text = "Baud", AutoSize = true, Padding = new Padding(12, 6, 0, 0) });
@@ -236,11 +247,33 @@ internal sealed class MainForm : Form
         }
     }
 
+    private void UpdateLinkMode()
+    {
+        var serial = !DirectLink && _tcp == null && _port == null;
+        _portCombo.Enabled = serial;
+        _baudCombo.Enabled = serial;
+        _refreshButton.Enabled = serial;
+        if (_tcp == null && _port == null)
+        {
+            _openButton.Text = DirectLink ? "Sambungkan" : "Buka port";
+        }
+        if (DirectLink && _tcp == null)
+        {
+            _statusLabel.Text = "Siap menyambung ke 127.0.0.1:5000";
+        }
+    }
+
     private void TogglePort()
     {
-        if (_port?.IsOpen == true)
+        if (_port?.IsOpen == true || _tcp != null)
         {
             ClosePort();
+            return;
+        }
+
+        if (DirectLink)
+        {
+            OpenDirectLink();
             return;
         }
 
@@ -278,12 +311,38 @@ internal sealed class MainForm : Form
 
         _port = port;
         _openButton.Text = "Tutup port";
+        _linkCombo.Enabled = false;
         _portCombo.Enabled = false;
         _baudCombo.Enabled = false;
         _refreshButton.Enabled = false;
         _sendButton.Enabled = true;
         _statusLabel.Text = portName + " terbuka, " + baud + " baud, 8N1";
         AppendLog("Buka " + portName + " @ " + baud);
+    }
+
+    private void OpenDirectLink()
+    {
+        var client = new TcpClient();
+        try
+        {
+            client.Connect("127.0.0.1", 5000);
+        }
+        catch (Exception ex)
+        {
+            client.Dispose();
+            MessageBox.Show(this, "TJBX belum menunggu di 127.0.0.1:5000. Jalankan TJBX.Rebuild.exe terlebih dahulu.\r\n\r\n" + ex.Message, Text, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            return;
+        }
+
+        _tcp = client;
+        _openButton.Text = "Putuskan";
+        _linkCombo.Enabled = false;
+        _portCombo.Enabled = false;
+        _baudCombo.Enabled = false;
+        _refreshButton.Enabled = false;
+        _sendButton.Enabled = true;
+        _statusLabel.Text = "Tersambung ke 127.0.0.1:5000";
+        AppendLog("Tersambung ke 127.0.0.1:5000");
     }
 
     private void ClosePort()
@@ -307,12 +366,18 @@ internal sealed class MainForm : Form
             port.Dispose();
         }
 
+        var tcp = _tcp;
+        _tcp = null;
+        if (tcp != null)
+        {
+            tcp.Close();
+        }
+
         _openButton.Text = "Buka port";
-        _portCombo.Enabled = true;
-        _baudCombo.Enabled = true;
-        _refreshButton.Enabled = true;
+        _linkCombo.Enabled = true;
         _sendButton.Enabled = false;
-        _statusLabel.Text = "Port tertutup";
+        _statusLabel.Text = DirectLink ? "Siap menyambung ke 127.0.0.1:5000" : "Port tertutup";
+        UpdateLinkMode();
     }
 
     private void OnDataReceived(object sender, SerialDataReceivedEventArgs e)
@@ -344,9 +409,10 @@ internal sealed class MainForm : Form
     private void SendPreview()
     {
         var port = _port;
-        if (port == null || !port.IsOpen)
+        var tcp = _tcp;
+        if ((port == null || !port.IsOpen) && tcp == null)
         {
-            MessageBox.Show(this, "Buka port terlebih dahulu.", Text, MessageBoxButtons.OK, MessageBoxIcon.Information);
+            MessageBox.Show(this, "Buka sambungan terlebih dahulu.", Text, MessageBoxButtons.OK, MessageBoxIcon.Information);
             return;
         }
 
@@ -365,8 +431,16 @@ internal sealed class MainForm : Form
 
         try
         {
-            port.Write(payload);
-            AppendLog("Kirim " + Encoding.ASCII.GetByteCount(payload) + " byte: " + payload);
+            var bytes = Encoding.ASCII.GetBytes(payload);
+            if (tcp != null)
+            {
+                tcp.GetStream().Write(bytes, 0, bytes.Length);
+            }
+            else
+            {
+                port!.Write(bytes, 0, bytes.Length);
+            }
+            AppendLog("Kirim " + bytes.Length + " byte: " + payload);
         }
         catch (Exception ex)
         {

@@ -28,9 +28,9 @@ TJBX adalah program konsol Windows (.NET Framework 2.0/3.5, build `TJBX 20170429
 
 `vspd.dll` di kedua tempat juga sama. Yang berbeda hanya `TJBX.txt`. Konfigurasi di OBU terakhir diubah 14 November 2017.
 
-Hasil compile ulang di proyek ini ditulis ke `build\controller\TJBX.Rebuild.exe`, terpisah dari folder sumber `TJBX` dan dari `TJBX.exe` asli. Exe itu bukan byte yang sama dengan exe asli. Perilaku programnya mengikuti sumber decompile, yang sesuai dengan exe asli.
+Hasil compile ulang di proyek ini ditulis ke `build\controller\TJBX.Rebuild.exe`, terpisah dari folder sumber `TJBX` dan dari `TJBX.exe` asli. Ukuran dan hash-nya berbeda dari exe 2017 karena ini compile baru dari sumber decompile. Jalur serial 2400 dan penulisan layar mengikuti sumber itu. Cabang `TCP:` ditambahkan di proyek ini supaya teks bisa masuk tanpa port virtual.
 
-`TJBX.txt` di root proyek ini dan di `bin\` disalin dari paket resmi, bukan dari image OBU.
+`TJBX.txt` di root proyek ini disalin dari paket resmi. `TJBX.local.txt` memakai tabel layar yang sama, dengan `BTPort` `TCP:5000` dan `RTPort` `COM3`. `run tjbx` menyalin berkas lokal itu ke `build\controller\TJBX.txt`.
 
 ## Isi paket resmi
 
@@ -60,23 +60,22 @@ Kalau `TJBX.txt` tidak ada, exe membuat default internal: empat layar 64×16, fo
 
 ## Menjalankan di laptop ini
 
-Laptop ini Windows 11 Pro 64-bit. .NET Framework 2.0, 3.5, dan 4.8 terpasang, jadi exe asli maupun hasil compile bisa mulai.
+Laptop ini Windows 11 Pro 64-bit. .NET Framework 2.0, 3.5, dan 4.8 terpasang, jadi exe asli maupun hasil compile bisa mulai. Langkah uji ada di [MENJALANKAN.md](MENJALANKAN.md).
 
-Keduanya lalu berhenti. `TJBX.txt` meminta port `VSP1`, dan `SerialPort` di Windows desktop menolak nama yang tidak diawali `COM`. Pesan yang muncul:
+Di OBU, port virtual dipakai karena dua program berjalan di satu perangkat. Aplikasi bus menulis teks ke salah satu ujung (`VSP0` di `BUSTRACKINI.txt`), dan TJBX membaca ujung lainnya (`BTPort` `VSP1`) pada 2400 baud. `vspd.dll` yang membuat pasangan itu berarsitektur Windows CE ARM dan tidak dimuat di Windows 11.
+
+`TJBX.txt` paket resmi tetap meminta `BTPort` `VSP1`. `SerialPort` di Windows desktop menolak nama yang tidak diawali `COM`, dengan pesan:
 
 `The given port name does not start with COM/com or does not resolve to a valid serial port.`
 
-Port yang terlihat di laptop ini hanya USB Serial Port `COM3` (FTDI), dan statusnya belum siap. `COM5`, `VSP0`, dan `VSP1` tidak ada. `vspd.dll` berarsitektur Windows CE ARM, jadi pasangan port virtual itu hanya terbentuk di OBU.
+com0com 3.0.0.0 sempat didaftarkan sebagai `COM10`/`COM11` agar namanya diterima `SerialPort`. Perangkat `ROOT\COM0COM\0000` berstatus Error kode 52 (`CM_PROB_UNSIGNED_DRIVER`), jadi pasangan itu tidak pernah menjadi port yang bisa dibuka. Membuat driver itu dimuat membutuhkan test signing, yang mengubah pengamanan boot. Pembaruan Windows pada 9 Desember 2026 (KB5135566, KB5135565, KB5121794, KB5137299) tidak mengubah status driver itu.
 
-Aplikasi bus di image (`AUTORUN.EXE`, GPS `COM2`, modem `COM8`, pembaca kartu `COM1`, `FLEXCAN.EXE`) juga untuk perangkat itu, bukan untuk laptop ini.
+Karena itu uji di laptop memakai `TCP:5000`. Sambungan `127.0.0.1` membawa teks antar dua program di komputer yang sama, yaitu peran pasangan `VSP0`/`VSP1`. Layar tetap lewat kabel serial sungguhan.
 
-Agar TJBX sendiri bisa dipakai di laptop, `BTPort` harus diubah ke port `COM` yang benar-benar ada, dan `RTPort` diarahkan ke adapter layar LED setelah perangkatnya terdeteksi. Exe dijalankan dari folder yang berisi `TJBX.txt`.
+Uji di proyek ini memakai `TJBX.local.txt`: pengirim dan pengontrol tersambung di `127.0.0.1:5000`, dan layar memakai USB Serial Port `COM3` (FTDI). Pada uji yang sama, pengontrol menampilkan `Menunggu teks di 127.0.0.1:5000.`, menerima `$000~Uji langsung`, lalu menulis `Screen 1: SFT.` dan `Screen 1: write program failed.` `COM3` terbuka, dan perangkat di ujung kabel belum menyelesaikan jawaban program layar.
 
-Compile ulang sumber di proyek ini memakai compiler .NET 3.5:
+Aplikasi bus di image (`AUTORUN.EXE`, GPS `COM2`, modem `COM8`, pembaca kartu `COM1`, `FLEXCAN.EXE`) untuk perangkat OBU. Di laptop, bagian pengirim teksnya diganti jendela `TestSender`.
 
-```powershell
-New-Item -ItemType Directory -Force -Path .\build\controller | Out-Null
-& "$env:WINDIR\Microsoft.NET\Framework\v3.5\csc.exe" /nologo /target:exe /out:build\controller\TJBX.Rebuild.exe /r:System.dll /r:System.Core.dll /r:System.Drawing.dll /r:System.Xml.dll TJBX\*.cs Properties\AssemblyInfo.cs
-```
+Compile ulang memakai compiler .NET 3.5 lewat `run tjbx`. Perintah itu juga menyalin konfigurasi ke sebelah exe. Path di kode memakai `Assembly.CodeBase`. Kalau `TJBX.txt` sudah ada di sebelah exe, pemuatan lewat URI itu berhasil. Kalau berkasnya belum ada, pembuatan default gagal dengan `URI formats are not supported.`
 
-`TJBX.txt` harus berada di sebelah `build\controller\TJBX.Rebuild.exe`. Path di kode memakai `Assembly.CodeBase`. Kalau berkas konfigurasi sudah ada, pemuatan lewat URI itu berhasil. Kalau berkasnya belum ada, pembuatan default gagal dengan `URI formats are not supported.`
+Susunan yang berjalan di laptop ini mengikuti format pesan dan tabel layar paket resmi. Jalur masuk teksnya `TCP:5000`, port layarnya `COM3`, dan exe-nya hasil compile ulang. Itu berbeda dari `TJBX.exe` di bus, yang membaca `VSP1` pada 2400 baud dan menulis layar ke `COM5`.
