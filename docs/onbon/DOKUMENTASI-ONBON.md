@@ -153,7 +153,7 @@ Header (27 byte sebelum body):
 |---|---|---|
 | BX-5th RS485 welding method | 📄 PDF download | https://en.onbonbx.com/download/usermanual/BX5seriesusermanual |
 
-## File dokumentasi lokal (folder `document-onbon/`)
+## File dokumentasi lokal (folder `docs/onbon/`)
 
 Semua dokumen online (🌐 web page) ONBON sudah diunduh ke folder ini:
 

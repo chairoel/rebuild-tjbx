@@ -229,7 +229,7 @@ Tool yang dibuat selama investigasi, di-compile ke `build\controller\`:
 | `DeepProbe.exe` | 8 konfigurasi port berbeda + pasif 10 detik |
 | `TimingProbe.exe` | Variasi timing direction switch RS485 |
 
-Sumber: `Probe.cs`, `LedTest.cs`, `DeepProbe.cs`, `TimingProbe.cs` di root proyek. Compile dengan:
+Sumber: `tools/Probe.cs`, `tools/LedTest.cs`, `tools/DeepProbe.cs`, `tools/TimingProbe.cs`. Compile dengan:
 ```
 %WINDIR%\Microsoft.NET\Framework\v3.5\csc.exe /nologo /out:build\controller\NamaFile.exe NamaFile.cs
 ```

@@ -16,9 +16,9 @@ Aplikasi 2017 membaca teks berjalan dari `BTPort` pada 2400 baud, lalu mengirim 
 | `MENJALANKAN.md` | Langkah menjalankan pengirim dan pengontrol |
 | `DIAGNOSTIK.md` | Riwayat diagnostik RS-485 dan root cause |
 | `RINGKASAN.md` | Hasil pemeriksaan exe asli, konfigurasi, dan port |
-| `CorrectProbe.cs` | Tool diagnostik ping dengan frame format yang benar |
-| `ToggleProbe.cs` | Tool diagnostik test RTS_CONTROL_TOGGLE |
-| `sdk-reference/` | Referensi C# dari BX-5 SDK resmi ONBON |
+| `tools/` | Tool diagnostik RS-485 (CorrectProbe, ToggleProbe, dll.) |
+| `docs/onbon/` | Dokumentasi resmi ONBON (protokol, SDK, manual) |
+| `docs/sdk/` | Referensi C# dari BX-5 SDK resmi ONBON |
 
 ## Kebutuhan
 
