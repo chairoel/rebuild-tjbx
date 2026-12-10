@@ -10,34 +10,34 @@
 			<Height>32</Height>
 			<FontSize>28</FontSize>
 			<Speed>2</Speed>
-			<BTID>$000</BTID>
+			<BTID>$200</BTID>
 		</Screen>
 		<Screen id="2">
 			<DeviceType>UgU=</DeviceType>
 			<ColorType>2</ColorType>
 			<Width>96</Width>
 			<Height>16</Height>
-			<FontSize>14</FontSize>
+			<FontSize>12</FontSize>
 			<Speed>4</Speed>
-			<BTID>$200</BTID>
+			<BTID>$000</BTID>
 		</Screen>
 		<Screen id="3">
 			<DeviceType>UgU=</DeviceType>
 			<ColorType>2</ColorType>
 			<Width>96</Width>
 			<Height>16</Height>
-			<FontSize>14</FontSize>
+			<FontSize>12</FontSize>
 			<Speed>4</Speed>
-			<BTID>$200</BTID>
+			<BTID>$100</BTID>
 		</Screen>
 		<Screen id="4">
 			<DeviceType>UgU=</DeviceType>
 			<ColorType>2</ColorType>
 			<Width>96</Width>
 			<Height>16</Height>
-			<FontSize>14</FontSize>
+			<FontSize>12</FontSize>
 			<Speed>4</Speed>
-			<BTID>$200</BTID>
+			<BTID>$100</BTID>
 		</Screen>
 	</Screens>
 </Configuration>

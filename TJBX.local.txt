@@ -10,7 +10,7 @@
 			<Height>16</Height>
 			<FontSize>12</FontSize>
 			<Speed>2</Speed>
-			<BTID>$100</BTID>
+			<BTID>$200</BTID>
 		</Screen>
 		<Screen id="2">
 			<DeviceType>VQI=</DeviceType>
@@ -19,7 +19,7 @@
 			<Height>16</Height>
 			<FontSize>12</FontSize>
 			<Speed>2</Speed>
-			<BTID>$200</BTID>
+			<BTID>$000</BTID>
 		</Screen>
 		<Screen id="3">
 			<DeviceType>VQI=</DeviceType>
@@ -28,7 +28,7 @@
 			<Height>16</Height>
 			<FontSize>12</FontSize>
 			<Speed>2</Speed>
-			<BTID>$000</BTID>
+			<BTID>$100</BTID>
 		</Screen>
 		<Screen id="4">
 			<DeviceType>VQI=</DeviceType>
@@ -37,7 +37,7 @@
 			<Height>16</Height>
 			<FontSize>12</FontSize>
 			<Speed>2</Speed>
-			<BTID>$300</BTID>
+			<BTID>$100</BTID>
 		</Screen>
 	</Screens>
 </Configuration>
