@@ -215,6 +215,30 @@
     white-space: nowrap;
   }
 
+  /* ── screenshot ── */
+  .screenshot {
+    border-radius: 12px; border: 1px solid #334155;
+    max-width: 100%; max-height: 420px;
+    object-fit: contain;
+    box-shadow: 0 8px 32px rgba(0,0,0,.4);
+    margin-top: 16px;
+  }
+  .screenshot-sm {
+    max-height: 320px;
+  }
+  .screenshot-row {
+    display: flex; gap: 20px; justify-content: center;
+    align-items: flex-start; margin-top: 16px; flex-wrap: wrap;
+  }
+  .screenshot-row img {
+    border-radius: 10px; border: 1px solid #334155;
+    max-height: 300px; object-fit: contain;
+    box-shadow: 0 4px 16px rgba(0,0,0,.3);
+  }
+  .screenshot-caption {
+    font-size: 0.8rem; color: var(--dim); margin-top: 8px; text-align: center;
+  }
+
   /* ── big icon ── */
   .big-icon {
     font-size: 4rem; margin-bottom: 16px;
@@ -434,8 +458,16 @@
   </table>
 </div>
 
-<!-- ════════════ SLIDE 4 — MASALAH DIMULAI ════════════ -->
+<!-- ════════════ SLIDE 4 — FOTO PANEL ════════════ -->
 <div class="slide" data-slide="4">
+  <h2>Panel LED BX-5U1</h2>
+  <h3>Panel uji yang digunakan di meja kerja</h3>
+  <img src="screenshots/04-panel-bx5u1.jpeg" alt="Panel ONBON BX-5U1" class="screenshot">
+  <p class="screenshot-caption">Panel ONBON BX-5U1 — 64×16 piksel, single color (R+G), ID address 3, firmware November 2016</p>
+</div>
+
+<!-- ════════════ SLIDE 5 — MASALAH DIMULAI ════════════ -->
+<div class="slide" data-slide="5">
   <div class="big-icon">🔇</div>
   <h2>Masalah: <span class="red">0 Byte Respons</span></h2>
   <h3>Panel LED tidak menjawab satupun perintah</h3>
@@ -450,8 +482,8 @@ Screen 1: SFT. (StartFileTransf)
   </div>
 </div>
 
-<!-- ════════════ SLIDE 5 — INVESTIGASI ════════════ -->
-<div class="slide content-left" data-slide="5">
+<!-- ════════════ SLIDE 6 — INVESTIGASI ════════════ -->
+<div class="slide content-left" data-slide="6">
   <h2>Investigasi Mendalam</h2>
   <h3>9 tool diagnostik, ratusan kombinasi — semua diam</h3>
   <ul>
@@ -482,8 +514,8 @@ Screen 1: SFT. (StartFileTransf)
   </ul>
 </div>
 
-<!-- ════════════ SLIDE 6 — VARIABEL ════════════ -->
-<div class="slide" data-slide="6">
+<!-- ════════════ SLIDE 7 — VARIABEL ════════════ -->
+<div class="slide" data-slide="7">
   <h2>Variabel yang Dicoba</h2>
   <h3>Pendekatan sistematis — eliminasi satu per satu</h3>
   <table>
@@ -500,8 +532,8 @@ Screen 1: SFT. (StartFileTransf)
   <p style="margin-top:20px; font-weight:600; color:var(--danger);">Total 400+ kombinasi — tidak ada satu byte pun yang masuk</p>
 </div>
 
-<!-- ════════════ SLIDE 7 — TITIK BALIK ════════════ -->
-<div class="slide" data-slide="7">
+<!-- ════════════ SLIDE 8 — TITIK BALIK ════════════ -->
+<div class="slide" data-slide="8">
   <div class="big-icon">💡</div>
   <h2>Titik Balik</h2>
   <h3>LedshowTW berhasil mengirim teks lewat COM3 yang sama!</h3>
@@ -525,8 +557,8 @@ Screen 1: SFT. (StartFileTransf)
   </p>
 </div>
 
-<!-- ════════════ SLIDE 8 — ROOT CAUSE ════════════ -->
-<div class="slide" data-slide="8">
+<!-- ════════════ SLIDE 9 — ROOT CAUSE ════════════ -->
+<div class="slide" data-slide="9">
   <div class="big-icon">🔍</div>
   <h2>Root Cause: <span class="red">4 Bug Frame Format</span></h2>
   <h3>Semua tool probe mengirim frame yang salah sejak awal</h3>
@@ -556,8 +588,8 @@ Screen 1: SFT. (StartFileTransf)
   <p style="margin-top:20px;">Panel memvalidasi CRC dan header — frame yang salah langsung dibuang tanpa respons apa pun.</p>
 </div>
 
-<!-- ════════════ SLIDE 9 — BERHASIL ════════════ -->
-<div class="slide" data-slide="9">
+<!-- ════════════ SLIDE 10 — BERHASIL ════════════ -->
+<div class="slide" data-slide="10">
   <div class="big-icon">🎉</div>
   <h1 style="color:var(--success);">Komunikasi Berhasil!</h1>
   <h3>CorrectProbe & TJBX.Rebuild — 10 Desember 2026, 19:05</h3>
@@ -580,8 +612,16 @@ Screen 1: SFT. (StartFileTransf)
   </div>
 </div>
 
-<!-- ════════════ SLIDE 10 — ENHANCEMENT ════════════ -->
-<div class="slide" data-slide="10">
+<!-- ════════════ SLIDE 11 — SCREENSHOT CONSOLE ════════════ -->
+<div class="slide" data-slide="11">
+  <h2>Bukti: Console Log Berwarna</h2>
+  <h3>TJBX.Rebuild.exe menerima teks & menulis ke panel</h3>
+  <img src="screenshots/02-console-colored.webp" alt="TJBX Console colored log" class="screenshot">
+  <p class="screenshot-caption">Console TJBX.Rebuild.exe — hijau: sukses, merah: gagal (panel tidak ada), kuning: teks masuk, cyan: langkah, abu-abu: hex data</p>
+</div>
+
+<!-- ════════════ SLIDE 12 — ENHANCEMENT ════════════ -->
+<div class="slide" data-slide="12">
   <h2>Enhancement yang Ditambahkan</h2>
   <h3>Setelah komunikasi berhasil, proyek disempurnakan</h3>
   <div class="grid-3" style="max-width:1000px;">
@@ -614,8 +654,16 @@ Screen 1: SFT. (StartFileTransf)
   </div>
 </div>
 
-<!-- ════════════ SLIDE 11 — PELAJARAN ════════════ -->
-<div class="slide content-left" data-slide="11">
+<!-- ════════════ SLIDE 13 — SCREENSHOT GUI ════════════ -->
+<div class="slide" data-slide="13">
+  <h2>Bukti: TestSender GUI</h2>
+  <h3>Jendela pengirim teks dengan 3 kanal BTID</h3>
+  <img src="screenshots/01-testsender.webp" alt="TestSender GUI" class="screenshot">
+  <p class="screenshot-caption">TestSender — sambungan langsung ke TJBX via TCP:5000, 3 kanal ($000/$100/$200), statis opsional, log pengiriman</p>
+</div>
+
+<!-- ════════════ SLIDE 14 — PELAJARAN ════════════ -->
+<div class="slide content-left" data-slide="14">
   <h2>Pelajaran yang Dipetik</h2>
   <h3>Lessons learned dari proses debugging</h3>
   <ul>
@@ -637,8 +685,8 @@ Screen 1: SFT. (StartFileTransf)
   </ul>
 </div>
 
-<!-- ════════════ SLIDE 12 — RINGKASAN ════════════ -->
-<div class="slide" data-slide="12">
+<!-- ════════════ SLIDE 15 — RINGKASAN ════════════ -->
+<div class="slide" data-slide="15">
   <h2>Ringkasan Proyek</h2>
   <h3>Dari decompile hingga teks tampil di panel LED</h3>
   <div class="stat-row">
@@ -691,8 +739,8 @@ Screen 1: SFT. (StartFileTransf)
   </div>
 </div>
 
-<!-- ════════════ SLIDE 13 — TERIMA KASIH ════════════ -->
-<div class="slide slide-title" data-slide="13">
+<!-- ════════════ SLIDE 16 — TERIMA KASIH ════════════ -->
+<div class="slide slide-title" data-slide="16">
   <div class="big-icon">🚌💡</div>
   <h1>Terima Kasih</h1>
   <p class="subtitle">TJBX Rebuild — Siap untuk tahap selanjutnya</p>
