@@ -8,7 +8,7 @@ Aplikasi 2017 membaca teks berjalan dari `BTPort` pada 2400 baud, lalu mengirim 
 
 | Path | Isi |
 |---|---|
-| `TJBX/` | Sumber program konsol |
+| `TJBX/` | Sumber program konsol. Pembagian folder dan alur teks ke panel ada di [Sumber TJBX](#sumber-tjbx) |
 | `TJBX.txt` | Konfigurasi layar dari paket resmi 14 Juli 2017 (`VSP1`, `COM5`) |
 | `TJBX.local.txt` | Konfigurasi uji laptop (`TCP:5000`, `COM3`) |
 | `TestSender/` | Jendela pengirim teks, pengganti bagian serial aplikasi bus |
@@ -20,6 +20,47 @@ Aplikasi 2017 membaca teks berjalan dari `BTPort` pada 2400 baud, lalu mengirim 
 | `tools/` | Tool diagnostik RS-485 (CorrectProbe, ToggleProbe, dll.) |
 | `docs/onbon/` | Dokumentasi resmi ONBON (protokol, SDK, manual) |
 | `docs/sdk/` | Demo C# BX-5 SDK ONBON. Diunduh sebagai referensi, tidak dipanggil program yang berjalan |
+
+## Sumber TJBX
+
+Tiga puluh enam kelas hasil decompile tadinya rata di `TJBX/`. Pada 10 Desember malam berkas itu dikelompokkan menurut peran yang sudah ada di kode. Namespace tetap `TJBX`, jadi pemanggilan antar kelas tidak berubah dan frame yang dikirim ke panel sama.
+
+`csc.exe` tidak masuk ke subfolder. `run tjbx` karena itu meng-compile lima lokasi: `TJBX\*.cs`, `TJBX\Screen\*.cs`, `TJBX\Protocol\*.cs`, `TJBX\Commands\Led\*.cs`, dan `TJBX\Commands\Ofs\*.cs`, plus `Properties\AssemblyInfo.cs`.
+
+| Folder | Peran |
+|---|---|
+| `TJBX/` | `Program`, `Configuration`, `Log`, `Extensions`. `Program` membaca teks dari `BTPort`, mencocokkan `BTID`, lalu meminta layar menulis program |
+| `TJBX/Screen/` | Mengubah teks rute menjadi berkas gambar untuk satu panel |
+| `TJBX/Protocol/` | Bingkai byte, checksum, amplop pesan, serta kelas dasar permintaan dan jawaban |
+| `TJBX/Commands/Led/` | Perintah grup `162` (`0xA2`): ping, kunci program, nyala dan mati layar |
+| `TJBX/Commands/Ofs/` | Perintah grup `161` (`0xA1`): direktori, tulis berkas, hapus, dan kapasitas memori panel |
+
+### Screen
+
+`Screen` di sini adalah satu panel LED, sama dengan satu elemen `<Screen>` di `TJBX.txt`. Bukan jendela di laptop.
+
+| Berkas | Peran |
+|---|---|
+| `BxScreen.cs` | Satu panel: lebar, tinggi, jenis warna, kecepatan, ukuran font, `BTID`, dan port serial 57600 baud. `WriteProgram` mengirim berkas program ke panel itu |
+| `BxTextCaptionArea.cs` | Menggambar teks dengan font Tahoma ke bitmap selebar panel, memotongnya per halaman, lalu mengemas tiap halaman bersama mode tampil dan kecepatan |
+| `FontMetrics.cs` | Mengukur lebar teks supaya jumlah halaman geser bisa dihitung |
+| `BxUtility.cs` | Mengubah bitmap menjadi bit panel. `ColorType` 1 memakai `EncodeColorR`, 2 memakai `EncodeColorRG`, 3 memakai `EncodeColor565` |
+| `BxProgramFile.cs` | Mengemas area-area itu menjadi berkas program `P000` dan menempelkan CRC32 di akhir |
+
+Satu segmen warna membuat satu area selebar panel dengan mode tampil `4` (teks berjalan). Dua segmen membuat dua area berdampingan: kiri mode `1` (diam), sisa lebar mode `4`. Lebar area diam dibulatkan ke kelipatan 8.
+
+### Protocol dan perintah
+
+`Protocol/` menyimpan `FrameBuilder`, `ByteUtils`, `Checksum`, `BxMessage`, `BxMessageHeader`, serta `Request`, `Response`, `AbstractLedReq`, `AbstractLedResp`, `AbstractOfsReq`, dan `AbstractOfsResp`.
+
+`Commands/Led/` berisi `Ping`, `ReturnPingStatus`, `ProgramLock`, dan `SwitchOnOffScreen`. `Commands/Ofs/` berisi `FileInfo` plus `StartFileTransf`, `EndFileTransf`, `StartReadDir`, `ReadDirBlock`, `ReturnDirBlock`, `ReturnDirSize`, `StartWriteFile`, `WriteFileBlock`, `FileDelete`, `GetMemVolume`, dan `ReturnMemVolume`.
+
+### Alur teks sampai ke panel
+
+1. `Program` menerima pesan, misalnya `$100~Cibubur - Blok M%`, lalu memilih setiap `BxScreen` yang `BTID`-nya sama.
+2. `BxTextCaptionArea` menggambar teks itu. `BxProgramFile.GenerateBxProgramFile` mengemasnya menjadi `P000`.
+3. `BxScreen.WriteProgram` membuka port, lalu memanggil perintah OFS: `StartFileTransf`, baca direktori, `GetMemVolume`, tulis berkas per blok 1024 byte, dan `EndFileTransf`.
+4. Konsol menulis `Screen N: write program success.` bila panel menjawab, atau `write program failed.` bila salah satu langkah tidak dijawab.
 
 ## Kebutuhan
 

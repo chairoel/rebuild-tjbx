@@ -133,7 +133,8 @@ Teks ke panel memakai frame OFS dari source TJBX 2017. API `bxDual_*` di SDK itu
 | Kanal pengirim diseragamkan | `$000`, `$100`, dan `$200` memakai bentuk yang sama. Teks statis opsional di semua kanal, termasuk `$000`. Default statis mati: satu segmen warna berarti seluruh teks bergerak |
 | Log konsol berwarna | Cyan langkah, hijau sukses, merah gagal, kuning teks masuk, abu-abu hex |
 | README dan MENJALANKAN diperbarui | Mapping BTID, statis opsional, dan warna log tercatat |
-| Struktur folder | Sembilan tool pindah ke `tools/`. Dokumentasi ONBON ke `docs/onbon/`. SDK ke `docs/sdk/`. Foto panel ke `docs/` (berkas `.jpeg` ada di `.gitignore`, jadi tidak lewat `git mv`) |
+| Struktur folder proyek | Sembilan tool pindah ke `tools/`. Dokumentasi ONBON ke `docs/onbon/`. SDK ke `docs/sdk/`. Foto panel ke `docs/` (berkas `.jpeg` ada di `.gitignore`, jadi tidak lewat `git mv`) |
+| Sumber `TJBX/` dikelompokkan | 36 berkas yang tadinya rata di `TJBX/` pindah ke `Screen/`, `Protocol/`, `Commands/Led/`, dan `Commands/Ofs/`. Empat berkas akar tetap: `Program`, `Configuration`, `Log`, `Extensions`. Namespace tetap `TJBX`, jadi frame ke panel tidak berubah. `run.cmd` meng-compile kelima lokasi karena `csc.exe` tidak masuk subfolder. `run tjbx` berhasil; tiga peringatan compiler sama seperti sebelum pemindahan. Penjelasan tiap folder dan alur teks ada di README, bagian Sumber TJBX |
 | Presentasi `presentasi.html` | 17 slide. Diagram ASCII arsitektur berantakan, diganti kotak HTML. Isi slide diubah rata atas supaya tidak tertutup bar navigasi. Tiga tangkapan ditambahkan: foto panel, konsol berwarna, jendela TestSender |
 | Uji ulang 10 Desember malam | TestSender kirim 63 byte. Screen 3 `write program success`. Screen 2 dan 4 (serta screen 1 pada percobaan `$200`) `write program failed` karena panel fisik hanya address 3 |
 
