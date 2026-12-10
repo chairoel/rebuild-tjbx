@@ -190,9 +190,11 @@ Protokol BX-5K/6K (`protokol-bx5k-6k.html`) berisi:
 
 Kode TJBX memakai header **22 byte** (protokol BX-5 OFS versi 5), sedangkan dokumentasi online yang tersedia adalah untuk BX-5K/6K yang memakai header **14 byte** (protokol versi 2). Ini adalah dua protokol berbeda.
 
-Untuk mendapatkan dokumentasi protokol BX-5 OFS (yang dipakai TJBX), perlu:
-1. Download **BX-5 series SDK** (212 MB) dari https://www.onbonbx.com/download/SDK/BX5
-2. Di dalam SDK biasanya ada dokumen protokol dan contoh kode
+BX-5 series SDK (212 MB, V20241105) sudah diunduh. Contoh C#-nya ada di `docs/sdk/`. Program yang berjalan (`TJBX.Rebuild.exe`, `TestSender`, tool di `tools/`) tidak memanggil `bx_sdk_dual.dll`. Frame ke panel memakai source TJBX 2017. Catatan lengkap ada di [RIWAYAT.md](../../RIWAYAT.md).
+
+Tautan unduhan aslinya:
+1. **BX-5 series SDK** (212 MB) dari https://www.onbonbx.com/download/SDK/BX5
+2. Di dalam SDK ada dokumen protokol dan contoh kode
 
 ### Komunikasi serial
 

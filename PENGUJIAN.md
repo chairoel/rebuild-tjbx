@@ -1,5 +1,7 @@
 # Progress pengujian TJBX
 
+Berkas ini berhenti pada 10 Desember 2026 pukul 17:40, saat panel masih diam. Penyebabnya kemudian ketemu (empat bug format frame), dan teks berhasil tampil. Urutan lengkap, termasuk langkah yang gagal dan SDK yang tidak dipakai, ada di [RIWAYAT.md](RIWAYAT.md).
+
 Daftar centang uji di laptop ini. Langkah aslinya ada di [MENJALANKAN.md](MENJALANKAN.md). Catatan perbandingan dengan image OBU dan paket resmi ada di [RINGKASAN.md](RINGKASAN.md). Laporan diagnostik serial ada di [DIAGNOSTIK.md](DIAGNOSTIK.md).
 
 Pembaruan terakhir: 10 Desember 2026, 17:40.
@@ -146,7 +148,7 @@ Belum diuji. Tutup `TJBX.Rebuild.exe` dulu.
 ### Langkah selanjutnya
 1. **FT\_PROG** — cek konfigurasi EEPROM adapter FTDI, pastikan TXDEN ada di CBUS
 2. **LedshowTW** — pasang software resmi, sambung panel lewat USB, verifikasi panel berfungsi dan lihat konfigurasi
-3. **Download BX-5 SDK** — dokumentasi protokol OFS lengkap
+3. **BX-5 SDK** — sudah diunduh ke `docs/sdk/`, tidak dipanggil program yang berjalan. Lihat [RIWAYAT.md](RIWAYAT.md)
 
 ## Cara memperbarui
 

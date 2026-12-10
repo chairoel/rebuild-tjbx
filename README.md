@@ -14,11 +14,12 @@ Aplikasi 2017 membaca teks berjalan dari `BTPort` pada 2400 baud, lalu mengirim 
 | `TestSender/` | Jendela pengirim teks, pengganti bagian serial aplikasi bus |
 | `run.cmd` | Perintah pendek untuk menjalankan dan meng-compile |
 | `MENJALANKAN.md` | Langkah menjalankan pengirim dan pengontrol |
+| `RIWAYAT.md` | Seluruh langkah 9–10 Desember, yang berhasil dan yang gagal |
 | `DIAGNOSTIK.md` | Riwayat diagnostik RS-485 dan root cause |
 | `RINGKASAN.md` | Hasil pemeriksaan exe asli, konfigurasi, dan port |
 | `tools/` | Tool diagnostik RS-485 (CorrectProbe, ToggleProbe, dll.) |
 | `docs/onbon/` | Dokumentasi resmi ONBON (protokol, SDK, manual) |
-| `docs/sdk/` | Referensi C# dari BX-5 SDK resmi ONBON |
+| `docs/sdk/` | Demo C# BX-5 SDK ONBON. Diunduh sebagai referensi, tidak dipanggil program yang berjalan |
 
 ## Kebutuhan
 
