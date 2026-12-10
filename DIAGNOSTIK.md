@@ -1,20 +1,22 @@
-# Diagnostik serial TJBX — 9 Desember 2026
+# Diagnostik serial TJBX — 9–10 Desember 2026
 
-Laporan investigasi kegagalan komunikasi antara `TJBX.Rebuild.exe` dan panel LED ONBON BX-5U1 lewat `COM3`.
+Laporan investigasi kegagalan komunikasi antara `TJBX.Rebuild.exe` dan panel LED ONBON BX-5U1 lewat adapter USB-RS485.
 
-## Kesimpulan
+## Kesimpulan (update 10 Des)
 
-Panel tidak menjawab perintah dari adapter USB-RS485. **0 byte** masuk di `COM3` pada semua konfigurasi yang dicoba. Dugaan utama: **tidak ada jalur ground bersama** antara adapter dan panel di setup meja kerja.
+Panel tidak menjawab perintah dari adapter USB-RS485. **0 byte** masuk di semua konfigurasi yang dicoba, termasuk setelah penambahan kabel GND (10 Des) dan penggantian adapter (CH340 `COM4`). Replay frame asli dari capture sistem bus yang bekerja juga diam.
 
-Langkah yang perlu dilakukan: sambungkan kabel GND antara adapter USB-RS485 dan panel (pin 5 DB9). Di bus Transjakarta, jalur ini tersedia lewat chassis kendaraan. Di meja kerja, jalur itu tidak ada secara alami.
+Dugaan utama berpindah dari ground ke **adapter**: kedua adapter USB-RS485 kemungkinan tidak mengaktifkan receiver (SP485EE RE̅ tidak di-drive LOW). Langkah selanjutnya: cek EEPROM FT232R dengan FT\_PROG, dan verifikasi panel lewat USB menggunakan LedshowTW.
 
 ## Setup
 
 | Komponen | Detail |
 |---|---|
 | Panel | ONBON BX-5U1 (dual color, merah-hijau) |
-| Adapter | USB-to-RS485, chip FTDI FT232R (VID\_0403, PID\_6001), muncul sebagai `COM3` |
-| Koneksi | DB9 panel pin 7 (RS485 A/+), pin 8 (RS485 B/−), 2 kabel tanpa GND |
+| Adapter 1 | USB-to-RS485, chip FTDI FT232R + SP485EE (VID\_0403, PID\_6001), `COM3` |
+| Adapter 2 | USB-to-RS485, chip CH340 + SP485EE, `COM4` (ditambah 10 Des) |
+| Koneksi | DB9 panel pin 7 (RS485 A/+), pin 8 (RS485 B/−), pin 5 (GND, ditambah 10 Des) |
+| IC RS-485 panel | SP485EE — konfirmasi board punya RS-485 (varian BX-5U1 U+S) |
 | Software | `TJBX.Rebuild.exe` (compile dari sumber decompile, .NET Framework 3.5) |
 | Laptop | Windows 11 Pro 64-bit |
 
@@ -218,3 +220,74 @@ Sumber: `Probe.cs`, `LedTest.cs`, `DeepProbe.cs`, `TimingProbe.cs` di root proye
 ```
 %WINDIR%\Microsoft.NET\Framework\v3.5\csc.exe /nologo /out:build\controller\NamaFile.exe NamaFile.cs
 ```
+
+## Update 10 Desember 2026
+
+### 7. GND tersambung — masih diam
+
+Kabel GND ditambahkan antara adapter dan panel (pin 5 DB9). Probe diulang dengan adapter FTDI (`COM3`). Hasil: **masih 0 byte di semua konfigurasi**. Dugaan ground bersama disingkirkan.
+
+### 8. IC panel: SP485EE
+
+PCB panel diperiksa. IC transceiver RS-485 pada board adalah **SP485EE** (MaxLinear). Ini mengkonfirmasi board adalah varian **BX-5U1(U+S)** yang memang punya RS-485, bukan BX-5U1 standar (USB-only). Koneksi pin A (6), B (7), dan GND (5) pada SP485EE sudah benar ke DB9.
+
+### 9. Adapter kedua: CH340 (`COM4`)
+
+Adapter USB-RS485 diganti dengan model berbeda (chip CH340 + SP485EE, `COM4`). Probe diulang. Hasil: **sama, 0 byte masuk**. Dua adapter berbeda memberikan hasil identik.
+
+### 10. Loopback test
+
+Tes loopback: kabel dari panel dilepas, A dan B adapter dipendekkan langsung. Dikirim 5 byte di 4 konfigurasi DTR/RTS, dengan dan tanpa toggle RTS setelah kirim.
+
+Hasil: **semua diam** di kedua adapter.
+
+Namun kemudian diketahui bahwa loopback **seharusnya gagal** pada adapter RS-485 half-duplex auto-direction: saat data dikirim, receiver sengaja dimatikan (DE=HIGH, RE̅=HIGH) untuk mencegah echo. Setelah kirim selesai, receiver baru aktif, tapi data echo sudah lewat. Jadi loopback diam **bukan bukti** receiver rusak.
+
+### 11. Sample capture dari sistem bus
+
+File `sample-new-armada-hex-baudrate-57600.txt` dari tangkapan pengirim sebelumnya dianalisis. Berisi 4223 byte, 23+ frame di bus RS-485 pada 57600 baud.
+
+Capture membuktikan:
+- Panel **menjawab** StartFileTransf, GetMemVolume, ReadDir, dan WriteFile
+- Screen 1, 2, dan 4 aktif dalam capture
+- Protokol sesuai TJBX: DeviceType `52 05`, ProtocolVer 5, CmdGroup `A1`/`A2`
+- Response preamble 9×A5 (panel mengirim 1 A5 ekstra dibanding TJBX)
+- Body response contoh: `00 A0 00 02 00 00 00 00 00`
+
+### 12. Replay frame asli
+
+Frame StartFileTransf **byte-per-byte identik** dari capture dikirim ke panel di meja kerja lewat `COM3`. Dicoba 4 alamat screen (01 00, 02 00, 03 00, 04 00).
+
+```
+Screen 1 (01 00): TX 42 byte... RX: diam (3 detik timeout).
+Screen 2 (02 00): TX 42 byte... RX: diam (3 detik timeout).
+Screen 3 (03 00): TX 42 byte... RX: diam (3 detik timeout).
+Screen 4 (04 00): TX 42 byte... RX: diam (3 detik timeout).
+```
+
+Semua diam. Frame yang persis berhasil di bus asli, tapi tidak dijawab panel di meja kerja.
+
+### Analisis update
+
+**Yang sudah disingkirkan** (selain yang di atas):
+- Ground tidak tersambung — sudah tersambung 10 Des
+- Adapter tertentu rusak — dua adapter berbeda, hasil sama
+- Frame/protokol salah — frame asli dari capture yang bekerja juga diam
+- Koneksi pin RS-485 salah — dikonfirmasi lewat IC SP485EE di panel
+
+**Kemungkinan tersisa**:
+1. Kedua adapter tidak bisa receive — EEPROM/hardware wiring DE/RE̅ salah, perlu FT\_PROG
+2. Panel perlu konfigurasi via USB sebelum RS-485 aktif
+3. Panel rusak di bagian RS-485
+
+## Tool diagnostik (update)
+
+| File | Fungsi |
+|---|---|
+| `Probe.exe` | Ping RS485 ke beberapa alamat dan baud rate |
+| `LedTest.exe` | Kirim 5 paket dengan jeda 3 detik untuk pengamatan LED |
+| `DeepProbe.exe` | 8 konfigurasi port berbeda + pasif 10 detik |
+| `TimingProbe.exe` | Variasi timing direction switch RS485 |
+| `LoopbackTest.exe` | Tes loopback adapter: pendekkan A↔B, kirim dan baca |
+| `ParseCapture.exe` | Parse file hex capture menjadi frame-frame protokol |
+| `ReplayCapture.exe` | Kirim frame StartFileTransf asli dari capture ke panel |
