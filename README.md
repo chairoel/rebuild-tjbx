@@ -14,7 +14,11 @@ Aplikasi 2017 membaca teks berjalan dari `BTPort` pada 2400 baud, lalu mengirim 
 | `TestSender/` | Jendela pengirim teks, pengganti bagian serial aplikasi bus |
 | `run.cmd` | Perintah pendek untuk menjalankan dan meng-compile |
 | `MENJALANKAN.md` | Langkah menjalankan pengirim dan pengontrol |
+| `DIAGNOSTIK.md` | Riwayat diagnostik RS-485 dan root cause |
 | `RINGKASAN.md` | Hasil pemeriksaan exe asli, konfigurasi, dan port |
+| `CorrectProbe.cs` | Tool diagnostik ping dengan frame format yang benar |
+| `ToggleProbe.cs` | Tool diagnostik test RTS_CONTROL_TOGGLE |
+| `sdk-reference/` | Referensi C# dari BX-5 SDK resmi ONBON |
 
 ## Kebutuhan
 
@@ -58,7 +62,10 @@ Pada teks dua bagian, potongan pertama tampil diam dan potongan kedua berjalan. 
 | Pengaturan | Nilai di `TJBX.local.txt` | Peran |
 |---|---|---|
 | `BTPort` | `TCP:5000` | Pengontrol menunggu teks di `127.0.0.1:5000` |
-| `RTPort` | `COM3` | Kabel USB ke layar, 57600 baud |
+| `RTPort` | `COM3` | Kabel USB ke layar BX-5U1, 57600 baud |
+| `DeviceType` | `VQI=` (0x0255) | BX-5U1, ID 597 |
+| Resolusi | 64×16 | Panel uji single-color |
+| Screen 3 | `$000`, address 3 | Panel BX-5U1 yang terpasang |
 
 `run tjbx` menyalin berkas itu menjadi `build\controller\TJBX.txt`. `TJBX.txt` di root tetap konfigurasi paket resmi: `BTPort` `VSP1` dan `RTPort` `COM5`.
 

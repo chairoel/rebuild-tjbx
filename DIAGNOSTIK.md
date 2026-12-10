@@ -4,9 +4,22 @@ Laporan investigasi kegagalan komunikasi antara `TJBX.Rebuild.exe` dan panel LED
 
 ## Kesimpulan (update 10 Des)
 
-Panel tidak menjawab perintah dari adapter USB-RS485. **0 byte** masuk di semua konfigurasi yang dicoba, termasuk setelah penambahan kabel GND (10 Des) dan penggantian adapter (CH340 `COM4`). Replay frame asli dari capture sistem bus yang bekerja juga diam.
+## ✅ SOLVED — 10 Des 2026
 
-Dugaan utama berpindah dari ground ke **adapter**: kedua adapter USB-RS485 kemungkinan tidak mengaktifkan receiver (SP485EE RE̅ tidak di-drive LOW). Langkah selanjutnya: cek EEPROM FT232R dengan FT\_PROG, dan verifikasi panel lewat USB menggunakan LedshowTW.
+**Root cause**: Frame OFS yang salah di semua tool probe diagnostik. **Bukan hardware, bukan adapter RS-485, bukan RTS direction control.**
+
+4 bug frame format ditemukan dan diperbaiki:
+
+| Bug | Nilai Salah (Probe) | Nilai Benar (TJBX) |
+|-----|---------------------|---------------------|
+| CRC16 initial | `0xFFFF` (Modbus) | `0` (CRC-16/ARC) |
+| Body Ping | 2 byte `{A2,00}` | 5 byte `{01,A2,00,00,00}` |
+| SrcAddr | `{00,80}` | `{00,00}` |
+| DeviceType | `{52,05}` | `{55,02}` (=597=BX-5U1) |
+
+Juga ditemukan konfigurasi `TJBX.txt` production tidak sesuai panel test (COM5→COM3, DeviceType, dimensi).
+
+**Hasil akhir**: `TJBX.Rebuild.exe` berhasil mengirim teks "Test Transjakarta" ke panel LED BX-5U1 via COM3 RS-485 menggunakan `.NET SerialPort` standar.
 
 ## Setup
 
@@ -280,6 +293,162 @@ Semua diam. Frame yang persis berhasil di bus asli, tapi tidak dijawab panel di 
 2. Panel perlu konfigurasi via USB sebelum RS-485 aktif
 3. Panel rusak di bagian RS-485
 
+### 13. Verifikasi panel via USB — LedshowTW 2017 (10 Des, 18:27)
+
+LedshowTW 2017 V23.08.16.00 diinstall dan panel disambung lewat USB. **Parameters Read-back berhasil!**
+
+| Parameter | Nilai |
+|---|---|
+| Screen Name | LED00003 |
+| **ID** | **3** |
+| Controller Series | BX-5 Series |
+| Controller Type | **BX-5U1** |
+| Sub Type | Common |
+| Communication Mode | Serial communication |
+| Screen width | **64** |
+| Screen height | **16** |
+| Screen Color | Single color |
+| Color channel | I (R+G) |
+| Data Polarity | Negative |
+| OE Polarity | High |
+| Serial ports | COM3 |
+| Baudrate | **57600** |
+
+**Kesimpulan dari verifikasi USB:**
+1. ✅ **Panel hidup dan berfungsi** — terbukti via USB read-back
+2. ✅ **Panel ID = 3** (alamat `03-00`) — bukan 1 seperti default
+3. ✅ **Baud rate 57600** — sesuai dengan yang dicoba di probe
+4. ✅ **Screen 64×16** — konfigurasi layar kecil
+5. ❌ **RS-485 problem dikonfirmasi di sisi adapter** — panel bisa merespon, tapi kedua adapter USB-RS485 tidak bisa menerima data
+
+### Analisis update (10 Des, 18:27)
+
+Panel dikonfirmasi berfungsi. Masalah RS-485 ada di **adapter**, bukan panel:
+- Panel menjawab lewat USB → hardware panel OK
+- Panel dikonfigurasi untuk serial COM3 @ 57600 → sesuai dengan probe
+- Panel ID = 3 → alamat `03-00` sudah dicoba di probe dan broadcast, tetap diam
+- Kesimpulan: kedua adapter USB-RS485 (FTDI dan CH340) tidak bisa receive
+
+### 14. Kirim teks berhasil dari LedshowTW (10 Des, 18:33)
+
+Teks **"Test Transjakarta"** dikirim dari LedshowTW ke panel via **COM3 serial** dan **berhasil**. Status: "Send LED00003 of the program data successfully!" — panel menampilkan teks berjalan.
+
+**Ini membuktikan COM3 (FTDI adapter) BISA berkomunikasi dua arah dengan panel.** Masalah ada di kode kita, bukan hardware.
+
+### 15. Analisis LedshowTW vs TJBX (10 Des, 18:39)
+
+#### Konfigurasi serial yang ditemukan dari file config LedshowTW
+
+Dari `SysSetup.ini` [Com]:
+```
+Data bits:    8 (nComDataBits=3)
+Stop bits:    1 (nComStopBits=0)
+Parity:       None (nComParity=0)
+Input buffer: 40960 bytes
+Output buffer: 40960 bytes
+Packet size:  1024 bytes
+Send unit:    128 bytes
+Read timeout: 5000 ms
+```
+
+Dari `screenlist.json`:
+```
+Com_address:       3 (panel ID)
+Com_baudrate:      57600
+Com_port:          3 (COM3)
+Screen_ProtocolVer: 5
+Screen_Width:      64
+Screen_Height:     16
+Screen_control:    597 (BX-5U1 internal ID)
+Screen_Memory:     2048 KB
+```
+
+#### Win32 API yang dipakai LedshowTW
+
+LedshowTW (Delphi, 32-bit) menggunakan **TComPort** (CPortLib) dan Win32 COM API langsung:
+- `CreateFile` → buka COM3
+- `SetCommState` → set DCB (baud, parity, **flow control termasuk DTR/RTS**)
+- `SetupComm` → set buffer sizes (40960 input, 40960 output)
+- `SetCommTimeouts` → set timeouts
+- `PurgeComm` → clear buffers
+- `ClearCommError` → clear error state
+- `SetCommMask` / `WaitCommEvent` → event-driven receive
+- `GetOverlappedResult` → async I/O
+
+**TIDAK menggunakan FTDI D2XX** — konfirmasi pakai COM port standar.
+
+#### Root cause yang sangat mungkin: `RTS_CONTROL_TOGGLE`
+
+Win32 `DCB.fRtsControl` bisa di-set ke `RTS_CONTROL_TOGGLE` (3), yang memberikan **kontrol arah RS-485 otomatis di level driver**:
+1. Driver set RTS HIGH saat ada data di transmit buffer
+2. Driver set RTS LOW **setelah byte terakhir selesai dikirim fisik** (bukan saat di-queue)
+3. Timing sangat presisi karena dihandle oleh driver/UART, bukan aplikasi
+
+**.NET `System.IO.Ports.SerialPort` TIDAK mendukung `RTS_CONTROL_TOGGLE`**. Hanya mendukung:
+- `Handshake.None`
+- `Handshake.RequestToSend` (CTS/RTS flow control)
+- `RtsEnable` = true/false (manual HIGH/LOW)
+
+Probe tools kita memakai manual RTS toggle:
+1. Set RTS HIGH → kirim data → tunggu → set RTS LOW
+2. Masalah: `SerialPort.Write()` return saat data di-**queue**, bukan saat **terkirim fisik**
+3. Jika RTS turun sebelum byte terakhir terkirim → data corrupt → panel tidak jawab
+
+**Solusi: gunakan P/Invoke ke `SetCommState` dengan `fRtsControl = RTS_CONTROL_TOGGLE`**
+
+## 16. CorrectProbe — Komunikasi BERHASIL! (10 Des 19:05)
+
+Setelah mempelajari kode decompiled TJBX secara detail, ditemukan 4 bug di frame format:
+
+1. **CRC16**: Probe sebelumnya pakai initial `0xFFFF` (CRC-16/MODBUS). TJBX pakai initial `0` (CRC-16/ARC). Tabel lookup sama tapi hasil berbeda → panel menolak frame.
+2. **Body Ping**: Hanya kirim `{CmdGroup, Cmd}` (2 byte). Seharusnya `{RtnReq, CmdGroup, Cmd, DataLen(2 byte)}` = 5 byte.
+3. **SrcAddr**: Pakai `{0x00, 0x80}` (dari LedshowTW). TJBX default `{0x00, 0x00}`.
+4. **DeviceType**: Pakai `{0x52, 0x05}`. Seharusnya `{0x55, 0x02}` (dari base64 "VQI=" di TJBX.txt = 597 decimal = BX-5U1).
+
+Hasil `CorrectProbe.exe`:
+
+```
+Semua 5 konfigurasi RTS → addr=3: RESPONS 77 byte ✓
+                        → broadcast:  diam (normal, BX-5U1 mungkin tidak support)
+                        → addr=1:    diam (panel hanya di addr 3)
+Manual RTS toggle       → addr=3: RESPONS 77 byte ✓
+```
+
+**Respons panel (parsed):**
+- Firmware: "16110305" (November 2016)
+- Address: 3
+- Resolusi: 64×16
+- DeviceType: 0x0255 (BX-5U1)
+- Memory: data lengkap tersedia
+
+**Kesimpulan: masalah BUKAN hardware/adapter/RTS. Masalah ada di frame format yang salah di semua tool probe sebelumnya. Kode decompiled TJBX BENAR — panel bisa dikontrol.**
+
+## 17. TJBX.Rebuild.exe — Full Write Program BERHASIL! (10 Des 19:10)
+
+Setelah memperbaiki konfigurasi `TJBX.txt`:
+- `RTPort` → `COM3` (sebelumnya COM5)
+- `BTPort` → `TCP:5000` (agar bisa dikirim teks via TCP)
+- `DeviceType` → `VQI=` (0x55, 0x02 = BX-5U1, sebelumnya `UgU=` = 0x52, 0x05)
+- `Width` → 64, `Height` → 16, `ColorType` → 1
+
+**Flow yang berhasil untuk Screen 3 (address=3):**
+
+| Step | Command | TX | RX | Status |
+|------|---------|----|----|--------|
+| 1 | SFT (StartFileTransf) | 42b | 46b | ✅ OK |
+| 2 | RDB (StartReadDir) | 44b | 48b | ✅ OK, found existing file |
+| 3 | ReadDirBlock #1 | 44b | 64b | ✅ OK, 1 file "P000" (478 bytes) |
+| 4 | GMV (GetMemVolume) | 42b | 54b | ✅ OK, available 1.4MB |
+| 5 | SWF (StartWriteFile) | 56b | 46b | ✅ OK, writing P000 |
+| 6 | WFB (WriteFileBlock) | 529b | 46b | ✅ OK, 1 block of 478 bytes |
+| 7 | EFT (EndFileTransf) | 42b | 46b | ✅ OK |
+
+**Teks "Test Transjakarta" berhasil ditampilkan di panel LED!**
+
+Screen 1, 2, 4 gagal (timeout) karena panel fisik hanya ada di address 3 — ini normal.
+
+Catatan: `.NET SerialPort` bekerja tanpa masalah. Tidak perlu P/Invoke atau RTS_CONTROL_TOGGLE. Frame format yang benar sudah cukup.
+
 ## Tool diagnostik (update)
 
 | File | Fungsi |
@@ -291,3 +460,6 @@ Semua diam. Frame yang persis berhasil di bus asli, tapi tidak dijawab panel di 
 | `LoopbackTest.exe` | Tes loopback adapter: pendekkan A↔B, kirim dan baca |
 | `ParseCapture.exe` | Parse file hex capture menjadi frame-frame protokol |
 | `ReplayCapture.exe` | Kirim frame StartFileTransf asli dari capture ke panel |
+| `ToggleProbe.exe` | Test RTS_CONTROL_TOGGLE (masih pakai frame salah) |
+| `CorrectProbe.exe` | ✅ Frame format benar, panel merespons ping |
+| **`TJBX.Rebuild.exe`** | **✅ Full write program berhasil!** |

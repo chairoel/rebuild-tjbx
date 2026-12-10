@@ -29,7 +29,9 @@ Get-PnpDevice -Class Ports | Select-Object Status, FriendlyName
 
 ## 1. Teks sampai ke layar
 
-`TJBX.local.txt` sudah mengarah ke sambungan langsung dan ke `COM3`. `TJBX.txt` resmi, dengan `VSP1` dan `COM5`, tidak diubah. `run tjbx` memakai berkas lokal bila ada.
+`TJBX.local.txt` sudah mengarah ke sambungan langsung dan ke `COM3`, dengan DeviceType `VQI=` (BX-5U1, 597) dan resolusi 64×16 untuk panel uji. `TJBX.txt` resmi, dengan `VSP1` dan `COM5`, tidak diubah. `run tjbx` memakai berkas lokal bila ada.
+
+> **Dikonfirmasi 10 Des 2026**: teks "Test Transjakarta" berhasil dikirim ke panel BX-5U1 (address 3) di COM3 lewat `TJBX.Rebuild.exe`. Screen 3 (`$000`) menerima dan menampilkan teks. Lihat [DIAGNOSTIK.md](DIAGNOSTIK.md) untuk riwayat lengkap.
 
 1. Tutup jendela pengirim jika masih terbuka.
 2. Compile dan jalankan pengontrol:
@@ -43,7 +45,7 @@ Konsol harus menampilkan `TJBX 20170429.` lalu `Menunggu teks di 127.0.0.1:5000.
 
 3. Di jendela lain, jalankan `run`. Sambungan biarkan **Langsung ke TJBX**. Tekan **Sambungkan**, lalu **Kirim**.
 
-Konsol pengontrol menulis `Pengirim tersambung.` dan, untuk tiap kanal yang cocok, `Screen N: write program success.` Layar 1 menerima `$000`. Layar 2, 3, dan 4 menerima `$200`. `write program failed` berarti `COM3` terbuka, tetapi perangkat di ujung kabel tidak menjawab.
+Konsol pengontrol menulis `Pengirim tersambung.` dan, untuk tiap kanal yang cocok, `Screen N: write program success.` Di konfigurasi lokal, screen 3 (address 3, panel BX-5U1 uji) menerima `$000`. Screen lain punya BTID berbeda. `write program failed` berarti `COM3` terbuka, tetapi perangkat di ujung kabel tidak menjawab — itu normal untuk screen yang tidak terpasang panel fisik.
 
 4. Ketik `q` lalu Enter di konsol pengontrol untuk keluar.
 
