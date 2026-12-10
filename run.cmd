@@ -7,12 +7,15 @@ if /I "%~1"=="sender" goto sender
 if /I "%~1"=="start" goto sender
 if /I "%~1"=="build" goto build
 if /I "%~1"=="tjbx" goto tjbx
+if /I "%~1"=="ports" goto ports
+if /I "%~1"=="port" goto ports
 
 echo Perintah:
 echo   run              jalankan pengirim serial
 echo   run sender       sama dengan run
 echo   run build        compile pengirim serial
 echo   run tjbx         compile TJBX.Rebuild.exe ke build\controller
+echo   run ports        daftar port serial yang terlihat, dan statusnya
 exit /b 1
 
 :sender
@@ -21,6 +24,10 @@ exit /b %ERRORLEVEL%
 
 :build
 dotnet build TestSender -c Release
+exit /b %ERRORLEVEL%
+
+:ports
+powershell -NoProfile -Command "Get-PnpDevice -Class Ports | Select-Object Status, FriendlyName | Format-Table -AutoSize"
 exit /b %ERRORLEVEL%
 
 :tjbx

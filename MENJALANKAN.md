@@ -21,9 +21,11 @@ Di OBU, `VSP0`/`VSP1` hanya menghubungkan aplikasi bus dan TJBX di mini PC yang 
 
 Cek port yang terlihat:
 
-```powershell
-Get-PnpDevice -Class Ports | Select-Object Status, FriendlyName
+```text
+run ports
 ```
+
+Perintah itu menjalankan `Get-PnpDevice -Class Ports` dan menampilkan `Status` serta `FriendlyName`. `run port` sama.
 
 `Status` harus `OK`. Pada pemeriksaan laptop ini, port yang ada adalah **USB Serial Port (COM3)**. `VSP1` dan `COM5` tidak ada.
 

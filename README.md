@@ -77,6 +77,7 @@ Jalankan dari folder proyek ini.
 | `run` | Membuka jendela pengirim |
 | `run build` | Meng-compile jendela pengirim |
 | `run tjbx` | Meng-compile `build\controller\TJBX.Rebuild.exe`, lalu menyalin `TJBX.local.txt` ke `build\controller\TJBX.txt`. Kalau berkas lokal tidak ada, yang disalin adalah `TJBX.txt` |
+| `run ports` | Menampilkan port serial yang terlihat dan statusnya. `run port` sama |
 
 Tutup jendela pengirim sebelum `run build`. File exe yang masih terbuka mengunci hasil compile.
 
