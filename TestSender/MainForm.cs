@@ -13,17 +13,25 @@ internal sealed class MainForm : Form
     private readonly Button _openButton = new() { Text = "Buka port", AutoSize = true };
     private readonly Label _statusLabel = new() { AutoSize = true, Text = "Port tertutup", Padding = new Padding(8, 6, 0, 0) };
 
+    // $000 — dalam bus (screen 2)
     private readonly CheckBox _indoorEnabled = new() { Text = "Kirim", Checked = true, AutoSize = true };
+    private readonly CheckBox _indoorStaticEnabled = new() { Text = "Statis", Checked = false, AutoSize = true };
+    private readonly ComboBox _indoorStaticColor = ColorCombo();
+    private readonly TextBox _indoorStaticText = new() { Text = "" };
     private readonly ComboBox _indoorColor = ColorCombo();
     private readonly TextBox _indoorText = new() { Text = "Menuju Blok M" };
 
+    // $100 — samping (screen 3 & 4)
     private readonly CheckBox _sideEnabled = new() { Text = "Kirim", Checked = true, AutoSize = true };
+    private readonly CheckBox _sideStaticEnabled = new() { Text = "Statis", Checked = false, AutoSize = true };
     private readonly ComboBox _sideStaticColor = ColorCombo();
     private readonly TextBox _sideStaticText = new() { Text = "1K|" };
     private readonly ComboBox _sideDynamicColor = ColorCombo();
     private readonly TextBox _sideDynamicText = new() { Text = "Cibubur - Blok M" };
 
+    // $200 — depan (screen 1)
     private readonly CheckBox _frontEnabled = new() { Text = "Kirim", Checked = true, AutoSize = true };
+    private readonly CheckBox _frontStaticEnabled = new() { Text = "Statis", Checked = false, AutoSize = true };
     private readonly ComboBox _frontStaticColor = ColorCombo();
     private readonly TextBox _frontStaticText = new() { Text = "1K|" };
     private readonly ComboBox _frontDynamicColor = ColorCombo();
@@ -39,8 +47,8 @@ internal sealed class MainForm : Form
     public MainForm()
     {
         Text = "Pengirim Serial TJBX";
-        ClientSize = new Size(760, 680);
-        MinimumSize = new Size(680, 620);
+        ClientSize = new Size(760, 720);
+        MinimumSize = new Size(680, 640);
         StartPosition = FormStartPosition.CenterScreen;
         Font = new Font("Segoe UI", 9f);
 
@@ -103,52 +111,52 @@ internal sealed class MainForm : Form
         panel.RowStyles.Add(new RowStyle(SizeType.AutoSize));
         panel.RowStyles.Add(new RowStyle(SizeType.AutoSize));
         panel.RowStyles.Add(new RowStyle(SizeType.AutoSize));
-        panel.Controls.Add(BuildSingleChannel("$000  dalam bus", "Layar yang BTID-nya $000. Aplikasi bus mengirim teks halte ke kanal ini.", _indoorEnabled, _indoorColor, _indoorText), 0, 0);
-        panel.Controls.Add(BuildDualChannel("$100  samping", "Layar yang BTID-nya $100. Aplikasi bus mengirim kode rute statis lalu teks bergerak.", _sideEnabled, _sideStaticColor, _sideStaticText, _sideDynamicColor, _sideDynamicText), 0, 1);
-        panel.Controls.Add(BuildDualChannel("$200  depan", "Layar yang BTID-nya $200. TJBX.txt paket resmi menaruh layar 2, 3, dan 4 di kanal ini.", _frontEnabled, _frontStaticColor, _frontStaticText, _frontDynamicColor, _frontDynamicText), 0, 2);
+        panel.Controls.Add(BuildChannel("$000  dalam bus (screen 2)", "BTID $000. Teks halte atau informasi penumpang.", _indoorEnabled, _indoorStaticEnabled, _indoorStaticColor, _indoorStaticText, _indoorColor, _indoorText), 0, 0);
+        panel.Controls.Add(BuildChannel("$100  samping (screen 3 & 4)", "BTID $100. Dua panel samping menerima kanal ini.", _sideEnabled, _sideStaticEnabled, _sideStaticColor, _sideStaticText, _sideDynamicColor, _sideDynamicText), 0, 1);
+        panel.Controls.Add(BuildChannel("$200  depan (screen 1)", "BTID $200. Panel depan 128\u00d732.", _frontEnabled, _frontStaticEnabled, _frontStaticColor, _frontStaticText, _frontDynamicColor, _frontDynamicText), 0, 2);
         return panel;
     }
 
-    private static Control BuildSingleChannel(string title, string hint, CheckBox enabled, ComboBox color, TextBox text)
+    private static Control BuildChannel(string title, string hint, CheckBox enabled, CheckBox staticEnabled, ComboBox staticColor, TextBox staticText, ComboBox dynamicColor, TextBox dynamicText)
     {
         var group = new GroupBox { Text = title, Dock = DockStyle.Fill, AutoSize = true, Padding = new Padding(10) };
-        var layout = new TableLayoutPanel { Dock = DockStyle.Fill, AutoSize = true, ColumnCount = 4 };
+        var layout = new TableLayoutPanel { Dock = DockStyle.Fill, AutoSize = true, ColumnCount = 5 };
         layout.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
         layout.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
         layout.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 110));
+        layout.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 110));
         layout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
-        text.Dock = DockStyle.Fill;
-        layout.Controls.Add(enabled, 0, 0);
-        layout.Controls.Add(new Label { Text = "Warna", AutoSize = true, Padding = new Padding(8, 6, 0, 0) }, 1, 0);
-        layout.Controls.Add(color, 2, 0);
-        layout.Controls.Add(text, 3, 0);
-        var hintLabel = new Label { Text = hint, AutoSize = true, MaximumSize = new Size(680, 0), Padding = new Padding(0, 6, 0, 0) };
-        layout.Controls.Add(hintLabel, 0, 1);
-        layout.SetColumnSpan(hintLabel, 4);
-        group.Controls.Add(layout);
-        return group;
-    }
 
-    private static Control BuildDualChannel(string title, string hint, CheckBox enabled, ComboBox staticColor, TextBox staticText, ComboBox dynamicColor, TextBox dynamicText)
-    {
-        var group = new GroupBox { Text = title, Dock = DockStyle.Fill, AutoSize = true, Padding = new Padding(10) };
-        var layout = new TableLayoutPanel { Dock = DockStyle.Fill, AutoSize = true, ColumnCount = 4 };
-        layout.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
-        layout.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
-        layout.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 110));
-        layout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
         staticText.Dock = DockStyle.Fill;
         dynamicText.Dock = DockStyle.Fill;
+
+        // Row 0: static (optional)
         layout.Controls.Add(enabled, 0, 0);
-        layout.Controls.Add(new Label { Text = "Statis", AutoSize = true, Padding = new Padding(8, 6, 0, 0) }, 1, 0);
+        layout.Controls.Add(staticEnabled, 1, 0);
         layout.Controls.Add(staticColor, 2, 0);
         layout.Controls.Add(staticText, 3, 0);
+        layout.SetColumnSpan(staticText, 2);
+
+        // Row 1: dynamic (main text)
         layout.Controls.Add(new Label { Text = "Bergerak", AutoSize = true, Padding = new Padding(0, 6, 0, 0) }, 1, 1);
         layout.Controls.Add(dynamicColor, 2, 1);
         layout.Controls.Add(dynamicText, 3, 1);
-        var hintLabel = new Label { Text = hint, AutoSize = true, MaximumSize = new Size(680, 0), Padding = new Padding(0, 6, 0, 0) };
+        layout.SetColumnSpan(dynamicText, 2);
+
+        // Row 2: hint
+        var hintLabel = new Label { Text = hint, AutoSize = true, MaximumSize = new Size(680, 0), Padding = new Padding(0, 4, 0, 0) };
         layout.Controls.Add(hintLabel, 0, 2);
-        layout.SetColumnSpan(hintLabel, 4);
+        layout.SetColumnSpan(hintLabel, 5);
+
+        // Toggle static fields enabled state
+        staticEnabled.CheckedChanged += (_, _) =>
+        {
+            staticColor.Enabled = staticEnabled.Checked;
+            staticText.Enabled = staticEnabled.Checked;
+        };
+        staticColor.Enabled = staticEnabled.Checked;
+        staticText.Enabled = staticEnabled.Checked;
+
         group.Controls.Add(layout);
         return group;
     }
@@ -213,14 +221,19 @@ internal sealed class MainForm : Form
         }
 
         Watch(_indoorEnabled);
+        Watch(_indoorStaticEnabled);
+        Watch(_indoorStaticColor);
+        Watch(_indoorStaticText);
         Watch(_indoorColor);
         Watch(_indoorText);
         Watch(_sideEnabled);
+        Watch(_sideStaticEnabled);
         Watch(_sideStaticColor);
         Watch(_sideStaticText);
         Watch(_sideDynamicColor);
         Watch(_sideDynamicText);
         Watch(_frontEnabled);
+        Watch(_frontStaticEnabled);
         Watch(_frontStaticColor);
         Watch(_frontStaticText);
         Watch(_frontDynamicColor);
@@ -454,30 +467,29 @@ internal sealed class MainForm : Form
         var frames = new List<string>();
         if (_indoorEnabled.Checked)
         {
-            frames.Add(SingleFrame("$000", ColorCode(_indoorColor), _indoorText.Text));
+            frames.Add(BuildFrame("$000", _indoorStaticEnabled.Checked, _indoorStaticColor, _indoorStaticText.Text, _indoorColor, _indoorText.Text));
         }
 
         if (_sideEnabled.Checked)
         {
-            frames.Add(DualFrame("$100", ColorCode(_sideStaticColor), _sideStaticText.Text, ColorCode(_sideDynamicColor), _sideDynamicText.Text));
+            frames.Add(BuildFrame("$100", _sideStaticEnabled.Checked, _sideStaticColor, _sideStaticText.Text, _sideDynamicColor, _sideDynamicText.Text));
         }
 
         if (_frontEnabled.Checked)
         {
-            frames.Add(DualFrame("$200", ColorCode(_frontStaticColor), _frontStaticText.Text, ColorCode(_frontDynamicColor), _frontDynamicText.Text));
+            frames.Add(BuildFrame("$200", _frontStaticEnabled.Checked, _frontStaticColor, _frontStaticText.Text, _frontDynamicColor, _frontDynamicText.Text));
         }
 
         _preview.Text = string.Concat(frames);
     }
 
-    private static string SingleFrame(string btid, char color, string text)
+    private static string BuildFrame(string btid, bool hasStatic, ComboBox staticColor, string staticText, ComboBox dynamicColor, string dynamicText)
     {
-        return btid + color + text + "%";
-    }
-
-    private static string DualFrame(string btid, char staticColor, string staticText, char dynamicColor, string dynamicText)
-    {
-        return btid + staticColor + staticText + dynamicColor + dynamicText + "%";
+        if (hasStatic && staticText.Length > 0)
+        {
+            return btid + ColorCode(staticColor) + staticText + ColorCode(dynamicColor) + dynamicText + "%";
+        }
+        return btid + ColorCode(dynamicColor) + dynamicText + "%";
     }
 
     private static ComboBox ColorCombo()
