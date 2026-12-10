@@ -10,6 +10,9 @@ build/
 # Log percobaan menjalankan exe
 out.txt
 err.txt
+tjbx_output.log
+tjbx_error.log
+*.log
 
 # Foto yang tidak perlu di repo
 *.jpeg
