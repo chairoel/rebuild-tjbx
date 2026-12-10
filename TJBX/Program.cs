@@ -61,7 +61,7 @@ namespace TJBX
 
 		public static void Main()
 		{
-			Console.WriteLine("TJBX 20170429.");
+			Log.Info("TJBX 20170429.");
 			StringComparer ordinalIgnoreCase = StringComparer.OrdinalIgnoreCase;
 			_screens = Configuration.GetScreens();
 			string btPort = Configuration.BTPort.Trim();
@@ -72,7 +72,7 @@ namespace TJBX
 				int port = int.Parse(btPort.Substring(4));
 				_listener = new TcpListener(IPAddress.Loopback, port);
 				_listener.Start();
-				Console.WriteLine(string.Format("Menunggu teks di 127.0.0.1:{0}.", port));
+				Log.Ok(string.Format("Menunggu teks di 127.0.0.1:{0}.", port));
 				thread = new Thread(ReadTcp);
 			}
 			else
@@ -100,12 +100,12 @@ namespace TJBX
 			if (_tcp)
 			{
 				_listener.Stop();
-				Console.WriteLine("Sambungan teks ditutup.");
+				Log.Info("Sambungan teks ditutup.");
 			}
 			else
 			{
 				_tjSerialPort.Close();
-				Console.WriteLine(string.Format("Port {0} Closed.", _tjSerialPort.PortName));
+				Log.Info(string.Format("Port {0} Closed.", _tjSerialPort.PortName));
 			}
 		}
 
@@ -123,7 +123,7 @@ namespace TJBX
 						continue;
 					}
 					client = _listener.AcceptTcpClient();
-					Console.WriteLine("Pengirim tersambung.");
+					Log.Ok("Pengirim tersambung.");
 					NetworkStream stream = client.GetStream();
 					byte[] buffer = new byte[256];
 					while (_continue)
@@ -154,7 +154,7 @@ namespace TJBX
 				{
 					if (_continue)
 					{
-						Console.WriteLine(ex.Message);
+						Log.Fail(ex.Message);
 					}
 				}
 				finally
@@ -190,7 +190,7 @@ namespace TJBX
 			}
 			try
 			{
-					Console.WriteLine(text);
+					Log.Warn(text);
 					string text2 = text.Substring(0, 4);
 					text = text.TrimStart(text2.ToCharArray());
 					List<BTMessage> list = new List<BTMessage>();
@@ -264,11 +264,11 @@ namespace TJBX
 							try
 							{
 								screen.Value.WriteProgram(list2);
-								Console.WriteLine(string.Format("Screen {0}: write program success.", screen.Key));
+								Log.Ok(string.Format("Screen {0}: write program success.", screen.Key));
 							}
 							catch
 							{
-								Console.WriteLine(string.Format("Screen {0}: write program failed.", screen.Key));
+								Log.Fail(string.Format("Screen {0}: write program failed.", screen.Key));
 							}
 							screen.Value.Disconnect();
 						}
@@ -276,7 +276,7 @@ namespace TJBX
 			}
 			catch (Exception ex)
 			{
-				Console.WriteLine(ex.Message);
+				Log.Fail(ex.Message);
 			}
 		}
 	}
