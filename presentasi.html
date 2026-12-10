@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TJBX Rebuild — Perjalanan Proyek</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+  :root {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --accent: #3b82f6;
+    --accent2: #22d3ee;
+    --success: #22c55e;
+    --danger: #ef4444;
+    --warn: #eab308;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --dim: #475569;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+  }
+
+  /* ── slide container ── */
+  .deck { position: relative; width: 100%; height: 100%; }
+
+  .slide {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: center;
+    padding: 60px 80px;
+    opacity: 0;
+    transform: translateX(60px);
+    transition: opacity .5s ease, transform .5s ease;
+    pointer-events: none;
+    text-align: center;
+  }
+  .slide.active {
+    opacity: 1; transform: translateX(0);
+    pointer-events: auto;
+  }
+  .slide.exit {
+    opacity: 0; transform: translateX(-60px);
+  }
+
+  /* ── typography ── */
+  h1 { font-size: 3rem; font-weight: 800; line-height: 1.15; margin-bottom: 12px; }
+  h2 { font-size: 2.2rem; font-weight: 700; line-height: 1.2; margin-bottom: 8px; }
+  h3 { font-size: 1.3rem; font-weight: 600; color: var(--accent2); margin-bottom: 20px; }
+  p, li { font-size: 1.15rem; line-height: 1.7; color: var(--muted); }
+  .slide p { max-width: 820px; }
+
+  .highlight { color: var(--accent); }
+  .green { color: var(--success); }
+  .red { color: var(--danger); }
+  .yellow { color: var(--warn); }
+  .cyan { color: var(--accent2); }
+
+  /* ── slide layouts ── */
+  .slide-title h1 {
+    font-size: 3.6rem;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .slide-title .subtitle {
+    font-size: 1.3rem; color: var(--muted); margin-top: 8px; font-weight: 300;
+  }
+  .slide-title .meta {
+    font-size: 0.95rem; color: var(--dim); margin-top: 32px;
+  }
+
+  .content-left {
+    text-align: left; align-items: flex-start;
+  }
+  .content-left ul {
+    list-style: none; padding: 0; margin-top: 16px;
+  }
+  .content-left li {
+    padding: 10px 0 10px 32px; position: relative;
+    border-left: 2px solid var(--dim);
+  }
+  .content-left li::before {
+    content: '';
+    position: absolute; left: -7px; top: 16px;
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--accent);
+  }
+  .content-left li.done::before { background: var(--success); }
+  .content-left li.fail::before { background: var(--danger); }
+  .content-left li.warn::before { background: var(--warn); }
+
+  /* ── grids ── */
+  .grid-2 {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 32px; width: 100%; max-width: 1000px; margin-top: 24px;
+    text-align: left;
+  }
+  .grid-3 {
+    display: grid; grid-template-columns: 1fr 1fr 1fr;
+    gap: 24px; width: 100%; max-width: 1000px; margin-top: 24px;
+    text-align: left;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 28px 24px;
+  }
+  .card h4 {
+    font-size: 1.05rem; font-weight: 600; margin-bottom: 10px;
+  }
+  .card p, .card li {
+    font-size: 0.95rem; line-height: 1.6;
+  }
+  .card.accent-border { border-color: var(--accent); }
+  .card.green-border { border-color: var(--success); }
+  .card.red-border { border-color: var(--danger); }
+
+  /* ── table ── */
+  table {
+    border-collapse: collapse; margin-top: 20px;
+    font-size: 0.95rem; width: 100%; max-width: 900px;
+  }
+  th, td {
+    padding: 12px 18px; text-align: left;
+    border-bottom: 1px solid #334155;
+  }
+  th { color: var(--accent2); font-weight: 600; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; }
+  td { color: var(--muted); }
+
+  /* ── code block ── */
+  .code-block {
+    background: #0d1117; border: 1px solid #21262d;
+    border-radius: 10px; padding: 20px 24px;
+    font-family: 'Cascadia Code', 'Fira Code', monospace;
+    font-size: 0.9rem; line-height: 1.8;
+    color: #c9d1d9; text-align: left;
+    max-width: 800px; width: 100%; margin-top: 20px;
+    overflow-x: auto;
+  }
+  .code-block .comment { color: #8b949e; }
+  .code-block .ok { color: #3fb950; }
+  .code-block .err { color: #f85149; }
+  .code-block .info { color: #58a6ff; }
+  .code-block .data { color: #8b949e; }
+  .code-block .warn { color: #d29922; }
+
+  /* ── big icon ── */
+  .big-icon {
+    font-size: 4rem; margin-bottom: 16px;
+  }
+
+  /* ── timeline ── */
+  .timeline {
+    display: flex; gap: 0; align-items: flex-start;
+    max-width: 1000px; width: 100%; margin-top: 24px;
+  }
+  .timeline-step {
+    flex: 1; text-align: center; position: relative; padding: 0 8px;
+  }
+  .timeline-step::after {
+    content: ''; position: absolute;
+    top: 20px; left: calc(50% + 20px); right: calc(-50% + 20px);
+    height: 2px; background: var(--dim);
+  }
+  .timeline-step:last-child::after { display: none; }
+  .timeline-dot {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: var(--surface); border: 2px solid var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 12px; font-weight: 700; font-size: 0.9rem;
+    position: relative; z-index: 1;
+  }
+  .timeline-dot.done { background: var(--success); border-color: var(--success); }
+  .timeline-dot.fail { background: var(--danger); border-color: var(--danger); }
+  .timeline-label { font-size: 0.8rem; color: var(--muted); line-height: 1.4; }
+
+  /* ── progress bar ── */
+  .progress-track {
+    width: 100%; max-width: 700px; height: 8px;
+    background: var(--surface); border-radius: 4px; margin-top: 20px; overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%; border-radius: 4px;
+    background: linear-gradient(90deg, var(--danger), var(--warn), var(--success));
+    transition: width 1s ease;
+  }
+
+  /* ── big number ── */
+  .big-num {
+    font-size: 5rem; font-weight: 800;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+  }
+  .stat-row {
+    display: flex; gap: 48px; justify-content: center; margin-top: 32px;
+  }
+  .stat-item { text-align: center; }
+  .stat-item .num {
+    font-size: 3rem; font-weight: 800; color: var(--accent);
+  }
+  .stat-item .label {
+    font-size: 0.9rem; color: var(--muted); margin-top: 4px;
+  }
+
+  /* ── nav ── */
+  .nav {
+    position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%);
+    display: flex; align-items: center; gap: 16px; z-index: 100;
+    background: rgba(30,41,59,.85); backdrop-filter: blur(12px);
+    padding: 10px 24px; border-radius: 50px;
+    border: 1px solid #334155;
+  }
+  .nav button {
+    background: none; border: none; color: var(--muted);
+    font-size: 1.5rem; cursor: pointer; padding: 4px 8px;
+    transition: color .2s;
+  }
+  .nav button:hover { color: var(--text); }
+  .nav button:disabled { opacity: .3; cursor: default; }
+  .page-num {
+    font-size: 0.85rem; color: var(--dim); font-weight: 500;
+    min-width: 60px; text-align: center;
+  }
+
+  /* dots */
+  .dots { display: flex; gap: 6px; }
+  .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--dim); transition: background .3s, transform .3s;
+  }
+  .dot.active { background: var(--accent); transform: scale(1.3); }
+
+  /* print */
+  @media print {
+    .slide { position: relative; opacity: 1; transform: none;
+             page-break-after: always; height: 100vh;
+             pointer-events: auto; }
+    .nav { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="deck" id="deck">
+
+<!-- ════════════ SLIDE 0 — TITLE ════════════ -->
+<div class="slide slide-title active" data-slide="0">
+  <div class="big-icon">🚌</div>
+  <h1>TJBX Rebuild</h1>
+  <p class="subtitle">Decompile, Diagnostik & Rebuild Pengontrol<br>Layar LED Transjakarta</p>
+  <p class="meta">10 Desember 2026 &nbsp;·&nbsp; Andre Hutagalung</p>
+</div>
+
+<!-- ════════════ SLIDE 1 — LATAR BELAKANG ════════════ -->
+<div class="slide content-left" data-slide="1">
+  <h2>Latar Belakang</h2>
+  <h3>Apa itu TJBX?</h3>
+  <div class="grid-2">
+    <div class="card">
+      <h4>🖥️ Program Asli (2017)</h4>
+      <p>TJBX adalah program konsol .NET yang mengendalikan <strong>layar LED ONBON BX</strong> di OBU (On-Board Unit) bus Transjakarta.</p>
+      <ul style="list-style:none; margin-top:12px; padding:0;">
+        <li style="padding:4px 0;">• Menerima teks rute dari aplikasi bus</li>
+        <li style="padding:4px 0;">• Mengirim frame biner ke 4 layar LED</li>
+        <li style="padding:4px 0;">• Berjalan di mini PC Windows CE</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>🎯 Tujuan Proyek</h4>
+      <p>Source code tidak tersedia — yang ada hanya <strong>exe hasil build 2017</strong>. Proyek ini:</p>
+      <ul style="list-style:none; margin-top:12px; padding:0;">
+        <li style="padding:4px 0;">1. Decompile TJBX.exe → source C#</li>
+        <li style="padding:4px 0;">2. Rebuild & uji di laptop modern</li>
+        <li style="padding:4px 0;">3. Verifikasi komunikasi ke panel LED</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ SLIDE 2 — ARSITEKTUR ════════════ -->
+<div class="slide" data-slide="2">
+  <h2>Arsitektur Sistem</h2>
+  <h3>OBU Bus Transjakarta → Laptop Uji</h3>
+  <div class="grid-2" style="max-width:900px;">
+    <div class="card">
+      <h4 style="color:var(--warn);">🚌 Di Bus (Produksi)</h4>
+      <div class="code-block" style="font-size:.8rem; margin-top:12px;">
+<span class="comment">┌──────────────┐    VSP0/VSP1    ┌──────────┐</span>
+<span class="warn">│  Aplikasi    │───(virtual)────▶│  TJBX    │</span>
+<span class="warn">│  Bus (ARM)   │   2400 baud    │  .exe    │</span>
+<span class="comment">└──────────────┘                 └────┬─────┘</span>
+                                      <span class="info">│ COM5</span>
+                                      <span class="info">│ 57600</span>
+                                 <span class="comment">┌────▼─────┐</span>
+                                 <span class="ok">│ 4 Layar  │</span>
+                                 <span class="ok">│ LED ONBON│</span>
+                                 <span class="comment">└──────────┘</span>
+      </div>
+    </div>
+    <div class="card">
+      <h4 style="color:var(--accent2);">💻 Di Laptop (Uji)</h4>
+      <div class="code-block" style="font-size:.8rem; margin-top:12px;">
+<span class="comment">┌──────────────┐  TCP:5000       ┌──────────┐</span>
+<span class="info">│  TestSender  │───(loopback)───▶│  TJBX    │</span>
+<span class="info">│  (GUI)       │   localhost     │ Rebuild  │</span>
+<span class="comment">└──────────────┘                 └────┬─────┘</span>
+                                      <span class="info">│ COM3</span>
+                                      <span class="info">│ 57600</span>
+                                 <span class="comment">┌────▼─────┐</span>
+                                 <span class="ok">│ BX-5U1   │</span>
+                                 <span class="ok">│ 64×16 LED│</span>
+                                 <span class="comment">└──────────┘</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ SLIDE 3 — PANEL LED ════════════ -->
+<div class="slide" data-slide="3">
+  <h2>Setup Hardware</h2>
+  <h3>Panel LED ONBON BX-5U1</h3>
+  <div class="grid-3" style="max-width:1000px;">
+    <div class="card accent-border">
+      <h4>📟 Panel Test</h4>
+      <p>ONBON <strong>BX-5U1</strong><br>
+        Single color (R+G)<br>
+        Resolusi 64×16 piksel<br>
+        ID address: <strong>3</strong><br>
+        Firmware: 16110305</p>
+    </div>
+    <div class="card accent-border">
+      <h4>🔌 Adapter RS-485</h4>
+      <p>USB-to-RS485 #1:<br>
+        FTDI FT232R + SP485EE<br>
+        → <strong>COM3</strong><br><br>
+        USB-to-RS485 #2:<br>
+        CH340 + SP485EE<br>
+        → COM4 (cadangan)</p>
+    </div>
+    <div class="card accent-border">
+      <h4>📐 Koneksi DB9</h4>
+      <p>Pin 7 → RS485 <strong>A</strong> (+)<br>
+        Pin 8 → RS485 <strong>B</strong> (−)<br>
+        Pin 5 → <strong>GND</strong><br><br>
+        IC panel: SP485EE<br>
+        (konfirmasi varian U+S)</p>
+    </div>
+  </div>
+  <table style="max-width:800px; margin-top:28px;">
+    <tr><th>BTID</th><th>Screen</th><th>Resolusi</th><th>Posisi di Bus</th></tr>
+    <tr><td style="color:var(--accent);font-weight:600;">$200</td><td>1</td><td>128×32</td><td>Depan bus</td></tr>
+    <tr><td style="color:var(--accent);font-weight:600;">$000</td><td>2</td><td>96×16</td><td>Dalam bus</td></tr>
+    <tr><td style="color:var(--accent);font-weight:600;">$100</td><td>3 & 4</td><td>96×16</td><td>Samping (2 panel)</td></tr>
+  </table>
+</div>
+
+<!-- ════════════ SLIDE 4 — MASALAH DIMULAI ════════════ -->
+<div class="slide" data-slide="4">
+  <div class="big-icon">🔇</div>
+  <h2>Masalah: <span class="red">0 Byte Respons</span></h2>
+  <h3>Panel LED tidak menjawab satupun perintah</h3>
+  <p>Setelah berhasil di-compile, TJBX.Rebuild.exe mengirim frame ke panel via RS-485. <br>Hasilnya: <strong style="color:var(--danger);">selalu diam</strong>. Tidak ada satu byte pun yang kembali.</p>
+  <div class="code-block" style="max-width:700px;">
+<span class="info">Open COM3 @ 57600 baud...</span>
+<span class="ok">COM3 terbuka. DTR=False, RTS=False</span>
+Screen 1: SFT. (StartFileTransf)
+<span class="data">  TX 42 byte: A5-A5-A5-A5-A5-A5-A5-A5-01-00...</span>
+<span class="err">  RX kosong (timeout=True). Panel tidak menjawab.</span>
+<span class="err">Screen 1: GAGAL di SFT.</span>
+  </div>
+</div>
+
+<!-- ════════════ SLIDE 5 — INVESTIGASI ════════════ -->
+<div class="slide content-left" data-slide="5">
+  <h2>Investigasi Mendalam</h2>
+  <h3>9 tool diagnostik, ratusan kombinasi — semua diam</h3>
+  <ul>
+    <li class="fail">
+      <strong>Probe.exe</strong> — 15 kombinasi (3 baud × 5 alamat), <span class="red">semua diam</span>
+    </li>
+    <li class="fail">
+      <strong>LedTest.exe</strong> — LED TX berkedip, data keluar, <span class="red">tidak ada yang masuk</span>
+    </li>
+    <li class="fail">
+      <strong>DeepProbe.exe</strong> — 8 konfigurasi port, DTR/RTS semua variasi, <span class="red">diam</span>
+    </li>
+    <li class="fail">
+      <strong>TimingProbe.exe</strong> — 7 variasi delay 0–100ms, 2 polaritas, <span class="red">diam</span>
+    </li>
+    <li class="fail">
+      <strong>LoopbackTest.exe</strong> — Loopback A↔B dipendekkan, <span class="red">diam</span> (normal utk half-duplex)
+    </li>
+    <li class="warn">
+      <strong>Kabel A/B dibalik</strong> — polaritas swap, <span class="red">tetap diam</span>
+    </li>
+    <li class="warn">
+      <strong>GND disambung</strong> — ground reference ditambah, <span class="red">tetap diam</span>
+    </li>
+    <li class="warn">
+      <strong>Adapter kedua (CH340)</strong> — ganti adapter, <span class="red">hasil identik</span>
+    </li>
+  </ul>
+</div>
+
+<!-- ════════════ SLIDE 6 — VARIABEL ════════════ -->
+<div class="slide" data-slide="6">
+  <h2>Variabel yang Dicoba</h2>
+  <h3>Pendekatan sistematis — eliminasi satu per satu</h3>
+  <table>
+    <tr><th>Variabel</th><th>Nilai yang dicoba</th><th>Jumlah</th><th>Hasil</th></tr>
+    <tr><td>Baud rate</td><td>9600, 57600, 115200</td><td>3</td><td class="red">Diam</td></tr>
+    <tr><td>Alamat tujuan</td><td>Broadcast, addr 1–4</td><td>5</td><td class="red">Diam</td></tr>
+    <tr><td>Polaritas kabel</td><td>Normal, terbalik</td><td>2</td><td class="red">Diam</td></tr>
+    <tr><td>RTS saat kirim</td><td>HIGH, LOW, tetap, toggle, Handshake</td><td>5</td><td class="red">Diam</td></tr>
+    <tr><td>DTR</td><td>On, Off</td><td>2</td><td class="red">Diam</td></tr>
+    <tr><td>Post-TX delay</td><td>0, 1, 5, 10, 20, 50, 100 ms</td><td>7</td><td class="red">Diam</td></tr>
+    <tr><td>Adapter</td><td>FTDI FT232R, CH340</td><td>2</td><td class="red">Diam</td></tr>
+    <tr><td>Ground</td><td>Tanpa GND, dengan GND</td><td>2</td><td class="red">Diam</td></tr>
+  </table>
+  <p style="margin-top:20px; font-weight:600; color:var(--danger);">Total 400+ kombinasi — tidak ada satu byte pun yang masuk</p>
+</div>
+
+<!-- ════════════ SLIDE 7 — TITIK BALIK ════════════ -->
+<div class="slide" data-slide="7">
+  <div class="big-icon">💡</div>
+  <h2>Titik Balik</h2>
+  <h3>LedshowTW berhasil mengirim teks lewat COM3 yang sama!</h3>
+  <p style="margin-bottom:24px;">Software resmi ONBON (LedshowTW 2017) disambung via USB untuk read-back. Parameter panel terkonfirmasi. Lalu dicoba kirim teks lewat <strong>serial COM3</strong>…</p>
+  <div class="grid-2" style="max-width:860px;">
+    <div class="card green-border">
+      <h4 class="green">✅ USB Read-back</h4>
+      <p>Panel: <strong>BX-5U1</strong>, ID: <strong>3</strong><br>
+        Resolusi: 64×16<br>
+        Baud: 57600<br>
+        Single color (R+G)</p>
+    </div>
+    <div class="card green-border">
+      <h4 class="green">✅ COM3 Serial Berhasil!</h4>
+      <p>"Send LED00003 of the program data <strong>successfully!</strong>"</p>
+      <p style="margin-top:8px;">COM3 (adapter FTDI) <strong>BISA</strong> dua arah. Masalahnya bukan hardware!</p>
+    </div>
+  </div>
+  <p style="margin-top:24px; font-size:1.3rem; font-weight:600; color:var(--accent);">
+    → Masalah ada di kode kita, bukan hardware
+  </p>
+</div>
+
+<!-- ════════════ SLIDE 8 — ROOT CAUSE ════════════ -->
+<div class="slide" data-slide="8">
+  <div class="big-icon">🔍</div>
+  <h2>Root Cause: <span class="red">4 Bug Frame Format</span></h2>
+  <h3>Semua tool probe mengirim frame yang salah sejak awal</h3>
+  <table style="max-width:900px;">
+    <tr><th>Bug</th><th style="color:var(--danger);">Nilai Salah (Probe)</th><th style="color:var(--success);">Nilai Benar (TJBX)</th></tr>
+    <tr>
+      <td><strong>CRC16 initial</strong></td>
+      <td><code style="color:var(--danger);">0xFFFF</code> (CRC-16/Modbus)</td>
+      <td><code style="color:var(--success);">0x0000</code> (CRC-16/ARC)</td>
+    </tr>
+    <tr>
+      <td><strong>Body Ping</strong></td>
+      <td><code style="color:var(--danger);">2 byte</code> {A2, 00}</td>
+      <td><code style="color:var(--success);">5 byte</code> {01, A2, 00, 00, 00}</td>
+    </tr>
+    <tr>
+      <td><strong>SrcAddr</strong></td>
+      <td><code style="color:var(--danger);">{00, 80}</code></td>
+      <td><code style="color:var(--success);">{00, 00}</code></td>
+    </tr>
+    <tr>
+      <td><strong>DeviceType</strong></td>
+      <td><code style="color:var(--danger);">{52, 05}</code></td>
+      <td><code style="color:var(--success);">{55, 02}</code> = 597 = BX-5U1</td>
+    </tr>
+  </table>
+  <p style="margin-top:20px;">Panel memvalidasi CRC dan header — frame yang salah langsung dibuang tanpa respons apa pun.</p>
+</div>
+
+<!-- ════════════ SLIDE 9 — BERHASIL ════════════ -->
+<div class="slide" data-slide="9">
+  <div class="big-icon">🎉</div>
+  <h1 style="color:var(--success);">Komunikasi Berhasil!</h1>
+  <h3>CorrectProbe & TJBX.Rebuild — 10 Desember 2026, 19:05</h3>
+  <div class="code-block" style="max-width:750px;">
+<span class="info">Screen 3: SFT.</span> (StartFileTransf)
+<span class="data">  TX 42 byte → </span><span class="ok">RX 46 byte ✓</span>
+<span class="info">Screen 3: RDB.</span> (StartReadDir)
+<span class="data">  TX 44 byte → </span><span class="ok">RX 48 byte ✓ — found "P000"</span>
+<span class="info">Screen 3: GMV.</span> (GetMemVolume)
+<span class="data">  TX 42 byte → </span><span class="ok">RX 54 byte ✓ — 1.4 MB available</span>
+<span class="info">Screen 3: SWF.</span> (StartWriteFile)
+<span class="data">  TX 56 byte → </span><span class="ok">RX 46 byte ✓</span>
+<span class="info">Screen 3: WFB.</span> (WriteFileBlock)
+<span class="data">  TX 529 byte → </span><span class="ok">RX 46 byte ✓ — 478 bytes written</span>
+<span class="info">Screen 3: EFT.</span> (EndFileTransf)
+<span class="data">  TX 42 byte → </span><span class="ok">RX 46 byte ✓</span>
+
+<span class="ok">Screen 3: write program success. ✅</span>
+<span class="ok">Teks "Test Transjakarta" tampil di panel LED!</span>
+  </div>
+</div>
+
+<!-- ════════════ SLIDE 10 — ENHANCEMENT ════════════ -->
+<div class="slide" data-slide="10">
+  <h2>Enhancement yang Ditambahkan</h2>
+  <h3>Setelah komunikasi berhasil, proyek disempurnakan</h3>
+  <div class="grid-3" style="max-width:1000px;">
+    <div class="card">
+      <h4>🖼️ TestSender GUI</h4>
+      <p>Jendela pengirim teks dengan 3 kanal:<br>
+        • $200 depan<br>
+        • $000 dalam<br>
+        • $100 samping<br><br>
+        Statis <strong>opsional</strong> di semua kanal. Koneksi langsung TCP atau via serial port.</p>
+    </div>
+    <div class="card">
+      <h4>🎨 Colored Console</h4>
+      <p>Log berwarna di TJBX.Rebuild:<br>
+        <span class="cyan">■ Cyan</span> — langkah protokol<br>
+        <span class="green">■ Hijau</span> — sukses<br>
+        <span class="red">■ Merah</span> — gagal<br>
+        <span class="yellow">■ Kuning</span> — teks masuk<br>
+        <span style="color:#6b7280;">■ Abu-abu</span> — data hex</p>
+    </div>
+    <div class="card">
+      <h4>📁 Struktur Rapi</h4>
+      <p>Proyek direstruktur:<br>
+        • <code>TJBX/</code> — source utama<br>
+        • <code>TestSender/</code> — GUI<br>
+        • <code>tools/</code> — diagnostik<br>
+        • <code>docs/</code> — dokumentasi<br>
+        • Config lokal vs produksi</p>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ SLIDE 11 — PELAJARAN ════════════ -->
+<div class="slide content-left" data-slide="11">
+  <h2>Pelajaran yang Dipetik</h2>
+  <h3>Lessons learned dari proses debugging</h3>
+  <ul>
+    <li class="done">
+      <strong>Jangan asumsikan hardware rusak</strong> — Dua adapter "gagal" ternyata bukan masalah adapter sama sekali. Verifikasi dengan software resmi sebelum menyalahkan hardware.
+    </li>
+    <li class="done">
+      <strong>Baca source code dengan teliti</strong> — 4 bug frame format ditemukan dengan membandingkan kode decompiled TJBX vs kode probe yang ditulis manual. CRC initial value yang berbeda 1 bit mengubah seluruh checksum.
+    </li>
+    <li class="done">
+      <strong>Gunakan sample capture sebagai rujukan</strong> — Data capture dari bus asli membuktikan protokol yang benar dan membantu narrowing down masalah.
+    </li>
+    <li class="done">
+      <strong>Pendekatan sistematis itu penting</strong> — Walau 400+ kombinasi gagal, eliminasi variabel secara teratur akhirnya mengarah ke root cause yang tepat.
+    </li>
+    <li class="done">
+      <strong>.NET SerialPort cukup untuk RS-485</strong> — Tidak perlu P/Invoke atau RTS_CONTROL_TOGGLE. Frame format yang benar sudah cukup.
+    </li>
+  </ul>
+</div>
+
+<!-- ════════════ SLIDE 12 — RINGKASAN ════════════ -->
+<div class="slide" data-slide="12">
+  <h2>Ringkasan Proyek</h2>
+  <h3>Dari decompile hingga teks tampil di panel LED</h3>
+  <div class="stat-row">
+    <div class="stat-item">
+      <div class="num">9</div>
+      <div class="label">Tool Diagnostik</div>
+    </div>
+    <div class="stat-item">
+      <div class="num">400+</div>
+      <div class="label">Kombinasi Dicoba</div>
+    </div>
+    <div class="stat-item">
+      <div class="num">4</div>
+      <div class="label">Bug Ditemukan</div>
+    </div>
+    <div class="stat-item">
+      <div class="num">17</div>
+      <div class="label">Langkah Investigasi</div>
+    </div>
+  </div>
+  <div class="timeline" style="margin-top:40px;">
+    <div class="timeline-step">
+      <div class="timeline-dot done">1</div>
+      <div class="timeline-label">Decompile<br>TJBX.exe</div>
+    </div>
+    <div class="timeline-step">
+      <div class="timeline-dot done">2</div>
+      <div class="timeline-label">Compile &<br>Test Awal</div>
+    </div>
+    <div class="timeline-step">
+      <div class="timeline-dot fail">3</div>
+      <div class="timeline-label">0 Byte<br>Respons 😰</div>
+    </div>
+    <div class="timeline-step">
+      <div class="timeline-dot done">4</div>
+      <div class="timeline-label">9 Tool<br>Diagnostik</div>
+    </div>
+    <div class="timeline-step">
+      <div class="timeline-dot done">5</div>
+      <div class="timeline-label">LedshowTW<br>Verifikasi</div>
+    </div>
+    <div class="timeline-step">
+      <div class="timeline-dot done">6</div>
+      <div class="timeline-label">Root Cause<br>Ditemukan</div>
+    </div>
+    <div class="timeline-step">
+      <div class="timeline-dot done">7</div>
+      <div class="timeline-label"><strong>Berhasil!</strong><br>✅🎉</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ SLIDE 13 — TERIMA KASIH ════════════ -->
+<div class="slide slide-title" data-slide="13">
+  <div class="big-icon">🚌💡</div>
+  <h1>Terima Kasih</h1>
+  <p class="subtitle">TJBX Rebuild — Siap untuk tahap selanjutnya</p>
+  <p class="meta" style="margin-top:24px; font-size:1rem; color:var(--muted);">
+    Panel LED Transjakarta bisa dikontrol dari laptop modern<br>
+    Dokumentasi lengkap &middot; Source code terstruktur &middot; Siap dikembangkan
+  </p>
+</div>
+
+</div><!-- /deck -->
+
+<!-- ── NAVIGATION ── -->
+<div class="nav">
+  <button id="prev" onclick="go(-1)">◀</button>
+  <div class="dots" id="dots"></div>
+  <span class="page-num" id="pageNum"></span>
+  <button id="next" onclick="go(1)">▶</button>
+</div>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  const total  = slides.length;
+  let cur = 0;
+
+  // build dots
+  const dotsEl = document.getElementById('dots');
+  for (let i = 0; i < total; i++) {
+    const d = document.createElement('span');
+    d.className = 'dot' + (i === 0 ? ' active' : '');
+    d.onclick = () => goTo(i);
+    dotsEl.appendChild(d);
+  }
+
+  function goTo(n) {
+    if (n < 0 || n >= total || n === cur) return;
+    slides[cur].classList.remove('active');
+    slides[cur].classList.add('exit');
+    setTimeout(() => slides[cur === n ? cur : cur].classList.remove('exit'), 500);
+    const prev = cur;
+    cur = n;
+    slides[cur].classList.add('active');
+    setTimeout(() => slides[prev].classList.remove('exit'), 500);
+    update();
+  }
+
+  function go(dir) { goTo(cur + dir); }
+
+  function update() {
+    document.getElementById('pageNum').textContent = (cur + 1) + ' / ' + total;
+    document.getElementById('prev').disabled = cur === 0;
+    document.getElementById('next').disabled = cur === total - 1;
+    document.querySelectorAll('.dot').forEach((d, i) => {
+      d.classList.toggle('active', i === cur);
+    });
+  }
+  update();
+
+  // keyboard
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); go(1); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp')  { e.preventDefault(); go(-1); }
+    if (e.key === 'Home') { e.preventDefault(); goTo(0); }
+    if (e.key === 'End')  { e.preventDefault(); goTo(total - 1); }
+  });
+
+  // touch / swipe
+  let tx = 0;
+  document.addEventListener('touchstart', e => { tx = e.touches[0].clientX; });
+  document.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - tx;
+    if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1);
+  });
+</script>
+
+</body>
+</html>
