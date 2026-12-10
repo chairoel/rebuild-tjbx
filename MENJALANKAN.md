@@ -31,7 +31,7 @@ Get-PnpDevice -Class Ports | Select-Object Status, FriendlyName
 
 `TJBX.local.txt` sudah mengarah ke sambungan langsung dan ke `COM3`, dengan DeviceType `VQI=` (BX-5U1, 597) dan resolusi 64×16 untuk panel uji. `TJBX.txt` resmi, dengan `VSP1` dan `COM5`, tidak diubah. `run tjbx` memakai berkas lokal bila ada.
 
-> **Dikonfirmasi 10 Des 2026**: teks "Test Transjakarta" berhasil dikirim ke panel BX-5U1 (address 3) di COM3 lewat `TJBX.Rebuild.exe`. Screen 3 (`$000`) menerima dan menampilkan teks. Lihat [DIAGNOSTIK.md](DIAGNOSTIK.md) untuk riwayat lengkap.
+> **Dikonfirmasi 10 Des 2026**: teks "Test Transjakarta" berhasil dikirim ke panel BX-5U1 (address 3) di COM3 lewat `TJBX.Rebuild.exe`. Screen 3 (`$100`) menerima dan menampilkan teks. Lihat [DIAGNOSTIK.md](DIAGNOSTIK.md) untuk riwayat lengkap.
 
 1. Tutup jendela pengirim jika masih terbuka.
 2. Compile dan jalankan pengontrol:
@@ -45,7 +45,9 @@ Konsol harus menampilkan `TJBX 20170429.` lalu `Menunggu teks di 127.0.0.1:5000.
 
 3. Di jendela lain, jalankan `run`. Sambungan biarkan **Langsung ke TJBX**. Tekan **Sambungkan**, lalu **Kirim**.
 
-Konsol pengontrol menulis `Pengirim tersambung.` dan, untuk tiap kanal yang cocok, `Screen N: write program success.` Di konfigurasi lokal, screen 3 (address 3, panel BX-5U1 uji) menerima `$000`. Screen lain punya BTID berbeda. `write program failed` berarti `COM3` terbuka, tetapi perangkat di ujung kabel tidak menjawab — itu normal untuk screen yang tidak terpasang panel fisik.
+Konsol pengontrol menulis `Pengirim tersambung.` (hijau) dan, untuk tiap kanal yang cocok, `Screen N: write program success.` (hijau) atau `write program failed.` (merah). Log berwarna: hijau = sukses, merah = gagal, kuning = teks masuk, cyan = langkah, abu-abu = data hex.
+
+Di konfigurasi lokal, screen 3 & 4 (BTID `$100`) menerima kanal samping. Panel uji BX-5U1 di address 3 terpasang di screen 3. Screen lain yang tidak punya panel fisik akan timeout — itu normal.
 
 4. Ketik `q` lalu Enter di konsol pengontrol untuk keluar.
 
@@ -68,10 +70,16 @@ Perintah itu meng-compile bila perlu, lalu membuka jendela **Pengirim Serial TJB
 
 3. Pilih port USB, misalnya `COM3`. Baud biarkan `2400`.
 4. Tekan **Buka port**. Status berubah menjadi port terbuka, 2400 baud, 8N1. Log menulis `Buka COMx @ 2400`.
-5. Biarkan tiga kanal `$000`, `$100`, dan `$200` tercentang, atau matikan yang tidak ingin dikirim.
+5. Biarkan tiga kanal `$000`, `$100`, dan `$200` tercentang, atau matikan yang tidak ingin dikirim. Tiap kanal punya checkbox **Statis** (default mati). Jika statis dinyalakan, pesan punya dua segmen (diam + jalan). Jika mati, seluruh teks menjadi teks bergerak.
 6. Tekan **Kirim**.
 
-Teks yang terkirim berbentuk seperti ini:
+Teks yang terkirim berbentuk seperti ini (tanpa statis):
+
+```text
+$000~Menuju Blok M%$100~Cibubur - Blok M%$200~Cibubur - Blok M%
+```
+
+Atau dengan statis dinyalakan:
 
 ```text
 $000~Menuju Blok M%$100~1K|~Cibubur - Blok M%$200~1K|~Cibubur - Blok M%

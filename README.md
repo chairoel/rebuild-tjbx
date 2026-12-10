@@ -55,7 +55,15 @@ $000~Menuju Blok M%$100~1K|~Cibubur - Blok M%$200~1K|~Cibubur - Blok M%
 | `{` | Merah |
 | `}` | Hijau |
 
-Pada teks dua bagian, potongan pertama tampil diam dan potongan kedua berjalan. `TJBX.txt` di proyek ini menaruh layar 1 pada `$000` dan layar 2–4 pada `$200`. Aplikasi bus di image OBU mengirim `$000` dan `$100`.
+Pada teks dua bagian, potongan pertama tampil diam dan potongan kedua berjalan. Bagian statis tidak wajib — jika hanya satu segmen warna, seluruh teks menjadi teks bergerak.
+
+### Mapping BTID ke layar
+
+| BTID | Screen | Resolusi | Posisi |
+|------|--------|----------|--------|
+| `$200` | 1 | 128×32 | Depan bus |
+| `$000` | 2 | 96×16 | Dalam bus |
+| `$100` | 3 & 4 | 96×16 | Samping (2 panel) |
 
 ## Sambungan di laptop ini
 
@@ -65,7 +73,7 @@ Pada teks dua bagian, potongan pertama tampil diam dan potongan kedua berjalan. 
 | `RTPort` | `COM3` | Kabel USB ke layar BX-5U1, 57600 baud |
 | `DeviceType` | `VQI=` (0x0255) | BX-5U1, ID 597 |
 | Resolusi | 64×16 | Panel uji single-color |
-| Screen 3 | `$000`, address 3 | Panel BX-5U1 yang terpasang |
+| Screen 3 | `$100`, address 3 | Panel BX-5U1 yang terpasang |
 
 `run tjbx` menyalin berkas itu menjadi `build\controller\TJBX.txt`. `TJBX.txt` di root tetap konfigurasi paket resmi: `BTPort` `VSP1` dan `RTPort` `COM5`.
 
@@ -84,12 +92,13 @@ Hasil compile pengirim ada di `build\sender`. Pengontrol ada di `build\controlle
 Yang mengikuti aplikasi 2017:
 
 - Format pesan `$BTID`, warna, dan penutup `%`
-- Tabel layar paket resmi: layar 1 `$000` 128×32, layar 2–4 `$200` 96×16
+- Tabel layar paket resmi: layar 1 `$200` 128×32, layar 2 `$000` 96×16, layar 3–4 `$100` 96×16
 - Frame biner ke panel pada 57600 baud
 - Port serial 2400 bila `BTPort` tidak diawali `TCP:`
 
 Yang dipakai khusus untuk uji di laptop ini:
 
-- `TJBX.local.txt` dengan `TCP:5000` dan `COM3`
-- Jendela pengirim di `TestSender`
+- `TJBX.local.txt` dengan `TCP:5000`, `COM3`, dan DeviceType `VQI=` (BX-5U1)
+- Jendela pengirim di `TestSender` dengan statis opsional di semua kanal
+- Log berwarna di konsol pengontrol (hijau/merah/kuning/cyan/abu-abu)
 - Nama hasil compile `TJBX.Rebuild.exe`, terpisah dari `TJBX.exe` tahun 2017
