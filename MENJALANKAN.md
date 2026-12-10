@@ -11,7 +11,7 @@ Ada dua program:
 
 Pengirim dan pengontrol tersambung langsung lewat `127.0.0.1:5000`. Kabel USB `COM3` dipakai pengontrol untuk layar.
 
-Port virtual di aplikasi sumber (`VSP0`/`VSP1`) hanya menghubungkan dua program di OBU. `vspd.dll` pembuatnya untuk Windows CE, dan com0com di laptop ini tertahan Error kode 52. Sambungan TCP mengisi peran yang sama tanpa driver kernel.
+Di OBU, `VSP0`/`VSP1` hanya menghubungkan aplikasi bus dan TJBX di mini PC yang sama. `vspd.dll` pembuat pasangan itu untuk Windows CE ARM, jadi tidak dimuat di Windows 11. Nama `VSP1` juga ditolak `SerialPort` desktop, dan pengganti com0com tertahan Error kode 52. `TCP:5000` mengisi peran pasangan itu tanpa driver kernel. Kabel ke layar tetap serial. Alasan lengkap ada di [README.md](README.md), bagian Mengapa `TCP:5000` menggantikan port virtual.
 
 ## Yang perlu terpasang
 

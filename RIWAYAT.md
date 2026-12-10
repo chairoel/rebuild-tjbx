@@ -18,7 +18,7 @@ Panel uji hanya ada di address 3. Screen 1, 2, dan 4 timeout. Itu sesuai dengan 
 | Tiga salinan dibandingkan: proyek ini, image OBU `liliput-tj-bx`, paket resmi `TJBX_Transjakarta_20170429` | `TJBX.exe` image dan paket resmi sama, 49.664 byte, hash SHA-256 sama. Yang beda hanya `TJBX.txt` |
 | `vspd.dll` diperiksa | DLL port virtual `VSP0`/`VSP1` untuk Windows CE ARM. Tidak dipanggil `TJBX.exe` dan tidak bisa dimuat di Windows 11 |
 | com0com dipasang sebagai `COM10`/`COM11` | Gagal. Perangkat `ROOT\COM0COM\0000` Error kode 52, driver tidak bertanda tangan. Test signing tidak diaktifkan |
-| Pengganti port virtual | Berhasil. `BTPort` `TCP:5000` membawa teks di laptop yang sama. Peran itu di bus diisi pasangan `VSP0`/`VSP1` |
+| Pengganti port virtual | Berhasil. `BTPort` `TCP:5000` membawa teks di laptop yang sama, peran yang di bus diisi `VSP0`/`VSP1`. `vspd.dll` tidak dimuat di Windows 11, nama `VSP1` ditolak `SerialPort`, dan com0com tertahan Error kode 52. Alasan ada di README, bagian Mengapa `TCP:5000` menggantikan port virtual |
 | Jendela `TestSender` dibuat | Berhasil. Menggantikan bagian pengirim teks aplikasi bus |
 | `run.cmd` dan hasil compile di `build\` | Berhasil. Pengontrol bernama `TJBX.Rebuild.exe` supaya tidak tertukar dengan exe 2017 |
 | Teks dari pengirim sampai ke pengontrol | Berhasil. Konsol menulis `Menunggu teks di 127.0.0.1:5000.` lalu menerima pesan |

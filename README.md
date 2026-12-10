@@ -109,10 +109,26 @@ Pada teks dua bagian, potongan pertama tampil diam dan potongan kedua berjalan. 
 
 ## Sambungan di laptop ini
 
+### Mengapa `TCP:5000` menggantikan port virtual
+
+Di OBU, aplikasi bus dan TJBX berjalan di mini PC yang sama. Tidak ada kabel serial di antara keduanya. `vspd.dll` membuat pasangan `VSP0`/`VSP1`. Aplikasi bus menulis teks ke `VSP0`, dan TJBX membaca `BTPort` `VSP1` pada 2400 baud. Pasangan itu berlaku seperti kabel di antara dua program.
+
+Di laptop Windows 11 pasangan itu tidak bisa dipakai.
+
+| Yang dicoba | Mengapa tidak jalan |
+|---|---|
+| `vspd.dll` | Driver port virtual untuk Windows CE ARM. `TJBX.exe` tidak memanggilnya, dan DLL itu tidak dimuat di Windows 11 |
+| Nama `VSP1` | `SerialPort` desktop menolak nama yang tidak diawali `COM` |
+| com0com sebagai `COM10`/`COM11` | Perangkat `ROOT\COM0COM\0000` berstatus Error kode 52 karena driver tidak bertanda tangan. Test signing tidak diaktifkan, karena itu mengubah pengamanan boot |
+
+Yang diganti hanya jalur teks antar dua program di komputer yang sama, yaitu peran `VSP0`/`VSP1`. `BTPort` `TCP:5000` membuat pengontrol menunggu di `127.0.0.1:5000`. TestSender menyambung ke alamat itu dan mengirim format pesan yang sama. Kabel ke layar tidak ikut berubah: di bus `RTPort` tetap `COM5` pada 57600 baud, di laptop kabel itu `COM3` pada baud yang sama. `TJBX.txt` produksi tetap `VSP1` dan `COM5`.
+
+### Nilai uji
+
 | Pengaturan | Nilai di `TJBX.local.txt` | Peran |
 |---|---|---|
-| `BTPort` | `TCP:5000` | Pengontrol menunggu teks di `127.0.0.1:5000` |
-| `RTPort` | `COM3` | Kabel USB ke layar BX-5U1, 57600 baud |
+| `BTPort` | `TCP:5000` | Pengganti `VSP1`. Pengontrol menunggu teks di `127.0.0.1:5000` |
+| `RTPort` | `COM3` | Kabel USB ke layar BX-5U1, 57600 baud. Pengganti `COM5` di bus |
 | `DeviceType` | `VQI=` (0x0255) | BX-5U1, ID 597 |
 | Resolusi | 64×16 | Panel uji single-color |
 | Screen 3 | `$100`, address 3 | Panel BX-5U1 yang terpasang |
@@ -120,12 +136,6 @@ Pada teks dua bagian, potongan pertama tampil diam dan potongan kedua berjalan. 
 `run tjbx` menyalin berkas itu menjadi `build\controller\TJBX.txt`. `TJBX.txt` di root tetap konfigurasi paket resmi: `BTPort` `VSP1` dan `RTPort` `COM5`.
 
 Pengirim bawaan memakai sambungan **Langsung ke TJBX**. Tekan **Sambungkan**, lalu **Kirim**. Pilihan **Port serial** menulis teks ke port `COM` pada 2400 baud. Dua program tidak bisa membuka port `COM` yang sama bersamaan.
-
-Di OBU, `vspd.dll` membuat pasangan `VSP0`/`VSP1` supaya aplikasi bus dan TJBX di komputer yang sama saling mengirim teks, seolah ada kabel serial di antara keduanya. DLL itu untuk Windows CE ARM, jadi tidak dimuat di Windows 11. Nama `VSP1` juga ditolak `SerialPort` desktop karena tidak diawali `COM`.
-
-com0com sempat dipasang untuk membuat pasangan bernama `COM10`/`COM11`. Windows menolak driver-nya: perangkat `ROOT\COM0COM\0000` berstatus Error kode 52 karena driver tidak bertanda tangan. Mengaktifkan test signing mengubah pengamanan boot, dan langkah itu tidak diambil.
-
-`127.0.0.1:5000` mengisi peran pasangan virtual itu: membawa teks dari pengirim ke pengontrol di laptop yang sama. Kabel fisik ke layar tetap `COM3`.
 
 Hasil compile pengirim ada di `build\sender`. Pengontrol ada di `build\controller`. Keduanya terpisah dari folder sumber `TJBX`.
 

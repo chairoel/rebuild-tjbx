@@ -197,6 +197,10 @@
     font-size: 0.72rem; color: var(--muted); margin-top: 4px;
     white-space: nowrap;
   }
+  .slide p.arch-note {
+    max-width: 1050px; margin-top: 18px; text-align: left;
+    font-size: 0.95rem; line-height: 1.55; color: var(--muted);
+  }
 
   .arch-arrow-down {
     display: flex; flex-direction: column; align-items: center;
@@ -418,6 +422,7 @@
     </div>
 
   </div>
+  <p class="arch-note"><code>TCP:5000</code> menggantikan <code>VSP0</code>/<code>VSP1</code> karena <code>vspd.dll</code> hanya untuk Windows CE ARM, nama <code>VSP1</code> ditolak <code>SerialPort</code> desktop, dan com0com gagal (driver tidak bertanda tangan). Yang dipindah hanya teks antar dua program di laptop yang sama. Kabel ke panel tetap serial.</p>
 </div>
 
 <!-- ════════════ SLIDE 3 — PANEL LED ════════════ -->
