@@ -2,10 +2,13 @@
 
 Dokumen ini merangkum **semua yang perlu diketahui** untuk mengimplementasi ulang sistem pengontrol layar LED ONBON BX di platform lain (misalnya Android). Seluruh informasi disarikan dari source code hasil decompile `TJBX 20170429` yang sudah berhasil diuji dan menampilkan teks pada panel LED BX-5U1.
 
+Path di bawah relatif terhadap root proyek ini (`decompiled-tjbx`). Tiap bagian menunjuk ke file dan method yang menjadi acuan perilakunya. Namespace semua kelas pengontrol adalah `TJBX`.
+
 ---
 
 ## Daftar Isi
 
+- [Peta Sumber Kode](#peta-sumber-kode)
 1. [Gambaran Umum Sistem](#1-gambaran-umum-sistem)
 2. [Arsitektur & Alur Data](#2-arsitektur--alur-data)
 3. [Format Pesan Teks (Input)](#3-format-pesan-teks-input)
@@ -29,7 +32,40 @@ Dokumen ini merangkum **semua yang perlu diketahui** untuk mengimplementasi ulan
 
 ---
 
+## Peta Sumber Kode
+
+Acuan perilaku yang sudah terbukti di panel ada di folder `TJBX/`. Demo SDK di `docs/sdk/` tidak dipanggil program yang berjalan. Tool di `tools/` adalah probe diagnostik; frame di sana sempat salah dan jangan dijadikan acuan protokol.
+
+| Peran | Path | Method / tipe |
+|---|---|---|
+| Titik masuk, baca teks, pilih layar | `TJBX/Program.cs` | `Main`, `Read`, `ReadTcp`, `HandleFrame`, `BTMessage` |
+| Baca XML konfigurasi, alamat panel | `TJBX/Configuration.cs` | `BTPort`, `RTPort`, `GetScreens`, `GetScreen` |
+| Konfigurasi produksi bus | `TJBX.txt` | `BTPort` `VSP1`, `RTPort` `COM5`, `DeviceType` `UgU=` |
+| Konfigurasi uji laptop | `TJBX.local.txt` | `BTPort` `TCP:5000`, `RTPort` `COM3`, `DeviceType` `VQI=` |
+| Jendela pengirim teks uji | `TestSender/MainForm.cs` | `BuildFrame`, `SendPreview`, `OpenDirectLink` |
+| Satu panel: buka port, kirim, tulis program | `TJBX/Screen/BxScreen.cs` | `Connect`, `Send`, `WriteProgram`, `Ping` |
+| File program `P000` | `TJBX/Screen/BxProgramFile.cs` | `GenerateBxProgramFile` |
+| Gambar teks jadi area panel | `TJBX/Screen/BxTextCaptionArea.cs` | konstruktor |
+| Ukur lebar teks | `TJBX/Screen/FontMetrics.cs` | `stringWidth`, `Height` |
+| Encode bitmap dan escape byte | `TJBX/Screen/BxUtility.cs` | `EncodeColorR`, `EncodeColorRG`, `EncodeColor565`, `ReplaceBytes` |
+| Amplop pesan, escape, unescape | `TJBX/Protocol/BxMessage.cs` | `Header`, `Serialize`, `Escape`, `Unescape` |
+| Header 22 byte | `TJBX/Protocol/BxMessageHeader.cs` | konstruktor, `Serialize` |
+| Susun byte little-endian | `TJBX/Protocol/FrameBuilder.cs` | `AppendInt`, `AppendString`, `AppendBytes` |
+| CRC-16, CRC-32, XOR | `TJBX/Protocol/Checksum.cs` | `CRC16`, `CRC32`, `XOR` |
+| Bentuk request | `TJBX/Protocol/Request.cs` | `RtnReq`, `CmdGroup`, `Cmd`, `DataLen` |
+| Bentuk response dan kode error | `TJBX/Protocol/Response.cs` | `ErrorTypes`, `IsNack` |
+| Dasar perintah grup `0xA2` | `TJBX/Protocol/AbstractLedReq.cs`, `TJBX/Protocol/AbstractLedResp.cs` | konstruktor set `CmdGroup = 162` |
+| Dasar perintah grup `0xA1` | `TJBX/Protocol/AbstractOfsReq.cs`, `TJBX/Protocol/AbstractOfsResp.cs` | konstruktor set `CmdGroup = 161` |
+| Potong array, isi array | `TJBX/Extensions.cs` | `SubArray`, `Fill` |
+| Log konsol | `TJBX/Log.cs` | `Info`, `Ok`, `Fail`, `Warn`, `Data` |
+
+Perintah file (grup OFS, `0xA1`) ada di `TJBX/Commands/Ofs/`. Perintah layar (grup LED, `0xA2`) ada di `TJBX/Commands/Led/`. Parser jawaban ada di file `Return*.cs` di folder yang sama. Daftar file per perintah ada di [bagian 8](#8-perintah-perintah-protokol).
+
+---
+
 ## 1. Gambaran Umum Sistem
+
+**Sumber:** `TJBX/Program.cs` (`Main`, `HandleFrame`), `TJBX/Screen/BxScreen.cs` (`WriteProgram`), `TJBX/Screen/BxProgramFile.cs`.
 
 TJBX adalah program pengontrol layar LED ONBON seri BX-5 pada OBU (On-Board Unit) bus Transjakarta. Fungsinya:
 
@@ -43,6 +79,8 @@ Panel LED menampilkan teks berjalan (scrolling) atau teks diam (static) sesuai i
 ---
 
 ## 2. Arsitektur & Alur Data
+
+**Sumber:** jalur teks masuk di `TJBX/Program.cs` (`Main` baris 67–88, `Read` baris 170, `ReadTcp` baris 112). Jalur ke panel di `TJBX/Screen/BxScreen.cs` (konstruktor baris 141–151, baud 57600, `DtrEnable` dan `RtsEnable` true).
 
 ```
 ┌──────────────┐    Teks ASCII     ┌──────────────┐    Frame biner     ┌──────────────┐
@@ -66,6 +104,10 @@ Panel LED menampilkan teks berjalan (scrolling) atau teks diam (static) sesuai i
 ---
 
 ## 3. Format Pesan Teks (Input)
+
+**Sumber parser:** `TJBX/Program.cs`, method `HandleFrame` (mulai baris 184). Empat karakter pertama jadi `BTID`. Satu segmen warna membuat satu area mode `4` (baris 241–247). Dua segmen membuat area diam mode `1` plus area jalan mode `4` (baris 249–261). Lebar area diam dibulatkan ke kelipatan 8 di baris 255.
+
+**Sumber pembentuk pesan uji:** `TestSender/MainForm.cs`, `BuildFrame` (baris 486) dan `ColorCode` (baris 503). Kuning `~`, merah `{`, hijau `}`.
 
 Setiap pesan teks yang diterima TJBX berbentuk:
 
@@ -123,6 +165,10 @@ $000~Menuju Blok M%$100~1K|~Cibubur - Blok M%$200~1K|~Cibubur - Blok M%
 ---
 
 ## 4. Konfigurasi Layar (TJBX.txt)
+
+**Sumber:** `TJBX/Configuration.cs`. Path file di konstruktor statis (baris 33): folder exe + `\TJBX.txt`. `GetScreen` (baris 63–78) mengisi `BxScreen` dan menjadikan `id` layar sebagai `ControllerAddress` 2 byte little-endian. `DeviceType` di-decode dengan `Convert.FromBase64String`.
+
+Berkas contoh: `TJBX.txt` (produksi) dan `TJBX.local.txt` (uji laptop). `run tjbx` menyalin berkas lokal ke `build/controller/TJBX.txt`.
 
 Konfigurasi disimpan dalam file XML bernama `TJBX.txt` di folder yang sama dengan exe.
 
@@ -190,6 +236,18 @@ Jika `TJBX.txt` tidak ditemukan, program membuat default:
 
 ## 5. Komunikasi Serial ke Panel LED
 
+**Sumber:** `TJBX/Screen/BxScreen.cs`.
+
+| Perilaku | Method | Baris |
+|---|---|---|
+| Baud 57600, DTR true, RTS true, event terima | konstruktor | 141–151 |
+| Terima chunk, tidur 20 ms, bangunkan penunggu | `_client_DataReceived` | 153–176 |
+| Buka port | `Connect` | 178–192 |
+| Tutup port | `Disconnect` | 194–204 |
+| Tulis frame, tunggu paling lama 2000 ms | `Send` | 211–243 |
+
+`Send` membuat `BxMessage`, memanggil `BxMessage.Escape`, menulis ke port, lalu `Unescape` jawaban. Timeout memakai `AutoResetEvent.WaitOne(2000)`.
+
 ### Parameter serial port
 
 | Parameter | Nilai |
@@ -222,6 +280,8 @@ Komunikasi bersifat **request-response**, half-duplex:
 ---
 
 ## 6. Protokol Biner ONBON BX
+
+**Sumber:** `TJBX/Protocol/BxMessage.cs` (`Escape` baris 56–67, `Header` baris 11–22, `Serialize` baris 48–54) dan `TJBX/Protocol/BxMessageHeader.cs` (`Serialize` baris 212–229, nilai awal di konstruktor baris 197–210).
 
 ### Struktur frame di kabel (setelah escape)
 
@@ -288,6 +348,8 @@ Body berisi perintah yang spesifik. Struktur dasar setiap request:
 
 ## 7. Struktur Frame Lengkap
 
+**Sumber:** body perintah tanpa data di `TJBX/Commands/Ofs/StartFileTransf.cs`, `Serialize` baris 20–28. Header dirakit `BxMessage.Header`: 22 byte dari `BxMessageHeader.Serialize`, lalu `BodyLength` 2 byte, `Checksum.CRC16` atas body, lalu `Checksum.XOR` atas byte header itu. Integer ditulis little-endian oleh `TJBX/Protocol/FrameBuilder.cs`, `AppendInt` baris 43–52.
+
 ### Contoh: StartFileTransf (body = 5 byte, tanpa data)
 
 **Body** (5 byte):
@@ -329,26 +391,30 @@ XX        XOR(all 27 bytes before this)
 
 ## 8. Perintah-Perintah Protokol
 
+**Sumber pola request:** `TJBX/Protocol/Request.cs` (`RtnReq` default `1`) dan `Serialize()` di tiap file perintah. `CmdGroup` `161` (`0xA1`) diset di `TJBX/Protocol/AbstractOfsReq.cs`. `CmdGroup` `162` (`0xA2`) diset di `TJBX/Protocol/AbstractLedReq.cs`. Nomor `Cmd` adalah argumen `base(...)` di konstruktor tiap perintah.
+
 ### Grup OFS (CmdGroup = 0xA1) — File Operations
 
-| Cmd | Nama | DataLen | Deskripsi |
-|-----|------|---------|-----------|
-| 0x08 | StartFileTransf | 0 | Mulai sesi transfer file |
-| 0x09 | EndFileTransf | 0 | Akhiri sesi transfer file |
-| 0x06 | StartReadDir | 2 | Mulai baca direktori. Data: `FileType(1)` + `DirSize(1)` |
-| 0x07 | ReadDirBlock | 2 | Baca blok direktori. Data: `DirOffset(2 LE)` |
-| 0x12 | GetMemVolume | 0 | Tanya kapasitas memori |
-| 0x02 | StartWriteFile | 14 | Mulai tulis file. Data: `FileName(4)` + `FileType(1)` + `FileLen(4 LE)` + `Overwrite(1)` + `CRC(4)` |
-| 0x03 | WriteFileBlock | 9+N | Tulis blok data. Data: `FileName(4)` + `LastBlockFlag(1)` + `FileOffset(4 LE)` + `Data(N)` |
-| 0x01 | FileDelete | 2+4N | Hapus file. Data: `FileNum(2 LE)` + N × `FileName(4)` |
+| Cmd | Nama | DataLen | File | Deskripsi |
+|-----|------|---------|------|-----------|
+| 0x08 | StartFileTransf | 0 | `TJBX/Commands/Ofs/StartFileTransf.cs` | Mulai sesi transfer file |
+| 0x09 | EndFileTransf | 0 | `TJBX/Commands/Ofs/EndFileTransf.cs` | Akhiri sesi transfer file |
+| 0x06 | StartReadDir | 2 | `TJBX/Commands/Ofs/StartReadDir.cs` | Mulai baca direktori. Data: `FileType(1)` + `DirSize(1)` |
+| 0x07 | ReadDirBlock | 2 | `TJBX/Commands/Ofs/ReadDirBlock.cs` | Baca blok direktori. Data: `DirOffset(2 LE)` |
+| 0x12 | GetMemVolume | 0 | `TJBX/Commands/Ofs/GetMemVolume.cs` | Tanya kapasitas memori |
+| 0x02 | StartWriteFile | 14 | `TJBX/Commands/Ofs/StartWriteFile.cs` | Mulai tulis file. Data: `FileName(4)` + `FileType(1)` + `FileLen(4 LE)` + `Overwrite(1)` + `CRC(4)` |
+| 0x03 | WriteFileBlock | 9+N | `TJBX/Commands/Ofs/WriteFileBlock.cs` | Tulis blok data. Data: `FileName(4)` + `LastBlockFlag(1)` + `FileOffset(4 LE)` + `Data(N)` |
+| 0x01 | FileDelete | 2+4N | `TJBX/Commands/Ofs/FileDelete.cs` | Hapus file. Data: `FileNum(2 LE)` + N × `FileName(4)` |
+
+Tipe berkas (`PROGRAM` = 0) ada di `TJBX/Commands/Ofs/FileInfo.cs`, enum `FileTypes`.
 
 ### Grup LED (CmdGroup = 0xA2) — Display Control
 
-| Cmd | Nama | DataLen | Deskripsi |
-|-----|------|---------|-----------|
-| 0x00 | Ping | 0 | Ping controller, mendapat status lengkap |
-| 0x0E | ProgramLock | 10 | Kunci/lepas kunci program. Data: `Nonvolatile(1)` + `Locked(1)` + `ProgramName(4)` + `LockDuration(4 LE)` |
-| 0x05 | SwitchOnOffScreen | 1 | Nyala/matikan layar. Data: `ScreenStatus(1)` (0=off, 1=on) |
+| Cmd | Nama | DataLen | File | Deskripsi |
+|-----|------|---------|------|-----------|
+| 0x00 | Ping | 0 | `TJBX/Commands/Led/Ping.cs` | Ping controller, mendapat status lengkap |
+| 0x0E | ProgramLock | 10 | `TJBX/Commands/Led/ProgramLock.cs` | Kunci/lepas kunci program. Data: `Nonvolatile(1)` + `Locked(1)` + `ProgramName(4)` + `LockDuration(4 LE)` |
+| 0x05 | SwitchOnOffScreen | 1 | `TJBX/Commands/Led/SwitchOnOffScreen.cs` | Nyala/matikan layar. Data: `ScreenStatus(1)` (0=off, 1=on) |
 
 ### Response Codes
 
@@ -363,6 +429,19 @@ Cmd response = Cmd request + 128 (bit 7 set). Contoh:
 ---
 
 ## 9. Alur Tulis Program ke Panel (WriteProgram)
+
+**Sumber:** `TJBX/Screen/BxScreen.cs`, method `WriteProgram` baris 320–429. Pemanggilnya `TJBX/Program.cs` `HandleFrame` baris 263–273: `Connect`, `WriteProgram`, lalu `Disconnect`.
+
+| Langkah di dokumen | Baris di `WriteProgram` | Kelas perintah |
+|---|---|---|
+| StartFileTransf | 327–335 | `TJBX/Commands/Ofs/StartFileTransf.cs` |
+| StartReadDir | 337–347 | `TJBX/Commands/Ofs/StartReadDir.cs` |
+| ReadDirBlock (loop) | 352–371 | `TJBX/Commands/Ofs/ReadDirBlock.cs`, jawaban `ReturnDirBlock.cs` |
+| GetMemVolume | 372–388 | `TJBX/Commands/Ofs/GetMemVolume.cs`, jawaban `ReturnMemVolume.cs` |
+| Cek memori | 385–389 | perbandingan `num` dengan `AvailableMemVolume + num2` |
+| StartWriteFile | 392–400 | `TJBX/Commands/Ofs/StartWriteFile.cs` |
+| WriteFileBlock, blok 1024 byte | 401–423 | `TJBX/Commands/Ofs/WriteFileBlock.cs`, `ByteUtils.Copy` |
+| EndFileTransf | 425–427 | `TJBX/Commands/Ofs/EndFileTransf.cs` |
 
 Ini adalah **alur utama** yang perlu diimplementasi. Setiap kali ada teks baru untuk sebuah panel:
 
@@ -422,6 +501,8 @@ Ini adalah **alur utama** yang perlu diimplementasi. Setiap kali ada teks baru u
 
 ## 10. Pembentukan File Program (P000)
 
+**Sumber:** `TJBX/Screen/BxProgramFile.cs`, `GenerateBxProgramFile` baris 68–96. CRC32 ditempel di baris 93 lewat `Checksum.CRC32`. Empat byte terakhir file itu yang dikirim sebagai field `CRC` di `StartWriteFile` (`BxProgramFile` properti `CRC`, baris 53–58).
+
 File program `P000` adalah data biner yang dikirim ke panel. Dibuat oleh `BxProgramFile.GenerateBxProgramFile()`.
 
 ### Struktur file program
@@ -480,6 +561,10 @@ Terakhir:
 ---
 
 ## 11. Konversi Teks ke Bitmap
+
+**Sumber:** `TJBX/Screen/BxTextCaptionArea.cs`, konstruktor baris 19–82. Font Tahoma di baris 21. Jumlah halaman di baris 25. Gambar teks di baris 29–33. Potong per halaman di baris 34–43. Header area di baris 44–51. Data tiap halaman di baris 52–80.
+
+Lebar teks diukur di `TJBX/Screen/FontMetrics.cs`, `stringWidth` baris 25–28 dan `Height` baris 22. Pemilihan satu atau dua area ada di `TJBX/Program.cs` `HandleFrame` baris 241–261.
 
 Teks dikonversi menjadi bitmap menggunakan `BxTextCaptionArea`. Ini adalah bagian yang perlu disesuaikan di Android (menggunakan Canvas/Paint Android alih-alih `System.Drawing`).
 
@@ -563,6 +648,14 @@ Jika pesan punya 2 segmen warna (statis + scrolling):
 
 ## 12. Encoding Bitmap ke Data Panel
 
+**Sumber:** `TJBX/Screen/BxUtility.cs`. Pemilihan mode ada di `TJBX/Screen/BxTextCaptionArea.cs` baris 61–73.
+
+| ColorType | Method | Baris |
+|---|---|---|
+| 1, single color | `EncodeColorR` | 88–119 |
+| 2, dual color merah-hijau | `EncodeColorRG` | 121–159 |
+| 3, full color | `EncodeColor565` | 161–180 |
+
 Ada 3 mode encoding tergantung `ColorType`:
 
 ### ColorType 1: Single Color (EncodeColorR)
@@ -629,6 +722,18 @@ Untuk setiap pixel (y, x):
 ---
 
 ## 13. Checksum & CRC
+
+**Sumber:** `TJBX/Protocol/Checksum.cs`.
+
+| Fungsi | Method | Baris |
+|---|---|---|
+| CRC-16/ARC, nilai awal 0 | `CRC16`, `crc_16` | 68–81 |
+| Tabel CRC-16 | `TABLES` | 8–36 |
+| CRC-32, nilai awal 0 | `CRC32`, `crc_32` | 83–98 |
+| Tabel CRC-32 | `TABLES_CRC32` | 38–66 |
+| XOR satu byte | `XOR` | 100–108 |
+
+CRC-16 dipanggil dari `TJBX/Protocol/BxMessage.cs` baris 18 (atas body). CRC-32 dipanggil dari `TJBX/Screen/BxProgramFile.cs` baris 93 (atas seluruh file program sebelum 4 byte CRC itu).
 
 ### CRC-16/ARC
 
@@ -706,6 +811,8 @@ function XOR(bytes: byte[]) → byte:
 
 ## 14. Escape & Unescape Byte
 
+**Sumber:** `TJBX/Protocol/BxMessage.cs`. `Escape` baris 56–67. `Unescape` baris 69–86. Penggantian byte ada di `TJBX/Screen/BxUtility.cs`, `ReplaceBytes` baris 39–59 dan `FindBytes` baris 16–37. `Send` memanggil keduanya di `TJBX/Screen/BxScreen.cs` baris 214 dan 234.
+
 Karena preamble (0xA5) dan trailer (0x5A) punya arti khusus, byte-byte itu di dalam payload harus di-escape.
 
 ### Escape (sebelum kirim)
@@ -748,6 +855,18 @@ Unescape di TJBX: `bytes.SubArray(preambleCount, bytes.Length - 10)` — artinya
 ---
 
 ## 15. Parsing Respons Panel
+
+**Sumber pola:** setiap `Deserialize` memotong 36 byte pertama dengan `bytes.SubArray(36, bytes.Length - 36)`. Implementasi `SubArray` ada di `TJBX/Extensions.cs` baris 13–21.
+
+| Jawaban | File | Method |
+|---|---|---|
+| Ping | `TJBX/Commands/Led/ReturnPingStatus.cs` | `Deserialize` baris 289–328 |
+| Kapasitas memori | `TJBX/Commands/Ofs/ReturnMemVolume.cs` | `Deserialize` baris 50–57 |
+| Satu blok direktori | `TJBX/Commands/Ofs/ReturnDirBlock.cs` | `Deserialize` baris 79–100 |
+| Jumlah entri direktori | `TJBX/Commands/Ofs/ReturnDirSize.cs` | `Deserialize` baris 36–41 |
+| Kode error | `TJBX/Protocol/Response.cs` | enum `ErrorTypes` baris 5–38 |
+
+`WriteProgram` hanya men-deserialize `ReturnDirBlock` dan `ReturnMemVolume`. Jawaban perintah lain cukup dicek tidak kosong.
 
 Response dari panel punya format serupa. Untuk mengambil data:
 
@@ -808,6 +927,8 @@ Data mulai offset 36:
 
 ## 16. Bug yang Pernah Ditemukan (Pelajaran)
 
+**Sumber catatan:** `DIAGNOSTIK.md` bagian 16 dan `RIWAYAT.md` bagian "10 Desember — empat bug frame". Nilai yang benar ada di kode pengontrol, bukan di `tools/Probe.cs` dan probe lain. CRC yang benar: `TJBX/Protocol/Checksum.cs` `CRC16` (nilai awal `0` di baris 70). Body ping yang benar: `TJBX/Commands/Led/Ping.cs` `Serialize`. `SrcAddr` `{0,0}`: `TJBX/Protocol/BxMessageHeader.cs` baris 200–201. `DeviceType` panel uji: `TJBX.local.txt` nilai `VQI=`.
+
 Empat bug yang menyebabkan **panel tidak menjawab sama sekali** (0 byte response):
 
 | # | Bug | Nilai Salah | Nilai Benar | Dampak |
@@ -827,6 +948,8 @@ Empat bug yang menyebabkan **panel tidak menjawab sama sekali** (0 byte response
 ---
 
 ## 17. Pengaturan Hardware
+
+**Sumber catatan:** `DIAGNOSTIK.md` (adapter, pin DB9, IC SP485EE, baud, address 3) dan `MENJALANKAN.md`. Parameter port di kode: `TJBX/Screen/BxScreen.cs` konstruktor. `DeviceType` dan ukuran panel uji: `TJBX.local.txt`.
 
 ### Panel LED ONBON BX-5U1
 
@@ -872,6 +995,8 @@ USB-to-RS485 Adapter          Panel BX-5U1 (DB9)
 
 ## 18. Mapping BTID ke Layar Fisik
 
+**Sumber:** `TJBX.txt` untuk paket resmi, `TJBX.local.txt` untuk panel uji 64×16. Pencocokan ada di `TJBX/Program.cs` `HandleFrame` baris 236–239: `screen.Value.BTID == text2`. `BTID` diisi dari XML di `TJBX/Configuration.cs` `GetScreen` baris 73. Label kanal di jendela pengirim: `TestSender/MainForm.cs` `BuildChannels` baris 114–116.
+
 ### Konfigurasi paket resmi (yang dipakai di bus)
 
 ```
@@ -891,6 +1016,8 @@ Mapping ini bisa diubah sesuai kebutuhan. Yang penting:
 ---
 
 ## 19. Contoh Data Hex Lengkap
+
+**Sumber catatan uji:** `DIAGNOSTIK.md` bagian 17 (tabel TX/RX tujuh langkah) dan `RIWAYAT.md` tabel langkah yang sama. Logger hex yang menulis baris `TX`/`RX` ada di `TJBX/Screen/BxScreen.cs` `Send` baris 215 dan 230, serta `_client_DataReceived` baris 165.
 
 ### Contoh WriteProgram berhasil (Screen 3, address=3, BX-5U1)
 
@@ -957,6 +1084,8 @@ A5 A5 A5 A5 A5 A5 A5 A5  (preamble)
 
 ## 20. Checklist Implementasi di Android
 
+**Sumber yang di-port, berurutan:** mulai dari `TJBX/Protocol/`, lalu `TJBX/Commands/`, lalu `TJBX/Screen/`, terakhir `TJBX/Program.cs`. Jangan port `docs/sdk/` dan jangan salin frame dari `tools/`.
+
 ### Yang perlu disiapkan
 
 - [ ] **Library serial port** — `usb-serial-for-android` atau serupa untuk USB-to-RS485
@@ -966,28 +1095,29 @@ A5 A5 A5 A5 A5 A5 A5 A5  (preamble)
 
 ### Komponen yang harus diimplementasi
 
-| Komponen | C# Original | Android Equivalent |
-|----------|-------------|-------------------|
-| Serial port 57600 | `System.IO.Ports.SerialPort` | `usb-serial-for-android` / `UsbSerialPort` |
-| Bitmap drawing | `System.Drawing.Bitmap`, `Graphics` | `android.graphics.Bitmap`, `Canvas`, `Paint` |
-| Font metrics | `Graphics.MeasureString` | `Paint.measureText()`, `Paint.FontMetrics` |
-| XML config | `System.Xml.XmlDocument` | `XmlPullParser` / `DocumentBuilder` |
-| TCP listener | `System.Net.Sockets.TcpListener` | `java.net.ServerSocket` |
-| CRC-16/32 | Custom lookup table | Port lookup table langsung |
-| Base64 | `Convert.FromBase64String` | `Base64.decode()` |
+| Komponen | Path acuan | Android |
+|----------|------------|---------|
+| Serial port 57600 | `TJBX/Screen/BxScreen.cs` | `usb-serial-for-android` / `UsbSerialPort` |
+| Bitmap drawing | `TJBX/Screen/BxTextCaptionArea.cs` | `android.graphics.Bitmap`, `Canvas`, `Paint` |
+| Font metrics | `TJBX/Screen/FontMetrics.cs` | `Paint.measureText()`, `Paint.FontMetrics` |
+| XML config | `TJBX/Configuration.cs`, `TJBX.txt` | `XmlPullParser` / `DocumentBuilder` |
+| TCP listener | `TJBX/Program.cs` `ReadTcp` | `java.net.ServerSocket` |
+| CRC-16/32 dan XOR | `TJBX/Protocol/Checksum.cs` | Salin tabel dan nilai awal `0` |
+| Base64 `DeviceType` | `TJBX/Configuration.cs` `GetScreen` | `Base64.decode()` |
+| Escape byte | `TJBX/Protocol/BxMessage.cs`, `TJBX/Screen/BxUtility.cs` | Port `Escape` / `Unescape` apa adanya |
 
 ### Langkah implementasi
 
-1. **Port `Checksum.cs`** — CRC-16 (initial=0!), CRC-32, XOR. Test dengan data yang diketahui
-2. **Port `FrameBuilder.cs`** — Buffer builder, append int LE, append string padded, append bytes
-3. **Port `BxMessageHeader.cs`** — Serialize header 22 byte
-4. **Port `BxMessage.cs`** — Serialize full message, Escape/Unescape
-5. **Port perintah OFS** — StartFileTransf, StartReadDir, ReadDirBlock, GetMemVolume, StartWriteFile, WriteFileBlock, EndFileTransf
-6. **Port `BxTextCaptionArea`** — Render teks ke bitmap, encode bitmap ke data panel
-7. **Port `BxProgramFile`** — Buat file program P000
-8. **Port `BxScreen.WriteProgram`** — Alur 7 langkah kirim program
-9. **Port `Program.HandleFrame`** — Parse pesan teks, cocokkan BTID, buat area, kirim ke panel
-10. **Testing** — Kirim Ping dulu, verifikasi CRC, lalu coba WriteProgram
+1. **Port `TJBX/Protocol/Checksum.cs`** — CRC-16 (nilai awal 0), CRC-32, XOR. Uji dengan data yang diketahui.
+2. **Port `TJBX/Protocol/FrameBuilder.cs`** — buffer, integer little-endian, string di-pad.
+3. **Port `TJBX/Protocol/BxMessageHeader.cs`** — header 22 byte.
+4. **Port `TJBX/Protocol/BxMessage.cs`** — pesan utuh, `Escape`, `Unescape`. Penggantian byte ikut `TJBX/Screen/BxUtility.cs`.
+5. **Port perintah di `TJBX/Commands/Ofs/`** — `StartFileTransf`, `StartReadDir`, `ReadDirBlock`, `GetMemVolume`, `StartWriteFile`, `WriteFileBlock`, `EndFileTransf`, plus parser `ReturnDirBlock` dan `ReturnMemVolume`.
+6. **Port `TJBX/Screen/BxTextCaptionArea.cs` dan `BxUtility.cs`** — gambar teks, encode bitmap.
+7. **Port `TJBX/Screen/BxProgramFile.cs`** — berkas `P000`.
+8. **Port `TJBX/Screen/BxScreen.cs` `WriteProgram`** — tujuh langkah kirim.
+9. **Port `TJBX/Program.cs` `HandleFrame`** — parse teks, cocokkan `BTID`, buat area, kirim.
+10. **Uji** — `Ping` dulu (`TJBX/Commands/Led/Ping.cs`), lalu `WriteProgram`.
 
 ### Prioritas testing
 
@@ -1016,6 +1146,8 @@ A5 A5 A5 A5 A5 A5 A5 A5  (preamble)
 ---
 
 ## Lampiran A: Tabel CRC-32
+
+**Sumber:** `TJBX/Protocol/Checksum.cs`, field `TABLES_CRC32` baris 38–66. Nilai di bawah sama dengan array itu.
 
 ```
 {0, 1996959894, -301047508, -1727442502, 124634137, 1886057615, -379345611,
@@ -1066,6 +1198,8 @@ A5 A5 A5 A5 A5 A5 A5 A5  (preamble)
 ---
 
 ## Lampiran B: Diagram Alur Lengkap
+
+**Sumber:** parse dan pilih layar di `TJBX/Program.cs` `HandleFrame`. Gambar area di `TJBX/Screen/BxTextCaptionArea.cs`. Kemas berkas di `TJBX/Screen/BxProgramFile.cs`. Kirim di `TJBX/Screen/BxScreen.cs` `WriteProgram`.
 
 ```
 Aplikasi Bus mengirim:  "$100~1K|~Cibubur - Blok M%"
@@ -1119,6 +1253,8 @@ Aplikasi Bus mengirim:  "$100~1K|~Cibubur - Blok M%"
 
 ## Lampiran C: Response Error Codes
 
+**Sumber:** `TJBX/Protocol/Response.cs`, enum `ErrorTypes` baris 5–38. `WriteProgram` tidak membaca kode ini; ia hanya mengecek jawaban kosong lalu melempar exception.
+
 | Kode | Nama | Deskripsi |
 |------|------|-----------|
 | 0 | NO | Tidak ada error |
@@ -1147,6 +1283,8 @@ Aplikasi Bus mengirim:  "$100~1K|~Cibubur - Blok M%"
 ---
 
 ## Lampiran D: File Types
+
+**Sumber:** `TJBX/Commands/Ofs/FileInfo.cs`, enum `FileTypes` baris 5–16. `StartWriteFile` mengirim nilai `PROGRAM` (`0`).
 
 | Kode | Nama | Deskripsi |
 |------|------|-----------|
